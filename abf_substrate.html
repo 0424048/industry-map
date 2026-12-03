@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABF 載板產業地圖</title>
+<style>
+/* VOICE work: an analyst's reference map, dense and calm
+   IDEA the page is a circuit board: nodes are pads, relations are copper traces
+   PICTURE the board: trunk top to bottom, supply side feeding the process zone from the left, board neighbours pushing the PCB node from the right
+   COLOUR solder-mask green board, copper traces, gold selection, violet for substitutes, white silkscreen; page white or near-black
+   TYPE Noto Sans TC 700 + Noto Sans TC
+   LAYOUT wide: title strip, five-column board, datasheet panel right; narrow: scrollable board with panel below, optional stacked list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1210);--ink:light-dark(#10201a,#e6efe9);--mut:light-dark(#4d6157,#a3b5ab);--line:light-dark(#dde6e0,#26362f);--paper:light-dark(#f5f8f6,#111c17);--acc:light-dark(#9a4a18,#ffb26b);--sky:light-dark(#2f7fc4,#8fd3ff);--red:light-dark(#d93a2b,#ff6b5e);--mask:light-dark(#0f3d2e,#0c3125);--pad:light-dark(#17513e,#134434);--silk:#eef5ef;--silk2:#b7cfc0;--cu:#c9834a;--gold:#f0c35a;--tight:#ff6b5e;--firm:#ffc444;--driver:#8fd3ff;--var:#c9a7ff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(black,white)){
+  :root{--bg:#fff;--ink:#10201a;--mut:#4d6157;--line:#dde6e0;--paper:#f5f8f6;--acc:#9a4a18;--sky:#2f7fc4;--red:#d93a2b;--mask:#0f3d2e;--pad:#17513e;color-scheme:light}
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,44px) max(24px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1720px;margin:0 auto}
+.forest-nav{max-width:1720px;margin:0 auto;padding:10px 24px 0}
+.forest-nav summary{display:list-item;width:fit-content;margin:0;padding:6px 0;font-weight:500}
+.forest-nav ul{margin:6px 0;padding-left:1.3em}.forest-nav li{padding:3px 0}
+header.band{padding-bottom:18px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px 40px;align-items:end}
+h1{font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(22px,2.3vw,28px);line-height:1.2;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:18px;margin:0;max-width:46em}
+.note{color:var(--mut);font-size:14px;margin:8px 0 0}
+.panel .note,.ev-file{overflow-wrap:anywhere}
+.static-flow{max-width:62rem;margin:auto;padding:clamp(16px,4vw,40px)}
+.static-stages{padding:0;list-style:none}
+.static-stages li{position:relative;padding:12px 16px;border:1px solid #859c91;border-radius:8px}
+.static-stages li+li{margin-top:24px}
+.static-stages li+li::before{content:"↓";position:absolute;bottom:100%;left:50%;height:24px;line-height:24px}
+.static-flow h2{font-size:1.1rem;margin:22px 0 4px}
+.tools{display:grid;gap:10px;justify-items:start;width:min(360px,100%)}
+.tools label{font-size:14px;color:var(--mut)}
+#q{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#q:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#hits{font-size:14px;color:var(--mut);min-height:1.5em;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pad{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.st-tight{background:var(--tight)}
+.st-firm{background:var(--firm)}
+.st-driver{background:var(--driver)}
+.st-var{background:var(--var)}
+.st-unk{background:transparent;box-shadow:inset 0 0 0 1.5px var(--silk2)}
+.legend .st-unk,.panel .st-unk{box-shadow:inset 0 0 0 1.5px var(--mut)}
+.box{display:inline-block;width:18px;height:12px;border:1.5px solid var(--mut);border-radius:3px}
+.box.dash{border-style:dashed}
+.ln{display:inline-block;width:20px;border-top:2px solid var(--cu)}
+.ln.alt{border-top:2px dashed var(--var)}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;padding-top:0}
+.flow-controls:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:10px}
+.flow-controls button{font:inherit;font-size:14px;padding:8px 14px;min-height:44px;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.flow-controls button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--acc)}
+.flow-controls button:focus-visible,.map-viewport:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.flow-controls .note{margin:0}
+.map-viewport{overflow-x:auto;overscroll-behavior-x:contain;border-radius:16px}
+.board{position:relative;background:var(--mask);border-radius:16px;padding:32px 22px 34px;color:var(--silk)}
+.board.map{display:grid;min-width:860px;grid-template-columns:minmax(0,.72fr) 64px minmax(0,1.8fr) 78px minmax(0,.92fr);align-items:stretch}
+.board.list{display:flex;flex-direction:column;gap:30px}
+.hole{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px #b9924a}
+.h1{top:10px;left:10px}.h2{top:10px;right:10px}.h3{bottom:10px;left:10px}.h4{bottom:10px;right:10px}
+#left{grid-column:1}
+#trunk{grid-column:3;display:grid;gap:36px;align-content:start;position:relative;z-index:1}
+#right{grid-column:5}
+.board.list #trunk{order:1;gap:8px}
+.board.list #left{order:2}
+.board.list #right{order:3}
+.side{display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative;z-index:1}
+.board.list .side{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:10px}
+.board.list .side .bh{grid-column:1/-1}
+.bh{font-size:13px;color:var(--silk2);margin:0;line-height:1.45}
+.tier{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center}
+.board.list .tier{grid-template-columns:minmax(0,1fr);gap:6px}
+.tl{font-size:13px;color:var(--silk2);line-height:1.35;white-space:pre-line;padding-left:4px}
+.board.list .tl{white-space:normal;padding-left:0}
+.row{display:grid;gap:10px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.zone .row{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px;outline:1px dashed color-mix(in srgb,var(--silk) 35%,transparent);outline-offset:7px;border-radius:4px}
+.board.list .row{grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))}
+.board.list .zone .row{row-gap:10px;outline-offset:5px}
+.board.list .zone{margin-bottom:8px}
+.down{display:none}
+.board.list .down{display:block;text-align:center;color:var(--cu);font-size:18px;line-height:1}
+.node{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:9px 10px;background:var(--pad);border:1px solid color-mix(in srgb,var(--silk) 38%,transparent);border-radius:6px;cursor:pointer;min-height:62px;color:var(--silk)}
+.node:hover{border-color:var(--silk)}
+.node:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.node.draft{border-style:dashed}
+.node.focus{border-color:var(--gold)}
+.board.map .node.focus{min-height:124px;justify-content:center}
+.node.focus .nm{font-size:18px}
+.node.sel{box-shadow:0 0 0 2px var(--gold);background:color-mix(in srgb,var(--pad),#ffffff 9%)}
+.node.rel{outline:1.5px dashed var(--gold);outline-offset:3px}
+.node.hit{outline:2px solid var(--driver);outline-offset:3px}
+.nm{display:flex;align-items:center;gap:7px;font-weight:500;font-size:15px;line-height:1.25}
+.sb{font-size:13px;color:var(--silk2);line-height:1.4}
+#tr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.board.list #tr{display:none}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 20px 24px}
+.pk{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:1px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;color:var(--mut)}
+.panel h2{font-size:30px;line-height:1.1;margin:8px 0 10px}
+.what{margin:0 0 14px}
+.kv{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px 12px;margin:0 0 6px;font-size:15px}
+.kv dt{color:var(--mut);font-weight:500}
+.kv dd{margin:0}
+.kv dd.b{font-weight:500}
+h3{font-size:15px;margin:20px 0 8px}
+.watch{margin:0;padding-left:1.1em;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut);font-size:13px}
+td.c{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.r{white-space:nowrap;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.chip:hover,.chip:focus-visible{border-color:var(--acc);outline:none}
+.src{font-size:14px;padding-left:1.5em;margin:0}
+.src li{margin-bottom:4px}
+a{color:var(--acc)}
+.weak{color:var(--mut)}
+.btn{font:inherit;font-size:15px;padding:10px 16px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;min-height:44px}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.back{margin-top:16px}
+.trw{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tn{all:unset;cursor:pointer;font-weight:500;font-size:15px;align-self:start;padding-top:2px}
+.tn:hover,.tn:focus-visible{color:var(--acc);text-decoration:underline}
+.trk{position:relative;height:26px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:12px;border-top:1px solid var(--line)}
+.dot{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--cu);border:2px solid var(--bg)}
+.dot.dem{background:var(--sky)}
+.dot.gap{background:var(--red)}
+.today{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--mut)}
+.yrs{position:relative;height:22px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.yrs span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.evs{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px;color:var(--mut);margin-top:4px}
+.evs b{color:var(--ink);font-weight:500;white-space:nowrap}
+.tlk{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin:0 0 12px}
+.tlk span{display:inline-flex;align-items:center;gap:6px}
+.tlk i{display:inline-block;width:11px;height:11px;border-radius:50%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.card h3{margin:0 0 6px;font-size:17px;line-height:1.35}
+.card p{margin:0;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px 40px}
+.two p,.two li{font-size:15px}
+.two ul{padding-left:1.1em;margin:0}
+pre{max-height:360px;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--acc);margin-top:12px;font-size:15px}
+#cmsg{font-size:14px;color:var(--mut);margin-left:10px}
+.sep{border-top:1px solid var(--line)}
+@media(min-width:1240px){.main{grid-template-columns:minmax(0,1fr) clamp(300px,23vw,400px)}.panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}.back{display:none}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board{padding:26px 14px 28px}.trw{grid-template-columns:minmax(0,1fr);gap:4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:2px 0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mut);flex:none;width:4.5em}}
+@media(prefers-reduced-motion:no-preference){.node{transition:box-shadow .15s,background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<nav class="forest-nav" aria-label="地圖導覽"><a href="index.html">回到產業地圖首頁</a></nav>
+<section class="static-flow" id="static-flow" aria-label="產業流程圖"><h1>ABF 載板與先進封裝產業地圖</h1><p>輝達已向台灣與日韓廠商預約載板產能；新增供給分年開出。往上游追，需分別核對 T 玻纖、壓膜、雷射微孔及填銅的實際供應；往下游追，CoWoS、CoPoS 與面板級扇出各有不同的量產進度。</p><ol class="static-stages"><li><strong>載板材料</strong><div>ABF 增層膜、低膨脹玻纖布、BT 樹脂、極薄載體銅箔</div></li><li><strong>基板核心</strong><div>載板用核心板</div></li><li><strong>載板製程</strong><div>增層與壓膜、雷射微孔・HDI、微孔填銅、載板檢測</div></li><li><strong>封裝載板</strong><div>ABF 載板</div></li><li><strong>封裝路線</strong><div>CoWoS 封裝、CoPoS 面板封裝、FOPLP 扇出封裝</div></li><li><strong>運算晶片</strong><div>GPU／ASIC</div></li></ol><h2>左側｜載板製程設備與藥水</h2><p>壓膜設備、雷射鑽孔設備、濕製程設備與藥水、AOI 與複檢設備</p><h2>右側｜互連、替代材料與海外供應</h2><p>玻璃核心基板、矽中介層、高頻寬記憶體、日韓中載板廠</p><details><summary>查看 20 條節點連線</summary><ul><li>低膨脹玻纖布 → 載板用核心板（流向）</li><li>BT 樹脂 → 載板用核心板（流向）</li><li>極薄載體銅箔 → 載板用核心板（流向）</li><li>ABF 增層膜 → 增層與壓膜（流向）</li><li>載板用核心板 → 增層與壓膜（流向）</li><li>載板檢測 → ABF 載板（流向）</li><li>ABF 載板 → CoWoS 封裝（流向）</li><li>ABF 載板 → CoPoS 面板封裝（流向）</li><li>CoWoS 封裝 → GPU／ASIC（流向）</li><li>增層與壓膜 → 雷射微孔・HDI（製程順序）</li><li>雷射微孔・HDI → 微孔填銅（製程順序）</li><li>微孔填銅 → 載板檢測（製程順序）</li><li>壓膜設備 → 增層與壓膜（供應）</li><li>雷射鑽孔設備 → 雷射微孔・HDI（供應）</li><li>濕製程設備與藥水 → 微孔填銅（供應）</li><li>AOI 與複檢設備 → 載板檢測（供應）</li><li>玻璃核心基板 → 載板用核心板（需求推動）</li><li>矽中介層 → CoWoS 封裝（需求推動）</li><li>高頻寬記憶體 → GPU／ASIC（需求推動）</li><li>日韓中載板廠 → ABF 載板（需求推動）</li></ul></details></section>
+<div id="interactive-map" hidden>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1 id="h-title"></h1>
+      <p class="lede" id="h-lede"></p>
+      <p class="note" id="h-note"></p>
+    </div>
+    <div class="tools">
+      <label for="q">搜尋公司或代號</label>
+      <input id="q" type="search" placeholder="例如：南亞、8358、台達電" autocomplete="off">
+      <p id="hits" aria-live="polite"></p>
+      <div class="legend" aria-label="圖例">
+        <span><i class="pad st-tight"></i>吃緊</span><span><i class="pad st-firm"></i>偏緊</span><span><i class="pad st-driver"></i>需求驅動</span><span><i class="pad st-var"></i>變數</span><span><i class="pad st-unk"></i>資料不足</span>
+        <span><i class="box"></i>有來源</span><span><i class="box dash"></i>AI 草稿</span><span><i class="ln"></i>因果、推進</span><span><i class="ln alt"></i>替代技術</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band main wrap" aria-label="產業地圖">
+  <div class="flow-view">
+    <div class="flow-controls" id="flow-controls" role="group" aria-label="地圖顯示方式" hidden>
+      <button type="button" data-view="map" aria-controls="board" aria-pressed="true">流程圖</button>
+      <button type="button" data-view="list" aria-controls="board" aria-pressed="false">清單</button>
+      <span class="note" id="pan-hint" hidden>可左右滑動圖面</span>
+    </div>
+    <div class="map-viewport" id="map-viewport" role="region" aria-label="流程圖與節點" tabindex="0">
+      <div class="board map" id="board">
+        <span class="hole h1"></span><span class="hole h2"></span><span class="hole h3"></span><span class="hole h4"></span>
+        <svg id="tr" aria-hidden="true"></svg>
+        <div id="left" class="side"></div>
+        <div id="trunk"></div>
+        <div id="right" class="side"></div>
+      </div>
+    </div>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</section>
+
+<section class="band sep">
+  <div class="wrap">
+    <h2 id="h-tl"></h2>
+    <div class="tlk"><span><i style="background:var(--cu)"></i>新產能開出</span><span><i style="background:var(--sky)"></i>需求事件</span><span><i style="background:var(--red)"></i>缺口或積壓</span><span>虛線為今天</span></div>
+    <div id="tl"></div>
+  </div>
+</section>
+
+<section class="band sep">
+  <div class="wrap">
+    <h2 id="h-ins"></h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band sep">
+  <div class="wrap two">
+    <div>
+      <h2>怎麼讀這張圖</h2>
+      <ul>
+        <li>中間由上而下是因果順序：原料 → 材料 → 基板 → 製程 → 成品 → 終端 → 電力 → 最終需求。</li>
+        <li>左側是供應側：製程用的設備、耗材與化學品，連線指向製程區。右側是需求側：放在板上或機櫃裡的鄰居，連線代表它們把 PCB 或機櫃規格往上推；紫色虛線是替代技術。</li>
+        <li>實線框表示節點內容有新聞來源；虛線框是 AI 草稿。公司列若標「未查證」，表示這次沒找到來源；「社群整理，待查」的來源可信度較低。</li>
+        <li>點方塊時，金色虛線框會標出跨鏈關聯，例如玻纖布換成 Q 布會縮短鑽針壽命。</li>
+      </ul>
+    </div>
+    <div>
+      <h2>地圖資料</h2>
+      <button class="btn" id="copy" type="button">複製資料 JSON</button><span id="cmsg" aria-live="polite"></span>
+      <details><summary>查看資料 JSON</summary><pre id="json"></pre></details>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+{
+const D={"schema_version":1,"meta":{"tree_id":"abf_substrate","title":"ABF 載板與先進封裝產業地圖","short_title":"ABF 載板產業地圖","version":"v1","asof":"2026-12-02","focus":"abf","leftLabel":"左側｜載板製程設備與藥水","rightLabel":"右側｜互連、替代材料與海外供應","lede":"輝達已向台灣與日韓廠商預約載板產能；新增供給分年開出。往上游追，需分別核對 T 玻纖、壓膜、雷射微孔及填銅的實際供應；往下游追，CoWoS、CoPoS 與面板級扇出各有不同的量產進度。","timelineTitle":"已發生的量產、購廠及採購事件，與供應商後續擴產目標","insightsTitle":"材料、製程與封裝之間的五個關係","parent":"pcb_ai_server"},"tiers":[{"id":"raw","label":"載板\n材料"},{"id":"sub","label":"基板\n核心"},{"id":"proc","label":"載板\n製程","zone":true},{"id":"board","label":"封裝\n載板"},{"id":"sys","label":"封裝\n路線"},{"id":"capex","label":"運算\n晶片"}],"tierName":{"raw":"載板材料","sub":"載板核心","proc":"增層製程","board":"ABF 載板","sys":"先進封裝路線","capex":"運算晶片","left":"製程設備與藥水","right":"互連、替代與海外供應"},"nodes":[{"id":"abf_film","name":"ABF 增層膜","tier":"raw","o":1,"status":"unk","cred":"partial","sub":"每層絕緣膜都須可雷鑽與鍍銅","what":"將薄膜貼到核心板及前一層線路上，提供相鄰金屬層間的絕緣。","spec":"選膜時要同時檢查介電特性、熱穩定性、雷射加工性與銅附著。","inertia":"配方改變會連動後段雷鑽與鍍銅條件，供應商需配合客戶反覆測試。","pain":"晶片封裝需要更密的導線，膜面加工特性會影響後續成線。","limit":"味之素揭露檢驗需求，個別料號的交期與客戶庫存仍待查。","watch":["新膜通過載板廠與終端客戶驗證的進度"],"co":[],"rel":["lam","hdi","plate"],"src":[1],"checked":"2026-12-02","glob":"味之素集團供應 Ajinomoto Build-up Film。","aka":["增層絕緣膜","Ajinomoto Build-up Film"]},{"id":"glass","name":"低膨脹玻纖布","tier":"raw","o":2,"status":"tight","cred":"partial","sub":"T 玻纖支撐載板尺寸穩定","what":"低熱膨脹、高剛性的 T 玻纖作為核心基材的補強材，幫助控制封裝變形。","spec":"日東紡列出低熱膨脹的 T-glass 與低介電的 NE-glass 兩種不同產品。","inertia":"載板面積增大時，材料膨脹差異更難控制，新增布種仍要逐一通過認證。","pain":"日東紡 T 玻纖供給偏緊。建榮 5 月先披露小批量出貨，11 月說明自第二季起出貨並逐步增加；該公司另款 NER 處理布仍在認證。","limit":"上游玻纖及下游織布需要配合；建榮 5 月確認 T 玻纖布已有小批量出貨。","watch":["小批量出貨轉為穩定供貨的客戶數","玻纖熔爐、織造與認證的不同時程"],"co":[{"c":"5340","n":"建榮","r":"日東紡集團織布廠；2026 年 5 月簡報揭露 T-glass 已完成小批量出貨。","s":[3]}],"rel":["ccl","abf","glasssub"],"src":[2,3,23,33],"checked":"2026-12-02","ev":[{"c":"5340","n":"建榮","d":"2025-05-15","f":"transcript.md","q":"已經通過部分客戶認證","note":"22:33，公司回應該次法說時的 T-glass 認證進度。2026年5月另見小批量出貨。"}],"glob":"日東紡開發 T-glass。","aka":["T-glass","低熱膨脹玻纖布","T 布"],"judgments":[{"label":"J001 玻纖布是否同時卡住 CCL 與 ABF 載板？（2026-12-03）","file":"J001_glass_2026-12-03.html"}]},{"id":"resin","name":"BT 樹脂","tier":"raw","o":3,"status":"unk","cred":"partial","sub":"芯板耐熱與絕緣要一起選","what":"BT 樹脂用於封裝載板積層材料，可與補強材、銅箔形成核心基材。","spec":"三菱瓦斯化學列 BT 積層板的耐熱與電氣特性，另提供不同封裝用途的配方。","inertia":"更換基材會改變熱與電氣條件，板廠需以目標結構驗證。","pain":"核心要承受封裝熱歷程；個別設計能接受的材料等級不同。","limit":"未見大型 AI 載板的 BT 配方名單、備料期間或各廠交期。","watch":["耐熱與低膨脹配方的客戶驗證"],"co":[],"rel":["ccl","glass","abf_film"],"src":[4],"checked":"2026-12-02","glob":"三菱瓦斯化學提供 BT 樹脂積層材料。","aka":["BT resin","雙馬來醯亞胺三嗪樹脂"]},{"id":"cu","name":"極薄載體銅箔","tier":"raw","o":4,"status":"unk","cred":"partial","sub":"載體讓極薄銅層可以搬運","what":"高密度線路以可剝載體暫時支撐極薄銅箔；各製程路線使用的起始銅層不同。","spec":"三井金屬 MicroThin 系列的極薄銅層為 1.5–5 微米。隆揚另列 PI 載體可剝銅。","inertia":"銅層越薄，搬運及剝離越依賴載體與介面控制。（推論）","pain":"細線路需要控制銅厚與剝離一致性，載體可剝銅仍須配合載板流程驗證。","limit":"隆揚 2025 年年報列出 IC 載板應用目標，個別客戶量產與交期待查。","watch":["可剝銅箔的載板客戶認證","不同載體與銅厚的製程適用範圍"],"co":[{"c":"8499","n":"鼎炫-KY","r":"子公司隆揚開發 PI 載體可剝銅，目標用途包含 IC 載板。","s":[27,28]}],"rel":["plate","ccl","abf"],"src":[5,27],"checked":"2026-12-02","glob":"三井金屬提供 MicroThin 載體銅箔。","aka":["可剝銅","載體銅箔","MicroThin"]},{"id":"ccl","name":"載板用核心板","tier":"sub","o":1,"status":"unk","cred":"partial","sub":"先建立承力與布線基礎","what":"有核心的載板可先形成具銅線路的核心板，再在上下兩面逐層增加絕緣及走線。","spec":"核心積層材料按結構選用玻纖、樹脂及銅；玻璃核心是另一條開發路徑。","inertia":"核心與增層的熱膨脹條件不同，放大封裝尺寸時要重新驗證翹曲。（推論）","pain":"核心板的剛性、電氣與翹曲要一起達標，材料單項規格不能代表組件可靠度。","limit":"玻璃核心開始試產，既有有機核心與各新設計的替代程度仍待客戶認證。","watch":["大型有機核心的封裝驗證","玻璃核心設計對疊構的改變"],"co":[],"rel":["resin","glass","glasssub","lam"],"src":[1,2,4,18],"checked":"2026-12-02","aka":["有機核心","core laminate"]},{"id":"lam","name":"增層與壓膜","tier":"proc","o":1,"status":"unk","cred":"partial","sub":"真空貼合後再整平","what":"在核心或前一層銅線路上貼合 ABF 膜、壓實並整平，開孔與電鍍完成後再重複增層。","spec":"長廣列出預貼、排氣熱壓與整平，三段式機種控制高階載板平整度與溢膠。","inertia":"每一層都要完成貼膜與後段成線，任何一輪的缺陷都可能影響最終載板。（推論）","pain":"覆蓋線路高低差時要兼顧填埋、平整及排氣，避免氣泡和樹脂外溢。","limit":"批量良率取決於膜材、壓合條件及板面狀態，機台規格無法直接換算為實際產出。","watch":["量產板翹曲、溢膠與微氣泡","不同板面尺寸的壓膜條件"],"co":[],"rel":["abf_film","hdi","plate"],"src":[1,16],"checked":"2026-12-02","sup":["eqlam"]},{"id":"hdi","name":"雷射微孔・HDI","tier":"proc","o":2,"status":"unk","cred":"partial","sub":"孔形成後先查孔底","what":"雷射在增層絕緣膜鑽出通到下方銅墊的盲微孔，供後段金屬化形成層間互連。","spec":"工研院以光束整形改善微孔側壁；載板檢測設備也關注孔底殘膠與鑽孔異常。","inertia":"微孔縮小後，光束形狀、焦點和清孔需一起調整。","pain":"孔底殘膠或孔形不良會妨礙接點可靠度，須在填銅前辨識。","limit":"工研院揭露的是開發技術，實際客戶量產節拍及良率仍須按板型查核。","watch":["實際板型的孔形、殘膠與加工速度"],"co":[],"rel":["lam","plate","insp"],"src":[1,6,8],"checked":"2026-12-02","sup":["eqdrill","eqinsp"],"aka":["ABF 盲孔","Microvia"]},{"id":"plate","name":"微孔填銅","tier":"proc","o":3,"status":"unk","cred":"partial","sub":"孔內填滿且線路厚度均勻","what":"於已開孔的絕緣層形成導電起始層，再電鍍填孔及增厚銅線路。","spec":"Atotech 的 IC 載板填孔藥水將線形、分布與盲孔填充並列為製程目標。","inertia":"微孔與表面線路共用鍍銅流程時，鍍液配方、電流與流場均須配合。","pain":"線路密度不同會影響銅厚均勻性；孔底缺陷也會帶入後段。","limit":"建置和驗收電鍍設備需要時間。欣興的採購案例能說明設備交付，藥水交期另待查。","watch":["填孔與線厚在同批板上的分布","新線驗收與合格產出"],"co":[],"rel":["hdi","lam","insp"],"src":[1,7,8,22],"checked":"2026-12-02","sup":["chem"],"aka":["SAP","微盲孔填銅"]},{"id":"insp","name":"載板檢測","tier":"proc","o":4,"status":"unk","cred":"partial","sub":"孔底、線路與導通分段查","what":"製程中先檢查孔底與細線路，再依設計做外觀及電氣測試。","spec":"針對孔底殘膠與線路缺陷的光學檢測，分別需要不同取像條件。","inertia":"層數增加後，前段複檢能降低缺陷被覆蓋後才發現的風險。（推論）","pain":"孔底及低對比線路取像易產生誤判；全檢時還要維持節拍。","limit":"光學影像無法獨立證明埋入結構的全電性，量產規格及測試覆蓋率需依客戶確認。","watch":["孔底全檢範圍與複判率","外觀結果與電測缺陷的對照"],"co":[],"rel":["hdi","plate","abf"],"src":[8,31],"checked":"2026-12-02","sup":["eqinsp"]},{"id":"abf","name":"ABF 載板","tier":"board","o":1,"status":"tight","cred":"partial","sub":"買方預約大尺寸載板產能","what":"有機封裝載板把晶片或中介層的密集接點扇出為可連到系統板的端點。","spec":"AI 加速器需要較大的載板與更多層線路。輝達以容量預約支持欣興 KF 廠擴產，預計 2027 年第二季開始增加供應。","inertia":"客戶會先為指定廠區與合格產品預訂產能，供應商再逐段擴線。","pain":"2026 年 10 月已有高階 ABF 供不應求的報導；欣興、景碩擴產日期與客戶承諾各不相同。","limit":"設備到廠後仍需製程驗證；買方公布的擴產目標必須與已可交貨的供給分開。","watch":["欣興 KF 廠新增供給與實際驗收","景碩幼獅廠專用線爬坡","不同封裝尺寸的有效產能"],"co":[{"c":"3037","n":"欣興","r":"與輝達簽產能預約協議，台灣 KF 廠預計 2027 年第二季起增加供應。","s":[9]},{"c":"3189","n":"景碩","r":"與輝達簽新約，計畫擴充桃園幼獅廠專供輝達的先進 ABF 載板產能。","s":[21]},{"c":"8046","n":"南電","r":"供應高階 IC 載板，半年報告列出 1.6T 交換器載板量產。","s":[26]}],"rel":["cowos","copos","glass","glasssub","rival"],"src":[9,20,21,22,24,26],"checked":"2026-12-02","aka":["FC-BGA","封裝基板","有機載板"]},{"id":"cowos","name":"CoWoS 封裝","tier":"sys","o":1,"status":"driver","cred":"partial","sub":"CoWoS-R 自 2023 年量產","what":"台積電以 CoWoS 整合邏輯晶片、HBM 與中介層，再接至封裝載板。","spec":"S 使用矽中介層，R 使用重佈線中介層，L 結合重佈線與局部矽互連。","inertia":"運算晶片與堆疊記憶體需就近互連，增加整合面積也會提高機械與散熱負荷。","pain":"台積電在 2026 年 4 月表示先進封裝產能偏緊；個別 CoWoS 型號的交期沒有在該場次拆分。","limit":"不同互連架構要通過各自的晶片、載板與封裝驗證，擴充一類設備不等於所有型號同步增產。","watch":["高階封裝尺寸及有效產能","S、R、L 各路線的客戶量產階段"],"co":[{"c":"2330","n":"台積電","r":"提供 CoWoS-S、R、L 封裝，R 自 2023 年起量產。","s":[10]}],"rel":["abf","interposer","hbm","gpu","copos"],"src":[10,25],"checked":"2026-12-02","aka":["Chip-on-Wafer-on-Substrate","2.5D"]},{"id":"copos","name":"CoPoS 面板封裝","tier":"sys","o":2,"status":"var","cred":"partial","sub":"台積電仍在開發","what":"台積電開發以面板處理大型異質整合封裝的 CoPoS 路線，評估未來成本效益。","spec":"2026 年 10 月台積電將已量產的 CoWoS 與正在開發的 CoPoS 分別說明。","inertia":"增加單次處理面積有機會改善成本，前提是面板良率與產出達到客戶要求。（推論）","pain":"大面積封裝受翹曲、熱限制與機械應力影響；面板的合格產出決定能否達到成本目標。","limit":"截至該次法說，台積電未披露特定 GPU 客戶的 CoPoS 量產時程或合格產能。","watch":["公司公布的客戶認證及量產進度","大面積封裝的成本與良率"],"co":[{"c":"2330","n":"台積電","r":"2026 年 10 月表示仍在開發 CoPoS，以未來的成本改善為目標。","s":[11]}],"rel":["cowos","foplp","abf","gpu"],"src":[11,25],"checked":"2026-12-02","aka":["Chip-on-Panel-on-Substrate"]},{"id":"foplp","name":"FOPLP 扇出封裝","tier":"sys","o":3,"status":"var","cred":"partial","sub":"成熟產品與 AI 封裝分開驗證","what":"以面板為加工尺寸，將晶粒嵌入並以重佈線扇出接點。不同產品可採不同封裝疊構。","spec":"力成揭露既有無凸塊扇出與多層重佈線可量產，列舉手機、穿戴及消費產品用途。","inertia":"面板利用率有利於單位產出；廠商可在製程中測試個別單元，減少不良品繼續加工。","pain":"異質多晶粒的組裝和重佈線需另行驗證；既有消費性應用不能直接證實 AI 加速器出貨。","limit":"力成於 2025 年 11 月購置竹科廠房作擴產用。尚缺該廠特定 AI GPU 客戶量產的確認。","watch":["竹科擴產線驗收與產品用途","多晶粒封裝的良率與客戶進度"],"co":[{"c":"6239","n":"力成","r":"提供面板級扇出與重佈線平台，已揭露消費產品應用，另購廠擴產。","s":[12,13,14]}],"rel":["copos","interposer","gpu"],"src":[12,13,14],"checked":"2026-12-02","ev":[{"c":"6239","n":"力成","d":"2024-10-29","f":"transcript.md","q":"是的 我們在量產","note":"26:53，管理層明確回應既有面板級扇出產品狀態。緊接著說明未來希望推進異質整合，並未宣布大型 GPU 量產。"}],"aka":["Fan-Out Panel-Level Packaging","面板級扇出"]},{"id":"gpu","name":"GPU／ASIC","tier":"capex","o":1,"status":"driver","cred":"partial","sub":"晶片與記憶體共同定義封裝","what":"GPU 與特定應用積體電路的運算、記憶體頻寬及功耗需求，共同決定封裝與載板規格。","spec":"輝達 Rubin GPU 採 HBM4。創意與 VSORA 曾公布資料中心推論 ASIC 的投片。","inertia":"每代平台先確立互連、記憶體與封裝條件，供應商按設計分別驗證。","pain":"晶片與 HBM 需在面積、互連密度與散熱可以接受的封裝內協同運作。","limit":"單一客戶的技術選擇和採購協議有特定用途，不能外推為所有 GPU 或 ASIC 的做法。","watch":["GPU 平台的 HBM 世代","ASIC 投片後的封裝驗證與量產"],"co":[{"c":"3443","n":"創意","r":"與 VSORA 公告資料中心推論 ASIC 投片，屬設計服務。","s":[29]},{"c":"2330","n":"台積電","r":"以 CoWoS 提供可整合邏輯晶片與 HBM 的先進封裝服務。","s":[10]}],"rel":["hbm","cowos","copos","abf"],"src":[9,10,15,29],"checked":"2026-12-02","glob":"輝達為 Rubin 平台的設計方與載板產能預約方。","aka":["AI加速器","客製運算晶片"]},{"id":"eqlam","name":"壓膜設備","tier":"left","o":1,"status":"unk","cred":"partial","sub":"真空排氣、均壓與整平","what":"壓膜設備把絕緣薄膜貼到載板表面，將樹脂壓入銅線高低差。","spec":"長廣三段式加入伺服控制，以改善厚度均勻性並抑制溢膠。","inertia":"膜材與線路幾何改變時，壓膜段與整平段的條件要重新配合。","pain":"需同時避免空隙、氣泡與過度溢膠，板面越大越需要均壓。","limit":"原廠技術資料可核對設備與用途，ABF 專用機型的即期交付時間待核。","watch":["三段式壓膜機在載板線的驗收","設備型號和用途別交期"],"co":[{"c":"7795","n":"長廣","r":"供應封裝載板真空壓膜及三段式設備，應用包含高階 GPU 載板。","s":[16]},{"c":"6664","n":"群翊","r":"供應真空壓膜設備，原廠年報另列軟性電子乾膜壓合應用。","s":[32]}],"rel":["lam","abf_film"],"src":[16,32],"checked":"2026-12-02","ev":[{"c":"6664","n":"群翊","d":"2025-04-07","f":"transcript.md","q":"我們有一系列的真空壓膜的設備","note":"13:55，群翊介紹壓膜設備，未單列 ABF 設備交期。"}]},{"id":"eqdrill","name":"雷射鑽孔設備","tier":"left","o":2,"status":"unk","cred":"partial","sub":"光束與定位控制孔形","what":"設備以雷射加工增層膜，在指定銅墊上方形成微盲孔。","spec":"工研院的 ABF 微孔技術透過光束整形控制側壁；達航另提供 CO₂／UV 雷射鑽孔代工。","inertia":"孔形規格變動需要重新調整聚焦與加工條件；買方驗證對應其實際膜材。","pain":"縮小孔徑時須兼顧側壁形貌、孔底品質及速度。","limit":"研究展示及原廠設備能力不能代表任何特定 ABF 客戶的量產訂單。","watch":["設備處理實板的穩定度、加工速度及驗收"],"co":[{"c":"4577","n":"達航科技","r":"提供 CO₂／UV 雷射鑽孔代工、駐廠及設備方案；特定 ABF 客戶待核。","s":[30]}],"rel":["hdi","insp"],"src":[6,8,30],"checked":"2026-12-02"},{"id":"chem","name":"濕製程設備與藥水","tier":"left","o":3,"status":"unk","cred":"partial","sub":"設備排程與藥水交期分開看","what":"微孔處理及電鍍線需配合浴液、藥水流動、電流密度與板件搬送。","spec":"揚博列高階載板濕製程設備。Atotech 的 SAP 填孔藥水另有適用的沉積條件。","inertia":"訂單到可用產能要經裝機、試板與驗收；同廠的設備與消耗性藥水有不同補貨節奏。","pain":"協會轉載欣興擴產的報導指出，曝光及電鍍設備交期曾拉長至 14 個月。","limit":"該數字屬單一買方的設備案例，未揭露藥水交期或各家 ABF 專線的當期排程。","watch":["電鍍線到廠與試產時間","各家電鍍藥水實際交期"],"co":[{"c":"2493","n":"揚博","r":"供應高階載板濕製程設備，法說列細線化與小孔徑需求。","s":[17]}],"rel":["plate","hdi"],"src":[7,17,22],"checked":"2026-12-02"},{"id":"eqinsp","name":"AOI 與複檢設備","tier":"left","o":4,"status":"unk","cred":"partial","sub":"微孔底部與細線需分別成像","what":"孔底 AOI、線路 AOI 與複檢設備各自處理不同缺陷，提供製程回饋。","spec":"興城的載板孔底系統檢查殘膠及雷鑽異常，牧德線路系統強化低對比瑕疵影像。","inertia":"線路變細、孔口變小，掃描與複判負荷會隨缺陷類別改變。（推論）","pain":"要兼顧取像清晰度與全檢速度，還要避免把假缺陷送去過量複判。","limit":"兩種機型的能力可以核實，客戶別載板交期及量產覆蓋率尚未披露。","watch":["孔底與細線兩類設備的驗收結果","實際檢出率及假點複判"],"co":[{"c":"3563","n":"牧德","r":"提供線路 AOI 及低對比缺陷影像複判。","s":[31]}],"rel":["insp","hdi"],"src":[8,31],"checked":"2026-12-02","glob":"台灣興城科技提供載板雷射孔底 AOI。"},{"id":"glasssub","name":"玻璃核心基板","tier":"right","o":1,"status":"var","cred":"partial","sub":"TGV 試產與量產分階段","what":"以帶有金屬化玻璃通孔的玻璃核心取代封裝基板的有機核心。","spec":"大日本印刷披露久喜試產線用於 TGV 玻璃核心；FY2028 完整量產體系仍是規劃。","inertia":"面積和互連密度要求增加時，低變形核心更具吸引力，也會帶來不同的成孔與金屬化條件。","pain":"從試產線交樣到客戶量產，仍須驗證通孔與疊構的可靠度。","limit":"供應商以量產驗證和分段開線推進，新材料何時取代特定有機核心須看客戶設計。","watch":["試產線交樣、認證與實際量產","FY2028 目標是否實現"],"co":[],"rel":["ccl","abf","glass"],"src":[18],"checked":"2026-12-02","push":"玻璃核心形成替代選項，使有機載板廠需要持續改善尺寸穩定性與可製造性。","glob":"大日本印刷在久喜設置玻璃核心試產線。","aka":["玻璃基板","TGV","玻璃通孔"]},{"id":"interposer","name":"矽中介層","tier":"right","o":2,"status":"driver","cred":"partial","sub":"互連面積推高封裝難度","what":"矽中介層位於晶粒及封裝載板之間，以高密度布線連接邏輯晶片與 HBM。","spec":"CoWoS-S 使用整片矽中介層；CoWoS-L 在重佈線中介層內嵌局部矽互連。","inertia":"晶粒與記憶體增加時，所需布線面積和密度同時提高。","pain":"大面積結構對機械應力及封裝組裝提出更高要求，方案還取決於局部高密度連接的位置。","limit":"S、R、L 的互連結構與製程各異，其面積及產能不能直接互換。","watch":["整片矽與局部矽互連的設計採用"],"co":[],"rel":["cowos","hbm","abf"],"src":[10,25],"checked":"2026-12-02","push":"晶粒間互連尺寸和間距決定中介層設計，也影響封裝載板的面積與接點配置。","aka":["silicon interposer","LSI"]},{"id":"hbm","name":"高頻寬記憶體","tier":"right","o":3,"status":"driver","cred":"partial","sub":"堆疊記憶體貼近運算晶片","what":"以堆疊記憶體提高近端頻寬；晶片與 HBM 之間的訊號連接由封裝內互連承擔。","spec":"輝達 2026 年 1 月公布的 Rubin GPU 使用 HBM4，CoWoS 則有多種整合結構。","inertia":"HBM 與運算晶片共同設計時，封裝還要同時處理密集連接與熱負荷。","pain":"邏輯晶片和多組 HBM 的配置牽動可用互連面積與散熱設計。","limit":"單一 GPU 平台的記憶體規格已公開，特定供應商份額與各封裝每月用量未披露。","watch":["平台量產採用的記憶體世代","HBM 與邏輯晶片的封裝配置"],"co":[],"rel":["gpu","cowos","interposer"],"src":[10,15,25],"checked":"2026-12-02","push":"HBM 與 GPU 的高速連接需求，使更密集的封裝互連與大載板設計得到採用。","aka":["HBM3e","HBM4"]},{"id":"rival","name":"日韓中載板廠","tier":"right","o":4,"status":"var","cred":"partial","sub":"海外產能須分廠分客戶看","what":"比較日本揖斐電、韓國三星電機及中國深南電路的高階載板進度。","spec":"輝達對揖斐電提供產能預付款，三星電機有專用線合作。深南電路 2026 半年報稱部分高階 FC-BGA 已在多家客戶規模量產。","inertia":"終端買方能以多年合約及預訂分散供貨來源，供應商的擴線仍按廠別與產品分段推進。","pain":"同為 FC-BGA，製程能力、量產料號及終端客戶可能不同；深南未在該段披露與日韓廠相同的晶片客戶。","limit":"揖斐電日本大野廠的新產能預計自 2028 年第一季爬坡；深南下一代先進運算基板另列研發中。","watch":["日本大野廠、韓國世宗與釜山廠供給","深南廣州廠實際產品組合與客戶驗證"],"co":[],"rel":["abf","gpu"],"src":[9,19,20],"checked":"2026-12-02","push":"已驗證的海外廠可分流增量訂單；新廠的實際爬坡會改變台灣載板廠承接的產品組合。（推論）","glob":"日本 IBIDEN、韓國 Samsung Electro-Mechanics、中國深南電路。","aka":["Ibiden","SEMCO","深南電路"]}],"edges":[{"f":"glass","t":"ccl","k":"flow"},{"f":"resin","t":"ccl","k":"flow"},{"f":"cu","t":"ccl","k":"flow"},{"f":"abf_film","t":"lam","k":"flow"},{"f":"ccl","t":"lam","k":"flow"},{"f":"insp","t":"abf","k":"flow"},{"f":"abf","t":"cowos","k":"flow"},{"f":"abf","t":"copos","k":"flow"},{"f":"cowos","t":"gpu","k":"flow"},{"f":"lam","t":"hdi","k":"seq"},{"f":"hdi","t":"plate","k":"seq"},{"f":"plate","t":"insp","k":"seq"},{"f":"eqlam","t":"lam","k":"feed"},{"f":"eqdrill","t":"hdi","k":"feed"},{"f":"chem","t":"plate","k":"feed"},{"f":"eqinsp","t":"insp","k":"feed"},{"f":"glasssub","t":"ccl","k":"push"},{"f":"interposer","t":"cowos","k":"push"},{"f":"hbm","t":"gpu","k":"push"},{"f":"rival","t":"abf","k":"push"}],"timeline":{"from":2023,"to":2030,"today":2026.92,"rows":[{"n":"cowos","ev":[{"w":2023.5,"lab":"2023 年","txt":"台積電記載 CoWoS-R 開始量產。日期只披露年份。","k":"cap","s":[10]}]},{"n":"foplp","ev":[{"w":2025.86,"lab":"2025 年 11 月","txt":"力成購置竹科廠房作為面板級扇出擴產基地。","k":"cap","s":[13]}]},{"n":"glasssub","ev":[{"w":2025.96,"lab":"2025 年 12 月","txt":"大日本印刷公布久喜玻璃核心試產線計畫，當月起分階段啟用。","k":"cap","s":[18]},{"w":2028.5,"lab":"FY2028 目標","txt":"大日本印刷規劃建立完整量產體系，取決於客戶和市場。","k":"cap","s":[18]}]},{"n":"gpu","ev":[{"w":2026.01,"lab":"2026 年 1 月","txt":"輝達揭露 Rubin GPU 採用 HBM4。","k":"dem","s":[15]}]},{"n":"glass","ev":[{"w":2026.37,"lab":"2026 年 5 月","txt":"建榮在法說會揭露 T 玻纖布已完成小批量出貨。","k":"cap","s":[3]}]},{"n":"rival","ev":[{"w":2026.65,"lab":"2026 年 8 月","txt":"深南半年報披露高階 FC-BGA 在多客戶量產，廣州廠加快爬坡。","k":"cap","s":[19]},{"w":2026.81,"lab":"2026 年 10 月","txt":"三星電機宣布輝達 ABF 合作與世宗、釜山專用線規劃。","k":"dem","s":[20]},{"w":2028.1,"lab":"2028 年首季目標","txt":"揖斐電大野廠預計開始增加面向輝達的預約產能。","k":"cap","s":[9]}]},{"n":"abf","ev":[{"w":2026.81,"lab":"2026 年 10 月","txt":"輝達公布預約欣興 KF 廠產能的協議，並揭露日韓廠合作。","k":"dem","s":[9]},{"w":2027.36,"lab":"2027 年第二季目標","txt":"欣興 KF 擴廠預計開始增加產能；協議目標於 2028 年中達滿載規模。","k":"cap","s":[9]}]},{"n":"copos","ev":[{"w":2026.79,"lab":"2026 年 10 月","txt":"台積電在第三季法說說明 CoPoS 仍在開發，未公布量產日。","k":"cap","s":[11]}]}]},"insights":[{"h":"載板空間先被晶片與 HBM 決定","p":"CoWoS 把邏輯晶片和 HBM 放在同一封裝。晶片間的高密度連接由中介層處理，向系統板扇出的接點則落到封裝載板。互連距離、布線密度和散熱條件會一起限制載板設計。（推論）"},{"h":"一層增層會經過多次驗證","p":"壓膜要排除氣泡，雷鑽要露出乾淨孔底，填銅還要維持厚度。孔底檢查與線路 AOI 分別觀察不同缺陷。只看鑽孔或電鍍速度，無法推算整張合格載板的產量。（推論）"},{"h":"預約產能與投產之間有時間差","p":"輝達披露欣興以產能預約支持擴廠，揖斐電取得預付款，三星電機可先提供既有產能。這些承諾的內容和爬坡時間各不相同，交貨量要跟到各廠實際驗收。（推論）"},{"h":"面板路線須追到特定產品","p":"台積電於 2026 年 10 月仍在開發 CoPoS。力成揭露可量產的面板級扇出產品，應用包含手機與穿戴；另一個面板平台能否承接大型 GPU，仍需該架構與客戶的量產證據。"},{"h":"玻璃布與玻璃核心有不同供應鏈","p":"T 玻纖補強有機核心，玻璃核心則以玻璃通孔連接兩面。大日本印刷已公布試產線規劃；即使玻璃核心通過驗證，仍要按封裝疊構判斷增層膜與布線需求。（推論）"}],"sources":[{"id":1,"t":"味之素：ABF 增層絕緣膜","u":"https://www.ajinomoto.com/innovation/our_innovation/buildupfilm","accessed":"2026-12-02","note":"原廠說明增層膜、雷射加工、鍍銅及材料驗證。"},{"id":2,"t":"日東紡：封裝載板用低膨脹 T 玻纖","u":"https://www.nittobo.co.jp/eng/business/electronicmaterials/index.htm","accessed":"2026-12-02","note":"區分低熱膨脹高剛性的 T-glass 與主打低介電損耗的 NE-glass。"},{"id":3,"t":"建榮：T 玻纖布驗證及出貨進度","u":"https://www.baotek.com.tw/upload/2026Q1conference-cht.pdf#page=4","d":"2026-05-15","accessed":"2026-12-02","note":"第4–6頁說明集團分工，第18頁公司揭露 T-glass 布的小量出貨。"},{"id":4,"t":"三菱瓦斯化學：BT 載板材料","u":"https://www.mgc.co.jp/eng/rd/technology/bt.html","accessed":"2026-12-02","note":"BT 樹脂與積層板的耐熱、電氣與封裝用途。"},{"id":5,"t":"三井金屬：載體支撐極薄銅箔","u":"https://em.mitsui-kinzoku.com/en/copper-foil/","accessed":"2026-12-02","note":"MicroThin 系列以載體支撐 1.5–5 微米銅箔；區分其他銅箔規格。"},{"id":6,"t":"工研院：ABF 超快雷射微孔","u":"https://www.itri.org.tw/ListStyle.aspx?DisplayStyle=13_content&MmmID=1036233375626243454&SiteID=1&Trt_idx=10714","accessed":"2026-12-02","note":"光束整形、微孔側壁與設備導入驗證。"},{"id":7,"t":"Atotech：IC 載板盲微孔填銅","u":"https://www.atotech.com/products/electronics/electrolytic-plating/inpro-sap3/","accessed":"2026-12-02","note":"InPro SAP3 用於載板微孔填銅及線路電鍍，兼顧均勻性與線形。"},{"id":8,"t":"興城科技：ABF 雷射盲孔孔底檢查","u":"https://centrumtw.com/en/products/ic-substrate/laser-via-bottom-aoi/","accessed":"2026-12-02","note":"原廠說明孔底殘膠、雷鑽異常及全檢速度取捨。"},{"id":9,"t":"輝達：欣興與日韓載板廠擴產協議","u":"https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Supply-Chain-Partners-Expand-Capacity-to-Accelerate-AI-Infrastructure-Buildout/default.aspx","d":"2026-10-21","accessed":"2026-12-02","note":"買方分列欣興產能預約、揖斐電預付款以及三星電機現有和新增產能。"},{"id":10,"t":"台積電：CoWoS 三種互連結構","u":"https://3dfabric.tsmc.com/schinese/dedicatedFoundry/technology/cowos.htm","accessed":"2026-12-02","note":"S採整片矽中介層，R用重佈線，L以局部矽互連搭配重佈線；R自2023年量產。"},{"id":11,"t":"台積電：2026 第三季法說 CoPoS 進度","u":"https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-10/eba4fac72873bf546b669bd2b5d973df5c93215d/TSMC%203Q26%20Transcript.pdf","d":"2026-10-15","accessed":"2026-12-02","note":"第12頁台積電稱仍在開發 CoPoS 並著眼未來成本，未給商業量產日。"},{"id":12,"t":"力成：面板級扇出封裝平台","u":"https://www.pti.com.tw/en/tech/advancetechnologycategories/panel-level-fan-out","accessed":"2026-12-02","note":"RDL、嵌入式晶粒、測試與面板利用率，並列多種扇出平台結構。"},{"id":13,"t":"力成：購置竹科廠房作扇出擴產","u":"https://www.pti.com.tw/en/about/histories","accessed":"2026-12-02","note":"里程碑列2025年11月購廠。購廠用途為未來擴充 FOPLP；時間軸按事件日期。"},{"id":14,"t":"力成：既有扇出與多層重佈線產品","u":"https://www.pti.com.tw/Handlers/CompanyAnnualReportDownload.ashx?id=cfb6503a-2ded-42c5-b753-17e28005ccda&lang=en#page=107","accessed":"2026-12-02","note":"2020年度年報印刷頁107–108載特定無凸塊扇出、多層重佈線產品可量產。","d":"2021-05-14"},{"id":15,"t":"輝達：Rubin GPU 搭配 HBM4","u":"https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/","d":"2026-01-05","accessed":"2026-12-02","note":"平台原廠技術介紹，明列 GPU 及 HBM4。"},{"id":16,"t":"長廣：封裝載板真空壓膜設備","u":"https://www.eternal-epm.com/wp-content/uploads/2025/12/%E9%95%B7%E5%BB%A3%E7%B2%BE%E6%A9%9F%E4%B8%8A%E5%B8%82%E5%89%8D%E6%A5%AD%E7%B8%BE%E7%99%BC%E8%A1%A8%E6%9C%8320251212_1%E4%B8%8A%E5%82%B3.pdf#page=10","d":"2025-12","accessed":"2026-12-02","note":"第10–12頁說明預貼、真空貼膜、整平及三段式載板應用。"},{"id":17,"t":"揚博：高階載板濕製程設備","u":"https://storage.googleapis.com/ampoc-prd-storage/corporate/2026/79ad904d842e4099bafeb39c9461c512.pdf","d":"2026-09-17","accessed":"2026-12-02","note":"高階載板濕製程設備及細線路、微孔製程要求。"},{"id":18,"t":"大日本印刷：玻璃核心試產線","u":"https://www.global.dnp/en/news/detail/2025/12/1216_20177773/","d":"2025-12-16","accessed":"2026-12-02","note":"日本久喜玻璃通孔試產線分段啟用，FY2028完整量產體系為規劃。"},{"id":19,"t":"深南電路：2026 年半年度報告","u":"https://disc.static.szse.cn/download/disc/disk03/finalpage/2026-08-27/99646b65-8037-44b1-9cd8-61351de243a2.PDF","d":"2026-08-27","accessed":"2026-12-02","note":"印刷第13頁明載部分高階FC-BGA產品已跨多家客戶規模量產；下一代運算產品另在研發。"},{"id":20,"t":"三星電機：輝達 ABF 供貨及擴產","u":"https://www.samsungsem.com/global/newsroom/news/view.do?id=10614","d":"2026-10-21","accessed":"2026-12-02","note":"公司說明多年度合作，世宗、釜山規劃擴增專用產線。"},{"id":21,"t":"輝達：景碩載板與矽品封裝合作","u":"https://blogs.nvidia.com.tw/blog/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout/","d":"2026-11-17","accessed":"2026-12-02","note":"買方公告與景碩的先進載板合作及矽品的封裝承諾，日期依發布地。"},{"id":22,"t":"TPCA轉載工商：欣興載板設備採購","u":"https://www.tpca.org.tw/web/news_detail.php?menu_no=183&mod_no=3&news_no=28626","accessed":"2026-12-02","note":"欣興曝光與電鍍設備交期案例；其餘設備與藥水分開判讀。"},{"id":23,"t":"TrendForce：日東紡 T 玻纖供給偏緊","u":"https://www.trendforce.com/news/2026/08/06/news-nittobo-raises-fy2027-net-profit-forecast-by-jpy-3b-no-further-t-glass-price-hikes-planned/","d":"2026-08-06","accessed":"2026-12-02","note":"報導引述日經及日東紡社長談 T 玻纖需求與擴產壓力。"},{"id":24,"t":"自由財經：高階 ABF 供需缺口","u":"https://ec.ltn.com.tw/article/breakingnews/5594682","d":"2026-10-04","accessed":"2026-12-02","note":"高階ABF缺貨期是法人研判，與個別客戶的採購協議分開使用。"},{"id":25,"t":"台積電：先進封裝產能及機械應力","u":"https://investor.tsmc.com/english/encrypt/files/encrypt_file/reports/2026-04/3cef85204275f94fd111485cfdf4adb3c0263c45/TSMC%201Q26%20Transcript.pdf","d":"2026-04-16","accessed":"2026-12-02","note":"管理層指出先進封裝產能很緊，並說明大封裝翹曲與熱限制。"},{"id":26,"t":"南電：高階載板與交換器應用","u":"https://www.nanyapcb.com.tw/nypcb/images/InvestorRelations/FinancialReport/NYPCBENG20260506.pdf#page=12","accessed":"2026-12-02","note":"封面明載 2026 年 8 月 27 日，與網址中的檔名日期不同；資料為 2026 上半年。","d":"2026-08-27"},{"id":27,"t":"隆揚：2025 年報載體可剝銅開發","u":"https://static.cninfo.com.cn/finalpage/2026-04-27/1225186795.PDF","d":"2026-04-27","accessed":"2026-12-02","note":"PI載體可剝銅與HVLP5是兩個品項；載體箔應用目標為IC載板，電子銅箔整體尚在驗證。"},{"id":28,"t":"證交所：鼎炫與隆揚關係","u":"https://www.twse.com.tw/staticFiles/news/news/tsecnews/8a8216d69a3d6cf9019bc62bc9200762.pdf","d":"2026-01-16","accessed":"2026-12-02","note":"證交所確認上市母公司與隆揚的關係。"},{"id":29,"t":"創意：資料中心推論晶片投片","u":"https://www.guc-asic.com/public/tw/news/PressReleases/PR_TC_20251124","d":"2025-11-24","accessed":"2026-12-02","note":"創意與VSORA公告5奈米AI推論ASIC投片，按公司當時披露的階段。"},{"id":30,"t":"達航：雷射鑽孔代工與設備","u":"https://www.tpcashow.com/visitorProductDetail.asp?no=2872","accessed":"2026-12-02","note":"TPCA展之廠商自述，CO₂／UV雷鑽、駐廠及機台維護方案。"},{"id":31,"t":"牧德：線路 AOI 與缺陷複判","u":"https://www.machvision.com.tw/products-detail/dawn_aoi_r/","accessed":"2026-12-02","note":"低對比線路光學成像與複判的用途。"},{"id":32,"t":"群翊：軟性電子乾膜真空壓膜設備","u":"https://www.gpline.com.tw/_i/assets/upload/files/111%E5%B9%B4%E8%82%A1%E6%9D%B1%E6%9C%83%E5%B9%B4%E5%A0%B1.pdf#page=74","accessed":"2026-12-02","note":"群翊年報印刷第69–70頁列產品和材別；與長廣的 ABF 三段式壓膜用途分開。","d":"2022-05-04"},{"id":33,"t":"建榮：T 布逐步增量、NER 處理布仍在認證","u":"https://www.baotek.com.tw/upload/2026Q3conference-cht.pdf#page=16","d":"2026-11-13","note":"閱覽 2026-12-02。公司法說原檔第 16 頁；T-glass 自第二季起出貨，不同布種應分開看。"}]};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ST={tight:"吃緊",firm:"偏緊",driver:"需求驅動",var:"變數",unk:"資料不足"};
+const CR={news:"有新聞來源",partial:"部分有來源",ai:"AI 草稿"};
+const N=Object.fromEntries(D.nodes.map(n=>[n.id,n]));
+const S=Object.fromEntries(D.sources.map(s=>[s.id,s]));
+const board=$("#board"),trunk=$("#trunk"),left=$("#left"),right=$("#right"),svg=$("#tr"),panel=$("#panel");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const viewport=$("#map-viewport"),controls=$("#flow-controls"),panHint=$("#pan-hint");
+let lastMapWidth=0;
+let sel=D.meta.focus;
+const byTier=t=>D.nodes.filter(n=>n.tier===t).sort((a,b)=>a.o-b.o);
+$("#h-title").textContent=D.meta.title;
+$("#h-lede").textContent=D.meta.lede||"";
+$("#h-note").textContent=`${D.meta.version}，資料截至 ${D.meta.asof}。內容由 AI 依公開資料整理，多數數字是法人或研調預估，使用前請以公司法說與公告驗證。點任一方塊看詳情。`+(D.meta.parent?` 上層地圖：${D.meta.parent}`:"");
+$("#h-tl").textContent=D.meta.timelineTitle||"產能開出時間軸";
+$("#h-ins").textContent=D.meta.insightsTitle||"跨鏈觀察";
+$("#cards").innerHTML=(D.insights||[]).map(c=>`<div class="card"><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p></div>`).join("");
+
+const nodeBtn=n=>`<button type="button" class="node${n.cred==="ai"?" draft":""}${n.id===D.meta.focus?" focus":""}" id="n-${n.id}" data-id="${n.id}" aria-label="${esc(n.name)}，${ST[n.status]}"><span class="nm"><i class="pad st-${n.status}"></i>${esc(n.name)}</span><span class="sb">${esc(n.sub)}</span></button>`;
+trunk.innerHTML=D.tiers.map((t,i)=>{const ns=byTier(t.id);return (i?'<div class="down" aria-hidden="true">↓</div>':"")+`<div class="tier${t.zone?" zone":""}" id="t-${t.id}"><div class="tl">${esc(t.label)}</div><div class="row" style="--n:${ns.length}">${ns.map(nodeBtn).join("")}</div></div>`}).join("");
+left.innerHTML=`<p class="bh">${esc(D.meta.leftLabel)}</p>`+byTier("left").map(nodeBtn).join("");
+right.innerHTML=`<p class="bh">${esc(D.meta.rightLabel)}</p>`+byTier("right").map(nodeBtn).join("");
+
+const pathD=(p,r=7)=>{let d=`M${p[0][0]} ${p[0][1]}`;for(let i=1;i<p.length-1;i++){const[a,b]=p[i-1],[x,y]=p[i],[c,e]=p[i+1];const l1=Math.hypot(x-a,y-b),l2=Math.hypot(c-x,e-y);const q=Math.min(r,l1/2,l2/2);if(q<0.5){d+=` L${x} ${y}`;continue}d+=` L${x-(x-a)/l1*q} ${y-(y-b)/l1*q} L${x+(c-x)/l2*q} ${y+(e-y)/l2*q}`}const z=p[p.length-1];return d+` L${z[0]} ${z[1]}`};
+const vert=(a,c)=>{const lo=Math.max(a.l,c.l)+14,hi=Math.min(a.r,c.r)-14,y1=a.b,y2=c.t-2;if(lo<=hi){const pref=a.w<c.w?a.cx:c.cx,x=Math.min(hi,Math.max(lo,pref));return[[x,y1],[x,y2]]}const m=(y1+y2)/2;return[[a.cx,y1],[a.cx,m],[c.cx,m],[c.cx,y2]]};
+const horiz=(a,c)=>{const y=(Math.max(a.t,c.t)+Math.min(a.b,c.b))/2;return[[a.r,y],[c.l-2,y]]};
+
+function busLines(srcs,tg,side,gapEdge,lo,hi,out){
+  const gap=side==="R"?gapEdge-tg.r:tg.l-gapEdge,ex=side==="R"?tg.r+2:tg.l-2;
+  const up=srcs.filter(x=>x.r.cy<tg.cy).sort((a,b)=>a.r.cy-b.r.cy),dn=srcs.filter(x=>x.r.cy>=tg.cy).sort((a,b)=>b.r.cy-a.r.cy);
+  const n=srcs.length,ys=k=>n>1?tg.t+12+k*(tg.h-24)/(n-1):tg.cy;
+  const bx=(i,m)=>{const d=gap*(lo+(hi-lo)*(i+1)/(m+1));return side==="R"?tg.r+d:tg.l-d};
+  const sx=r=>side==="R"?r.l:r.r;
+  up.forEach((x,i)=>{const X=bx(i,up.length),y=ys(i);out.push({e:x.e,p:[[sx(x.r),x.r.cy],[X,x.r.cy],[X,y],[ex,y]]})});
+  dn.forEach((x,j)=>{const X=bx(j,dn.length),y=ys(n-1-j);out.push({e:x.e,p:[[sx(x.r),x.r.cy],[X,x.r.cy],[X,y],[ex,y]]})});
+}
+
+function draw(){
+  if(board.classList.contains("list"))return;
+  const width=viewport.clientWidth;
+  panHint.hidden=board.clientWidth<=width;
+  if(!panHint.hidden && width && width!==lastMapWidth){
+    viewport.scrollLeft+=trunk.getBoundingClientRect().left+trunk.clientWidth/2-viewport.getBoundingClientRect().left-width/2;
+  }
+  lastMapWidth=width;
+  const b=board.getBoundingClientRect();
+  const rect=el=>{const r=el.getBoundingClientRect();return{l:r.left-b.left,t:r.top-b.top,r:r.right-b.left,b:r.bottom-b.top,w:r.width,h:r.height,cx:(r.left+r.right)/2-b.left,cy:(r.top+r.bottom)/2-b.top}};
+  const R=id=>rect(document.getElementById("n-"+id));
+  const lines=[];
+  for(const e of D.edges){
+    if(e.k==="flow"||e.k==="seq"){const a=R(e.f),c=R(e.t);let p;if(e.k==="seq"&&c.t<a.b-2&&c.l>=a.r-2)p=horiz(a,c);else if(c.t>=a.b-2)p=vert(a,c);else p=horiz(a,c);lines.push({e,p})}
+    else if(e.k==="alt"){const a=R(e.f),c=R(e.t);const[u,d]=a.t<c.t?[a,c]:[c,a];lines.push({e,p:vert(u,d),alt:true})}
+  }
+  const tgEl=id=>document.getElementById("n-"+id)||document.getElementById("t-"+id);
+  const sideBus=(k,side,colTier)=>{
+    const col=byTier(colTier).map(n=>R(n.id));if(!col.length)return;
+    const gapEdge=side==="R"?Math.min(...col.map(r=>r.l)):Math.max(...col.map(r=>r.r));
+    const es=D.edges.filter(e=>e.k===k&&tgEl(e.t)&&N[e.f]&&N[e.f].tier===colTier);
+    const gs=[...new Set(es.map(e=>e.t))].map(t=>({t,r:rect(tgEl(t)),m:es.filter(e=>e.t===t)})).sort((a,b)=>b.r.cy-a.r.cy);
+    const total=es.length;let acc=.04;
+    for(const g of gs){const share=.94*g.m.length/total;busLines(g.m.map(e=>({e,r:R(e.f)})),g.r,side,gapEdge,acc,acc+share-.02,lines);acc+=share}
+  };
+  sideBus("push","R","right");
+  sideBus("feed","L","left");
+  const s=N[sel]||{};
+  const hot=l=>l.e.f===sel||l.e.t===sel||(l.e.k==="feed"&&(s.sup||[]).includes(l.e.f));
+  const col=l=>l.alt?(hot(l)?"#e2cfff":"#c9a7ff"):(hot(l)?"#ffb26b":"#c9834a");
+  const one=l=>{const h=hot(l),p=l.p[0];return`<path d="${pathD(l.p)}" fill="none" stroke="${col(l)}" stroke-width="${h?2.6:1.6}" opacity="${h?1:.8}"${l.alt?' stroke-dasharray="4 4"':` marker-end="url(#a${h?1:0})"`}/>`+(l.alt?"":`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="none" stroke="${col(l)}" stroke-width="1.5"/>`)};
+  svg.innerHTML=`<defs><marker id="a0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c9834a"/></marker><marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#ffb26b"/></marker></defs>`+lines.filter(l=>!hot(l)).map(one).join("")+lines.filter(hot).map(one).join("");
+}
+
+function renderPanel(n){
+  const transcriptFile=path=>{
+    const name=path.split(/[\\/]/).pop();
+    return '<span class="ev-file weak" title="'+esc(path)+'">'+esc(name)+'</span>';
+  };
+  const ids=[...new Set([...(n.src||[]),...n.co.flatMap(c=>c.s||[])])];
+  const num=Object.fromEntries(ids.map((id,i)=>[id,i+1]));
+  const refs=a=>a&&a.length?a.map(i=>num[i]).join("、"):'<span class="tag">未查證</span>';
+  const rows=n.co.map(c=>`<tr><td class="c" data-l="代號">${esc(c.c||"—")}</td><td class="c" data-l="公司">${esc(c.n)}</td><td data-l="角色">${esc(c.r)}</td><td class="r" data-l="來源">${refs(c.s)}</td></tr>`).join("");
+  const chips=a=>`<div class="chips">${a.filter(r=>N[r]).map(r=>`<button type="button" class="chip" data-go="${r}">${esc(N[r].name)}</button>`).join("")}</div>`;
+  const coBlock=n.co.length?`<table class="stack"><thead><tr><th>代號</th><th>公司</th><th>角色與觀察點</th><th>來源</th></tr></thead><tbody>${rows}</tbody></table>`:`<p class="note">${n.tier==="proc"?"這一步在板廠內完成，相關台股請看 PCB 成品與下方的設備、材料供應商。":"本節點沒有直接對應的台股公司。"}</p>`;
+  panel.innerHTML=`<div class="pk"><span>${esc(D.tierName[n.tier])}</span><span class="tag"><i class="pad st-${n.status}"></i>${ST[n.status]}</span><span class="tag">${CR[n.cred]}</span></div>
+<h2>${esc(n.name)}</h2><p class="what">${esc(n.what)}</p>
+${(n.judgments||[]).map(j=>`<p class="what"><a href="judgments/${encodeURIComponent(j.file)}">${esc(j.label)}</a></p>`).join("")}
+<dl class="kv">${n.push?`<dt>推進力</dt><dd class="b">${esc(n.push)}</dd>`:""}<dt>規格</dt><dd>${esc(n.spec)}</dd></dl>
+<h3>慣性、痛點、限制</h3><dl class="kv"><dt>慣性</dt><dd>${esc(n.inertia)}</dd><dt>痛點</dt><dd>${esc(n.pain)}</dd><dt>限制</dt><dd>${esc(n.limit)}</dd></dl>
+<h3>接下來要盯</h3><ul class="watch">${n.watch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+<h3>台股公司</h3>${coBlock}
+${n.sup?`<h3>設備與材料供應商</h3>${chips(n.sup)}`:""}
+${(n.ev||[]).length?`<h3>法說會原話</h3><ul class="watch">${n.ev.map(v=>`<li><b>${esc(v.c)} ${esc(v.n||"")} ${esc(v.d)}</b>：「${esc(v.q)}」${v.note?` <span class="weak">${esc(v.note)}</span>`:""} ${transcriptFile(v.f)}</li>`).join("")}</ul><p class="note">法說引文來自語音辨識，數字請對照該場法說的錄音或簡報。</p>`:""}
+${n.subtree?`<h3>子樹</h3><p class="what"><a href="${esc(n.subtree)}.html">開啟「${esc(n.name)}」子樹</a></p>`:""}
+${n.glob?`<h3>海外與其他</h3><p class="what">${esc(n.glob)}</p>`:""}
+<h3>關聯節點</h3>${chips(n.rel)}
+<h3>來源</h3>${ids.length?`<ol class="src">${ids.map(i=>{const s=S[i];return`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.d?` <span class="weak">${esc(s.d)}</span>`:""}${s.w?' <span class="tag">社群整理，待查</span>':""}</li>`}).join("")}</ol>`:'<p class="note">本節點尚無來源。</p>'}
+<button class="btn back" type="button" data-back>回到地圖</button>`;
+}
+
+function select(id,scroll){
+  if(!N[id])return;sel=id;
+  document.querySelectorAll(".node").forEach(el=>{el.classList.toggle("sel",el.dataset.id===id);el.classList.toggle("rel",N[id].rel.includes(el.dataset.id))});
+  renderPanel(N[id]);draw();
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+  if(scroll&&innerWidth<1240)panel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+}
+
+controls.addEventListener("click",e=>{
+  const choice=e.target.closest("[data-view]");
+  if(!choice || choice.getAttribute("aria-pressed")==="true")return;
+  const map=choice.dataset.view==="map";
+  board.classList.toggle("map",map);
+  board.classList.toggle("list",!map);
+  for(const button of controls.querySelectorAll("button"))button.setAttribute("aria-pressed",String(button===choice));
+  panHint.hidden=true;
+  lastMapWidth=0;
+  draw();
+});
+board.addEventListener("click",e=>{const b=e.target.closest(".node");if(b)select(b.dataset.id,true)});
+panel.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){select(g.dataset.go,true);return}if(e.target.closest("[data-back]"))viewport.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})});
+
+$("#q").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase(),hits=$("#hits");
+  document.querySelectorAll(".node.hit").forEach(el=>el.classList.remove("hit"));
+  if(!q){hits.textContent="";return}
+  const m=D.nodes.filter(n=>n.name.toLowerCase().includes(q)||(n.aka||[]).some(a=>a.toLowerCase().includes(q))||n.co.some(c=>c.c.includes(q)||c.n.toLowerCase().includes(q)));
+  m.forEach(n=>document.getElementById("n-"+n.id).classList.add("hit"));
+  hits.textContent=m.length?`出現在 ${m.length} 個節點：${m.map(n=>n.name).join("、")}`:"沒有符合的節點";
+});
+
+const T=D.timeline,pct=w=>((w-T.from)/(T.to-T.from)*100).toFixed(2)+"%";
+const yrs=[2027,2028,2029].map(y=>`<span style="left:${pct(y)}">${y}</span>`).join("")+`<span style="left:auto;right:0;transform:none">2030</span>`;
+$("#tl").innerHTML=`<div class="trw" style="border:0;padding-bottom:0"><span></span><div class="yrs">${yrs}</div></div>`+T.rows.map(r=>`<div class="trw"><button type="button" class="tn" data-go="${r.n}">${esc(N[r.n].name)}</button><div><div class="trk"><span class="today" style="left:${pct(T.today)}"></span>${r.ev.map(e=>`<i class="dot ${e.k}" style="left:${pct(e.w)}" title="${esc(e.lab+" "+e.txt)}"></i>`).join("")}</div><div class="evs">${r.ev.map(e=>`<span><b>${esc(e.lab)}</b> ${esc(e.txt)}</span>`).join("")}</div></div></div>`).join("");
+$("#tl").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){select(g.dataset.go,false);document.getElementById("n-"+g.dataset.go).scrollIntoView({behavior:reduce?"auto":"smooth",block:"center",inline:"nearest"})}});
+
+const json=JSON.stringify(D,null,2);
+$("#json").textContent=json;
+$("#copy").addEventListener("click",async()=>{const m=$("#cmsg");try{await navigator.clipboard.writeText(json);m.textContent="已複製"}catch(e){m.textContent="無法自動複製，請展開下方 JSON 手動複製"}});
+
+if(window.ResizeObserver){
+  const ro=new ResizeObserver(draw);ro.observe(board);ro.observe(viewport);
+}else{
+  window.addEventListener("resize",draw);
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+const h=decodeURIComponent(location.hash.slice(1));
+const interactiveMap=$("#interactive-map");
+interactiveMap.hidden=false;
+try {
+  select(N[h]?h:D.meta.focus,false);
+  $("#static-flow").hidden=true;
+} catch (error) {
+  interactiveMap.hidden=true;
+  throw error;
+}
+controls.hidden=false;
+}
+</script>
+</body>
+</html>

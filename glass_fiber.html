@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玻纖布產業地圖</title>
+<style>
+/* VOICE work: an analyst's reference map, dense and calm
+   IDEA the page is a circuit board: nodes are pads, relations are copper traces
+   PICTURE the board: trunk top to bottom, supply side feeding the process zone from the left, board neighbours pushing the PCB node from the right
+   COLOUR solder-mask green board, copper traces, gold selection, violet for substitutes, white silkscreen; page white or near-black
+   TYPE Noto Sans TC 700 + Noto Sans TC
+   LAYOUT wide: title strip, five-column board, datasheet panel right; narrow: scrollable board with panel below, optional stacked list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1210);--ink:light-dark(#10201a,#e6efe9);--mut:light-dark(#4d6157,#a3b5ab);--line:light-dark(#dde6e0,#26362f);--paper:light-dark(#f5f8f6,#111c17);--acc:light-dark(#9a4a18,#ffb26b);--sky:light-dark(#2f7fc4,#8fd3ff);--red:light-dark(#d93a2b,#ff6b5e);--mask:light-dark(#0f3d2e,#0c3125);--pad:light-dark(#17513e,#134434);--silk:#eef5ef;--silk2:#b7cfc0;--cu:#c9834a;--gold:#f0c35a;--tight:#ff6b5e;--firm:#ffc444;--driver:#8fd3ff;--var:#c9a7ff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(black,white)){
+  :root{--bg:#fff;--ink:#10201a;--mut:#4d6157;--line:#dde6e0;--paper:#f5f8f6;--acc:#9a4a18;--sky:#2f7fc4;--red:#d93a2b;--mask:#0f3d2e;--pad:#17513e;color-scheme:light}
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,44px) max(24px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1720px;margin:0 auto}
+.forest-nav{max-width:1720px;margin:0 auto;padding:10px 24px 0}
+.forest-nav summary{display:list-item;width:fit-content;margin:0;padding:6px 0;font-weight:500}
+.forest-nav ul{margin:6px 0;padding-left:1.3em}.forest-nav li{padding:3px 0}
+header.band{padding-bottom:18px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px 40px;align-items:end}
+h1{font-size:clamp(30px,3.4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(22px,2.3vw,28px);line-height:1.2;letter-spacing:-.01em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:18px;margin:0;max-width:46em}
+.note{color:var(--mut);font-size:14px;margin:8px 0 0}
+.panel .note,.ev-file{overflow-wrap:anywhere}
+.static-flow{max-width:62rem;margin:auto;padding:clamp(16px,4vw,40px)}
+.static-stages{padding:0;list-style:none}
+.static-stages li{position:relative;padding:12px 16px;border:1px solid #859c91;border-radius:8px}
+.static-stages li+li{margin-top:24px}
+.static-stages li+li::before{content:"↓";position:absolute;bottom:100%;left:50%;height:24px;line-height:24px}
+.static-flow h2{font-size:1.1rem;margin:22px 0 4px}
+.tools{display:grid;gap:10px;justify-items:start;width:min(360px,100%)}
+.tools label{font-size:14px;color:var(--mut)}
+#q{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+#q:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#hits{font-size:14px;color:var(--mut);min-height:1.5em;margin:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pad{display:inline-block;width:10px;height:10px;border-radius:2px;flex:none}
+.st-tight{background:var(--tight)}
+.st-firm{background:var(--firm)}
+.st-driver{background:var(--driver)}
+.st-var{background:var(--var)}
+.st-unk{background:transparent;box-shadow:inset 0 0 0 1.5px var(--silk2)}
+.legend .st-unk,.panel .st-unk{box-shadow:inset 0 0 0 1.5px var(--mut)}
+.box{display:inline-block;width:18px;height:12px;border:1.5px solid var(--mut);border-radius:3px}
+.box.dash{border-style:dashed}
+.ln{display:inline-block;width:20px;border-top:2px solid var(--cu)}
+.ln.alt{border-top:2px dashed var(--var)}
+.main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;padding-top:0}
+.flow-controls:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:10px}
+.flow-controls button{font:inherit;font-size:14px;padding:8px 14px;min-height:44px;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.flow-controls button[aria-pressed=true]{color:var(--ink);font-weight:700;border-color:var(--acc)}
+.flow-controls button:focus-visible,.map-viewport:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.flow-controls .note{margin:0}
+.map-viewport{overflow-x:auto;overscroll-behavior-x:contain;border-radius:16px}
+.board{position:relative;background:var(--mask);border-radius:16px;padding:32px 22px 34px;color:var(--silk)}
+.board.map{display:grid;min-width:860px;grid-template-columns:minmax(0,.72fr) 64px minmax(0,1.8fr) 78px minmax(0,.92fr);align-items:stretch}
+.board.list{display:flex;flex-direction:column;gap:30px}
+.hole{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px #b9924a}
+.h1{top:10px;left:10px}.h2{top:10px;right:10px}.h3{bottom:10px;left:10px}.h4{bottom:10px;right:10px}
+#left{grid-column:1}
+#trunk{grid-column:3;display:grid;gap:36px;align-content:start;position:relative;z-index:1}
+#right{grid-column:5}
+.board.list #trunk{order:1;gap:8px}
+.board.list #left{order:2}
+.board.list #right{order:3}
+.side{display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative;z-index:1}
+.board.list .side{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(180px,100%),1fr));gap:10px}
+.board.list .side .bh{grid-column:1/-1}
+.bh{font-size:13px;color:var(--silk2);margin:0;line-height:1.45}
+.tier{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:center}
+.board.list .tier{grid-template-columns:minmax(0,1fr);gap:6px}
+.tl{font-size:13px;color:var(--silk2);line-height:1.35;white-space:pre-line;padding-left:4px}
+.board.list .tl{white-space:normal;padding-left:0}
+.row{display:grid;gap:10px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.zone .row{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px;outline:1px dashed color-mix(in srgb,var(--silk) 35%,transparent);outline-offset:7px;border-radius:4px}
+.board.list .row{grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr))}
+.board.list .zone .row{row-gap:10px;outline-offset:5px}
+.board.list .zone{margin-bottom:8px}
+.down{display:none}
+.board.list .down{display:block;text-align:center;color:var(--cu);font-size:18px;line-height:1}
+.node{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;padding:9px 10px;background:var(--pad);border:1px solid color-mix(in srgb,var(--silk) 38%,transparent);border-radius:6px;cursor:pointer;min-height:62px;color:var(--silk)}
+.node:hover{border-color:var(--silk)}
+.node:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.node.draft{border-style:dashed}
+.node.focus{border-color:var(--gold)}
+.board.map .node.focus{min-height:124px;justify-content:center}
+.node.focus .nm{font-size:18px}
+.node.sel{box-shadow:0 0 0 2px var(--gold);background:color-mix(in srgb,var(--pad),#ffffff 9%)}
+.node.rel{outline:1.5px dashed var(--gold);outline-offset:3px}
+.node.hit{outline:2px solid var(--driver);outline-offset:3px}
+.nm{display:flex;align-items:center;gap:7px;font-weight:500;font-size:15px;line-height:1.25}
+.sb{font-size:13px;color:var(--silk2);line-height:1.4}
+#tr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.board.list #tr{display:none}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 20px 24px}
+.pk{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:1px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;color:var(--mut)}
+.panel h2{font-size:30px;line-height:1.1;margin:8px 0 10px}
+.what{margin:0 0 14px}
+.kv{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:8px 12px;margin:0 0 6px;font-size:15px}
+.kv dt{color:var(--mut);font-weight:500}
+.kv dd{margin:0}
+.kv dd.b{font-weight:500}
+h3{font-size:15px;margin:20px 0 8px}
+.watch{margin:0;padding-left:1.1em;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut);font-size:13px}
+td.c{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.r{white-space:nowrap;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;min-height:40px}
+.chip:hover,.chip:focus-visible{border-color:var(--acc);outline:none}
+.src{font-size:14px;padding-left:1.5em;margin:0}
+.src li{margin-bottom:4px}
+a{color:var(--acc)}
+.weak{color:var(--mut)}
+.btn{font:inherit;font-size:15px;padding:10px 16px;border-radius:10px;border:1px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer;min-height:44px}
+.btn:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.back{margin-top:16px}
+.trw{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tn{all:unset;cursor:pointer;font-weight:500;font-size:15px;align-self:start;padding-top:2px}
+.tn:hover,.tn:focus-visible{color:var(--acc);text-decoration:underline}
+.trk{position:relative;height:26px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:12px;border-top:1px solid var(--line)}
+.dot{position:absolute;top:6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--cu);border:2px solid var(--bg)}
+.dot.dem{background:var(--sky)}
+.dot.gap{background:var(--red)}
+.today{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--mut)}
+.yrs{position:relative;height:22px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.yrs span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.evs{display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px;color:var(--mut);margin-top:4px}
+.evs b{color:var(--ink);font-weight:500;white-space:nowrap}
+.tlk{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mut);margin:0 0 12px}
+.tlk span{display:inline-flex;align-items:center;gap:6px}
+.tlk i{display:inline-block;width:11px;height:11px;border-radius:50%}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.card h3{margin:0 0 6px;font-size:17px;line-height:1.35}
+.card p{margin:0;font-size:15px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:24px 40px}
+.two p,.two li{font-size:15px}
+.two ul{padding-left:1.1em;margin:0}
+pre{max-height:360px;overflow:auto;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--acc);margin-top:12px;font-size:15px}
+#cmsg{font-size:14px;color:var(--mut);margin-left:10px}
+.sep{border-top:1px solid var(--line)}
+@media(min-width:1240px){.main{grid-template-columns:minmax(0,1fr) clamp(300px,23vw,400px)}.panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}.back{display:none}}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board{padding:26px 14px 28px}.trw{grid-template-columns:minmax(0,1fr);gap:4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;gap:12px;border:0;padding:2px 0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mut);flex:none;width:4.5em}}
+@media(prefers-reduced-motion:no-preference){.node{transition:box-shadow .15s,background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<nav class="forest-nav" aria-label="地圖導覽"><a href="index.html">回到產業地圖首頁</a></nav>
+<section class="static-flow" id="static-flow" aria-label="產業流程圖"><h1>電子級玻纖布產業地圖</h1><p>玻纖布的規格從紗線配方開始形成。開爐、織成胚布、表面處理與通過客戶認證，是四個不同的進度。</p><ol class="static-stages"><li><strong>礦物配料</strong><div>礦料與配料</div></li><li><strong>窯爐熔融</strong><div>玻璃窯爐</div></li><li><strong>纖維紗線</strong><div>玻纖紗・石英紗、石英紗・Q 紗</div></li><li><strong>織造加工</strong><div>整經與織布、退漿與表面處理</div></li><li><strong>成品玻纖布</strong><div>玻纖布</div></li></ol><h2>左：拉絲設備</h2><p>拉絲漏板</p><details><summary>查看 8 條節點連線</summary><ul><li>礦料與配料 → 玻璃窯爐（流向）</li><li>礦料與配料 → 石英紗・Q 紗（流向）</li><li>玻璃窯爐 → 玻纖紗・石英紗（流向）</li><li>拉絲漏板 → 玻纖紗・石英紗（供應）</li><li>玻纖紗・石英紗 → 整經與織布（流向）</li><li>石英紗・Q 紗 → 整經與織布（流向）</li><li>整經與織布 → 退漿與表面處理（製程順序）</li><li>退漿與表面處理 → 玻纖布（流向）</li></ul></details></section>
+<div id="interactive-map" hidden>
+<header class="band">
+  <div class="wrap top">
+    <div>
+      <h1 id="h-title"></h1>
+      <p class="lede" id="h-lede"></p>
+      <p class="note" id="h-note"></p>
+    </div>
+    <div class="tools">
+      <label for="q">搜尋公司或代號</label>
+      <input id="q" type="search" placeholder="例如：南亞、8358、台達電" autocomplete="off">
+      <p id="hits" aria-live="polite"></p>
+      <div class="legend" aria-label="圖例">
+        <span><i class="pad st-tight"></i>吃緊</span><span><i class="pad st-firm"></i>偏緊</span><span><i class="pad st-driver"></i>需求驅動</span><span><i class="pad st-var"></i>變數</span><span><i class="pad st-unk"></i>資料不足</span>
+        <span><i class="box"></i>有來源</span><span><i class="box dash"></i>AI 草稿</span><span><i class="ln"></i>因果、推進</span><span><i class="ln alt"></i>替代技術</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band main wrap" aria-label="產業地圖">
+  <div class="flow-view">
+    <div class="flow-controls" id="flow-controls" role="group" aria-label="地圖顯示方式" hidden>
+      <button type="button" data-view="map" aria-controls="board" aria-pressed="true">流程圖</button>
+      <button type="button" data-view="list" aria-controls="board" aria-pressed="false">清單</button>
+      <span class="note" id="pan-hint" hidden>可左右滑動圖面</span>
+    </div>
+    <div class="map-viewport" id="map-viewport" role="region" aria-label="流程圖與節點" tabindex="0">
+      <div class="board map" id="board">
+        <span class="hole h1"></span><span class="hole h2"></span><span class="hole h3"></span><span class="hole h4"></span>
+        <svg id="tr" aria-hidden="true"></svg>
+        <div id="left" class="side"></div>
+        <div id="trunk"></div>
+        <div id="right" class="side"></div>
+      </div>
+    </div>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</section>
+
+<section class="band sep">
+  <div class="wrap">
+    <h2 id="h-tl"></h2>
+    <div class="tlk"><span><i style="background:var(--cu)"></i>新產能開出</span><span><i style="background:var(--sky)"></i>需求事件</span><span><i style="background:var(--red)"></i>缺口或積壓</span><span>虛線為今天</span></div>
+    <div id="tl"></div>
+  </div>
+</section>
+
+<section class="band sep">
+  <div class="wrap">
+    <h2 id="h-ins"></h2>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<section class="band sep">
+  <div class="wrap two">
+    <div>
+      <h2>怎麼讀這張圖</h2>
+      <ul>
+        <li>中間由上而下是因果順序：原料 → 材料 → 基板 → 製程 → 成品 → 終端 → 電力 → 最終需求。</li>
+        <li>左側是供應側：製程用的設備、耗材與化學品，連線指向製程區。右側是需求側：放在板上或機櫃裡的鄰居，連線代表它們把 PCB 或機櫃規格往上推；紫色虛線是替代技術。</li>
+        <li>實線框表示節點內容有新聞來源；虛線框是 AI 草稿。公司列若標「未查證」，表示這次沒找到來源；「社群整理，待查」的來源可信度較低。</li>
+        <li>點方塊時，金色虛線框會標出跨鏈關聯，例如玻纖布換成 Q 布會縮短鑽針壽命。</li>
+      </ul>
+    </div>
+    <div>
+      <h2>地圖資料</h2>
+      <button class="btn" id="copy" type="button">複製資料 JSON</button><span id="cmsg" aria-live="polite"></span>
+      <details><summary>查看資料 JSON</summary><pre id="json"></pre></details>
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+{
+const D={"meta":{"tree_id":"glass_fiber","title":"電子級玻纖布產業地圖","short_title":"玻纖布產業地圖","version":"v1","asof":"2026-12-02","focus":"glass","leftLabel":"左：拉絲設備","rightLabel":"","lede":"玻纖布的規格從紗線配方開始形成。開爐、織成胚布、表面處理與通過客戶認證，是四個不同的進度。","timelineTitle":"從小量出貨到新廠量產規劃","insightsTitle":"讀懂玻纖布的四個差異","parent":"pcb_ai_server"},"tierName":{"src":"礦料","raw":"熔融","sub":"纖維紗","proc":"織造與後處理","board":"玻纖布","left":"拉絲設備","right":"板材需求"},"nodes":[{"id":"glass","name":"玻纖布","tier":"board","o":1,"status":"tight","cred":"partial","sub":"低膨脹布與低損耗布用途不同","what":"玻纖布在銅箔基板與封裝載板中提供補強。選材時，高速訊號和封裝尺寸穩定性關心的指標不同。","spec":"日東紡以低介電 NE／NER 系列對應高速傳輸，以低熱膨脹 T 系列支援封裝載板。","inertia":"日東紡將部分一般品產能轉做特種玻璃，並分開擴充紗線與布的設備。","pain":"建榮 2026 年 11 月法說確認，T-glass 自第二季出貨並逐步增量，NER 處理布仍在認證。日東紡另對 T-glass 公布跨年度擴供計畫。","limit":"織造、後處理與板材客戶驗證各有進度。試樣、小批量出貨及穩定供貨應分開追蹤。","watch":["建榮分品項出貨階段","福島新處理廠實際投產","板廠認證進度"],"src":[2,6,7,8,10,11],"rel":["yarn","quartz_yarn","glass_finish","glass_weave"],"co":[{"c":"1815","n":"富喬","r":"以自製電子級玻纖紗織布，揭露 E 玻璃製程。","s":[1,9]},{"c":"5340","n":"建榮","r":"電子級玻纖布製造商，2026 年 5 月已披露 T-glass 小批量出貨。","s":[8]}],"ev":[{"c":"5340","n":"建榮","d":"2025-05-15","f":"transcript.md","q":"已經通過部分客戶認證","note":"00:22:33，布廠回應 T-glass 當時進度，只到部分客戶認證。"},{"c":"2383","n":"台光電","d":"2025-05-02","f":"transcript.md","q":"目前是處於送樣的階段","note":"00:44:32，下游銅箔基板廠回應使用石英布的下一代產品進度，當時送樣，量產時間依客戶決定。"}],"aka":[],"checked":"2026-12-02","judgments":[{"label":"J001 玻纖布是否同時卡住 CCL 與 ABF 載板？（2026-12-03）","file":"J001_glass_2026-12-03.html"}]},{"id":"mineral_batch","name":"礦料與配料","tier":"src","o":1,"status":"unk","cred":"partial","sub":"一般玻璃與石英採不同原料","what":"一般電子紗由多種礦料調配，熔融石英纖維則走高純度二氧化矽路線。","spec":"富喬說明其 E 玻璃使用包括高嶺土、石灰石、矽砂在內的原料；聖戈班石英路線包括提純。","inertia":"（推論）紗線變更玻璃配方時，須回到原料純度與混料條件驗證。","pain":"通用礦料供應量不足以判定特定電子級配方的合格來源。","limit":"各配方有不同化學組成，E 玻璃製程資料不能直接套用到石英紗。","watch":["原料純度","玻璃配方與品級"],"src":[1,5],"rel":["glass_furnace","quartz_yarn"],"co":[{"c":"1815","n":"富喬","r":"揭露自家 E 玻璃配料，屬使用端。","s":[1]}],"ev":[],"aka":[],"checked":"2026-12-02"},{"id":"glass_furnace","name":"玻璃窯爐","tier":"raw","o":1,"status":"unk","cred":"partial","sub":"開爐後還要驗證可用紗","what":"窯爐將玻璃配料熔成均勻玻璃液，再導入拉絲設備。","spec":"日東紡在台灣擴充特種紗熔爐，在日本擴充高附加價值品種，兩地工程的產品和工序不同。","inertia":"（推論）熔爐擴建先改變前段條件，合格紗與布仍須沿產線驗證。","pain":"新窯投資進度與合格紗出貨量的差距未按紗種公開。","limit":"用富喬一般玻纖廠點火的案例，無法推算其他特種玻纖爐的調機工期。","watch":["特種玻纖爐啟用","分紗種實際產量"],"src":[1,2,6,9],"rel":["mineral_batch","glass_bushing","yarn"],"co":[{"c":"1815","n":"富喬","r":"以自製電子級玻纖紗織布，揭露 E 玻璃製程。","s":[1,9]}],"ev":[{"c":"1802","n":"台玻","d":"2024-12-05","f":"transcript.md","q":"那我們是從玻璃窯爐做紗","note":"00:10:36，台玻說明電子級玻纖材料前段為窯爐拉紗，未指石英紗。"}],"aka":[],"checked":"2026-12-02"},{"id":"glass_bushing","name":"拉絲漏板","tier":"left","o":1,"status":"unk","cred":"partial","sub":"高溫下維持噴嘴形狀","what":"玻璃液從漏板的細孔流出，再被拉伸成單纖。","spec":"富喬的 E 玻璃使用白金抽絲盒。田中提供玻璃熔製設備材料，含耐高溫蠕變的漏板底板材。","inertia":"（推論）孔口、溫度或板形改變時，需要核對拉絲條件與紗線品質。","pain":"材料要承受高溫和長時間使用，公開型錄未提供台灣特種紗廠的實際更換週期。","limit":"原廠材料性能沒有提供每座窯爐可穩定拉絲的實績。","watch":["漏板使用壽命","線徑與斷絲紀錄"],"src":[1,2,3],"rel":["glass_furnace","yarn"],"co":[],"ev":[],"aka":[],"checked":"2026-12-02","glob":"田中貴金屬供應玻璃熔製與漏板材料（來源 3）。"},{"id":"yarn","name":"玻纖紗・石英紗","tier":"sub","o":1,"status":"driver","cred":"partial","sub":"低介電紗與石英紗分路追蹤","what":"玻璃液拉成單纖，集束後依用途撚成紗。此節點概覽電子級紗，石英路線另有專節。","spec":"電子級紗依用途與配方分路。低介電紗著重傳輸特性，低膨脹紗用於尺寸穩定，高純石英紗則是另一種材料。","inertia":"日東紡同時擴充玻纖紗與織布製程，兩道製程的產能單位不同。","pain":"日東紡 2026 年 11 月表示，低介電紗有庫存餘裕而帶動銷售；T-glass 需求仍強。台廠石英紗各料號的可供量及認證仍待查。","limit":"富喬揭露的名目產能以特定規格換算；無法直接換成相同數量的高階紗。","watch":["紗種別的可供量","台日各廠分工"],"src":[1,2,6,7,9,11],"rel":["glass_bushing","quartz_yarn","glass_weave"],"co":[{"c":"1815","n":"富喬","r":"以自製電子級玻纖紗織布，揭露 E 玻璃製程。","s":[1,9]}],"ev":[{"c":"5340","n":"建榮","d":"2024-11-22","f":"transcript.md","q":"那公司會確保原料的供應狀態","note":"00:24:50，織布廠回應高階玻纖布供料安排。紗種辨識不清，僅採原料備供說明。"}],"aka":[],"checked":"2026-12-02"},{"id":"quartz_yarn","name":"石英紗・Q 紗","tier":"sub","o":2,"status":"unk","cred":"partial","sub":"從高純石英到可織紗線","what":"石英紗以高純二氧化矽為基礎，用連續纖維製成單紗或合股紗，再依規格織成布。","spec":"聖戈班 Quartzel 系列是可查證的熔融石英纖維與紗產品；電子板材用途仍要核對實際布號與認證。","inertia":"（推論）有石英纖維產品後，板材廠仍要與布廠共同開發織造及加工條件。","pain":"目前可確認工法及產品型態，台灣特定 Q 紗料號、認證客戶及可售產量仍待查。","limit":"原絲技術資料或下游 Q 布送樣，都不能直接證明某一家台灣紗廠已獲量產訂單。","watch":["高純原料規格","可供織布的紗號","客戶認證"],"src":[4,5],"rel":["mineral_batch","yarn","glass_weave"],"co":[],"ev":[],"aka":[],"checked":"2026-12-02","glob":"聖戈班提供 Quartzel 熔融石英紗與相關織物。"},{"id":"glass_weave","name":"整經與織布","tier":"proc","o":1,"status":"unk","cred":"partial","sub":"先做胚布，再做表面處理","what":"經紗經整經、上漿，織機再將經、緯紗交織成胚布。","spec":"日東紡型錄說明，鋼筘決定經紗排列密度，織機送入緯紗。不同織法與紗號對應不同布規。","inertia":"（推論）同一織機在不同布種的有效產出不同，換規格時需重新對照紗線與織造條件。","pain":"布廠可具備織造能力，卻仍在等特定紗源或特種布認證。建榮的特種布依品項揭露進度。","limit":"一般布名目米數以特定布種為基準，不應當作高階布可交付數量。","watch":["胚布產量","織機改造","布寬與織密"],"src":[1,2,6,8,9],"rel":["yarn","quartz_yarn","glass_finish"],"co":[{"c":"1815","n":"富喬","r":"以自製電子級玻纖紗織布，揭露 E 玻璃製程。","s":[1,9]},{"c":"5340","n":"建榮","r":"電子級玻纖布製造商，2026 年 5 月已披露 T-glass 小批量出貨。","s":[8]}],"ev":[],"aka":[],"checked":"2026-12-02"},{"id":"glass_finish","name":"退漿與表面處理","tier":"proc","o":2,"status":"unk","cred":"partial","sub":"處理後的布須配合樹脂","what":"胚布先去除織布用的漿料，再以表面處理劑調整玻纖和樹脂的界面，最後檢驗。","spec":"日東紡列出加熱清潔、後處理槽及最終檢驗；富喬說明其玻纖布有矽烷處理。","inertia":"（推論）下游樹脂系統改變時，布的表面處理和含浸測試要一起確認。","pain":"胚布通過織造與處理布通過客戶測試有不同門檻。現有資料未揭露個別客戶驗收良率。","limit":"處理劑及樹脂的相容性涉及界面黏著，不能用通過單一布種的結果代替其他組合。","watch":["退漿與處理良率","樹脂相容性測試","處理布客戶驗收"],"src":[1,2,8],"rel":["glass_weave","glass"],"co":[{"c":"1815","n":"富喬","r":"自製玻纖布製程含矽烷表面處理。","s":[1]}],"ev":[],"aka":[],"checked":"2026-12-02"}],"sources":[{"id":1,"t":"富喬：電子玻纖紗、布製程","u":"https://www.ffg.com.tw/cn/q/om/om25.pdf#page=47","note":"閱覽 2026-12-02。公司說明 E 玻璃配料、窯爐、白金抽絲盒與矽烷處理。"},{"id":2,"t":"日東紡：玻纖與玻纖布製造方法","u":"https://pub-mediabox-storage.rxweb-prd.com/exhibitor/document/exh-c6d48924-311f-4fdf-b723-e37aee76b665/676f4064-2a6f-461f-b720-24f575d3d73f.pdf#page=4","note":"閱覽 2026-12-02。原廠型錄，收錄紡紗、整經上漿、織布、退漿、後處理及檢驗順序。"},{"id":3,"t":"田中貴金屬：玻璃熔製用鉑材","u":"https://wovn-origin.tanaka-preciousmetals.com/en/products/pt_materials_for_the_glass_melting_equipment.html","note":"閱覽 2026-12-02。漏板底板材料與高溫抗蠕變。"},{"id":4,"t":"聖戈班：熔融石英纖維產品","u":"https://www.advanced-ceramic-composites.saint-gobain.com/products/quartzel","note":"閱覽 2026-12-02。確認石英纖維、紗及織物類別。"},{"id":5,"t":"聖戈班：石英纖維製造方法","u":"https://files.engineering.com/files/57714902-4e8d-47a8-a2af-944f1062207c/Saint-Gobain_Quartzel_Brochure_and_Technical_Data.pdf#page=5","note":"閱覽 2026-12-02。原廠型錄說明石英晶體提純、熔融與纖維化。"},{"id":6,"t":"日東紡：台日特種紗布擴產分工","u":"https://www.nittobo.co.jp/eng/ir/pdf/Nittobo_Integrated-Report_2026.pdf#page=34","note":"閱覽 2026-12-02。嘉義擴增熔爐，福島擴布料加工。注意 FY2027 為公司會計年度。","d":"2026"},{"id":7,"t":"日東紡：第一季法說特種布供需","u":"https://docs.publicnow.com/viewDoc?filename=47746%5CEXT%5C4A056C6121763F5CC9ECA93BF7036456110E2636_747595EA0885BB797826E9FC5BF5AD81C897D543.PDF#page=1","note":"閱覽 2026-12-02。日東紡法說問答，T-glass 需求強且擴產效果尚未充分顯現。","d":"2026-08-05"},{"id":8,"t":"建榮：T-glass 已小批量出貨","u":"https://www.baotek.com.tw/upload/2026Q1conference-cht.pdf#page=18","note":"閱覽 2026-12-02。簡報第 18 頁，區分量產準備、小批量出貨與 NER-glass 認證測試。","d":"2026-05-15"},{"id":9,"t":"富喬：電子玻纖紗布一貫生產","u":"https://www.ffg.com.tw/company1.asp","note":"閱覽 2026-12-02。不同玻纖紗與布規格的名目產能各有假設。"},{"id":10,"t":"建榮：T 布逐步增量、NER 處理布仍在認證","u":"https://www.baotek.com.tw/upload/2026Q3conference-cht.pdf#page=16","d":"2026-11-13","note":"閱覽 2026-12-02。公司法說原檔第 16 頁；T-glass 自第二季起出貨，不同布種應分開看。"},{"id":11,"t":"日東紡：低介電紗庫存與 T 布增產規劃","u":"https://ssl4.eir-parts.net/doc/3110/ir_material_for_fiscal_ym1/217341/00.pdf","d":"2026-11-05","note":"閱覽 2026-12-02。公司法說問答第 1–2 頁；低介電玻纖紗有庫存餘裕，T-glass 需求仍強。FY2029 相對 FY2028 供應量增加約 20% 是目標。"}],"tiers":[{"id":"src","label":"礦物\n配料","zone":false},{"id":"raw","label":"窯爐\n熔融","zone":false},{"id":"sub","label":"纖維\n紗線","zone":false},{"id":"proc","label":"織造\n加工","zone":true},{"id":"board","label":"成品\n玻纖布","zone":false}],"edges":[{"f":"mineral_batch","t":"glass_furnace","k":"flow"},{"f":"mineral_batch","t":"quartz_yarn","k":"flow"},{"f":"glass_furnace","t":"yarn","k":"flow"},{"f":"glass_bushing","t":"yarn","k":"feed"},{"f":"yarn","t":"glass_weave","k":"flow"},{"f":"quartz_yarn","t":"glass_weave","k":"flow"},{"f":"glass_weave","t":"glass_finish","k":"seq"},{"f":"glass_finish","t":"glass","k":"flow"}],"timeline":{"from":2026,"to":2030,"today":2026.92,"rows":[{"n":"glass","ev":[{"w":2026.37,"lab":"2026/5","txt":"建榮披露 T-glass 完成小批量出貨","k":"cap","s":[8]},{"w":2026.87,"lab":"2026/11","txt":"建榮披露 T-glass 出貨增量，NER 處理布仍在認證","k":"cap","s":[10]}]},{"n":"glass_finish","ev":[{"w":2027.75,"lab":"FY2027（計畫）","txt":"日東紡規劃福島新加工廠在該會計年度開始量產","k":"cap","s":[6]}]}]},"insights":[{"h":"熔爐與織機擴的是不同產能","p":"日東紡在嘉義增加玻璃熔製能力，在福島擴布料加工。（推論）要估計能交付的成品布，兩端都要看。"},{"h":"低膨脹與低介電服務不同需求","p":"封裝載板重視尺寸穩定，高速傳輸板重視訊號損耗。兩種布可以同時吃緊，但需要分開追蹤供應與驗證。"},{"h":"從胚布到處理布還有驗證","p":"玻纖布要退漿並依樹脂系統處理表面。建榮的簡報分開披露不同布種的認證與小量出貨進度。"},{"h":"噸與公尺背後都有規格","p":"富喬分別以特定紗號與布號表示滿產時的名目產能。（推論）產品組合變化後，未註明品級的擴產數字不足以推估高階布交期。"}],"schema_version":1};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ST={tight:"吃緊",firm:"偏緊",driver:"需求驅動",var:"變數",unk:"資料不足"};
+const CR={news:"有新聞來源",partial:"部分有來源",ai:"AI 草稿"};
+const N=Object.fromEntries(D.nodes.map(n=>[n.id,n]));
+const S=Object.fromEntries(D.sources.map(s=>[s.id,s]));
+const board=$("#board"),trunk=$("#trunk"),left=$("#left"),right=$("#right"),svg=$("#tr"),panel=$("#panel");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const viewport=$("#map-viewport"),controls=$("#flow-controls"),panHint=$("#pan-hint");
+let lastMapWidth=0;
+let sel=D.meta.focus;
+const byTier=t=>D.nodes.filter(n=>n.tier===t).sort((a,b)=>a.o-b.o);
+$("#h-title").textContent=D.meta.title;
+$("#h-lede").textContent=D.meta.lede||"";
+$("#h-note").textContent=`${D.meta.version}，資料截至 ${D.meta.asof}。內容由 AI 依公開資料整理，多數數字是法人或研調預估，使用前請以公司法說與公告驗證。點任一方塊看詳情。`+(D.meta.parent?` 上層地圖：${D.meta.parent}`:"");
+$("#h-tl").textContent=D.meta.timelineTitle||"產能開出時間軸";
+$("#h-ins").textContent=D.meta.insightsTitle||"跨鏈觀察";
+$("#cards").innerHTML=(D.insights||[]).map(c=>`<div class="card"><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p></div>`).join("");
+
+const nodeBtn=n=>`<button type="button" class="node${n.cred==="ai"?" draft":""}${n.id===D.meta.focus?" focus":""}" id="n-${n.id}" data-id="${n.id}" aria-label="${esc(n.name)}，${ST[n.status]}"><span class="nm"><i class="pad st-${n.status}"></i>${esc(n.name)}</span><span class="sb">${esc(n.sub)}</span></button>`;
+trunk.innerHTML=D.tiers.map((t,i)=>{const ns=byTier(t.id);return (i?'<div class="down" aria-hidden="true">↓</div>':"")+`<div class="tier${t.zone?" zone":""}" id="t-${t.id}"><div class="tl">${esc(t.label)}</div><div class="row" style="--n:${ns.length}">${ns.map(nodeBtn).join("")}</div></div>`}).join("");
+left.innerHTML=`<p class="bh">${esc(D.meta.leftLabel)}</p>`+byTier("left").map(nodeBtn).join("");
+right.innerHTML=`<p class="bh">${esc(D.meta.rightLabel)}</p>`+byTier("right").map(nodeBtn).join("");
+
+const pathD=(p,r=7)=>{let d=`M${p[0][0]} ${p[0][1]}`;for(let i=1;i<p.length-1;i++){const[a,b]=p[i-1],[x,y]=p[i],[c,e]=p[i+1];const l1=Math.hypot(x-a,y-b),l2=Math.hypot(c-x,e-y);const q=Math.min(r,l1/2,l2/2);if(q<0.5){d+=` L${x} ${y}`;continue}d+=` L${x-(x-a)/l1*q} ${y-(y-b)/l1*q} L${x+(c-x)/l2*q} ${y+(e-y)/l2*q}`}const z=p[p.length-1];return d+` L${z[0]} ${z[1]}`};
+const vert=(a,c)=>{const lo=Math.max(a.l,c.l)+14,hi=Math.min(a.r,c.r)-14,y1=a.b,y2=c.t-2;if(lo<=hi){const pref=a.w<c.w?a.cx:c.cx,x=Math.min(hi,Math.max(lo,pref));return[[x,y1],[x,y2]]}const m=(y1+y2)/2;return[[a.cx,y1],[a.cx,m],[c.cx,m],[c.cx,y2]]};
+const horiz=(a,c)=>{const y=(Math.max(a.t,c.t)+Math.min(a.b,c.b))/2;return[[a.r,y],[c.l-2,y]]};
+
+function busLines(srcs,tg,side,gapEdge,lo,hi,out){
+  const gap=side==="R"?gapEdge-tg.r:tg.l-gapEdge,ex=side==="R"?tg.r+2:tg.l-2;
+  const up=srcs.filter(x=>x.r.cy<tg.cy).sort((a,b)=>a.r.cy-b.r.cy),dn=srcs.filter(x=>x.r.cy>=tg.cy).sort((a,b)=>b.r.cy-a.r.cy);
+  const n=srcs.length,ys=k=>n>1?tg.t+12+k*(tg.h-24)/(n-1):tg.cy;
+  const bx=(i,m)=>{const d=gap*(lo+(hi-lo)*(i+1)/(m+1));return side==="R"?tg.r+d:tg.l-d};
+  const sx=r=>side==="R"?r.l:r.r;
+  up.forEach((x,i)=>{const X=bx(i,up.length),y=ys(i);out.push({e:x.e,p:[[sx(x.r),x.r.cy],[X,x.r.cy],[X,y],[ex,y]]})});
+  dn.forEach((x,j)=>{const X=bx(j,dn.length),y=ys(n-1-j);out.push({e:x.e,p:[[sx(x.r),x.r.cy],[X,x.r.cy],[X,y],[ex,y]]})});
+}
+
+function draw(){
+  if(board.classList.contains("list"))return;
+  const width=viewport.clientWidth;
+  panHint.hidden=board.clientWidth<=width;
+  if(!panHint.hidden && width && width!==lastMapWidth){
+    viewport.scrollLeft+=trunk.getBoundingClientRect().left+trunk.clientWidth/2-viewport.getBoundingClientRect().left-width/2;
+  }
+  lastMapWidth=width;
+  const b=board.getBoundingClientRect();
+  const rect=el=>{const r=el.getBoundingClientRect();return{l:r.left-b.left,t:r.top-b.top,r:r.right-b.left,b:r.bottom-b.top,w:r.width,h:r.height,cx:(r.left+r.right)/2-b.left,cy:(r.top+r.bottom)/2-b.top}};
+  const R=id=>rect(document.getElementById("n-"+id));
+  const lines=[];
+  for(const e of D.edges){
+    if(e.k==="flow"||e.k==="seq"){const a=R(e.f),c=R(e.t);let p;if(e.k==="seq"&&c.t<a.b-2&&c.l>=a.r-2)p=horiz(a,c);else if(c.t>=a.b-2)p=vert(a,c);else p=horiz(a,c);lines.push({e,p})}
+    else if(e.k==="alt"){const a=R(e.f),c=R(e.t);const[u,d]=a.t<c.t?[a,c]:[c,a];lines.push({e,p:vert(u,d),alt:true})}
+  }
+  const tgEl=id=>document.getElementById("n-"+id)||document.getElementById("t-"+id);
+  const sideBus=(k,side,colTier)=>{
+    const col=byTier(colTier).map(n=>R(n.id));if(!col.length)return;
+    const gapEdge=side==="R"?Math.min(...col.map(r=>r.l)):Math.max(...col.map(r=>r.r));
+    const es=D.edges.filter(e=>e.k===k&&tgEl(e.t)&&N[e.f]&&N[e.f].tier===colTier);
+    const gs=[...new Set(es.map(e=>e.t))].map(t=>({t,r:rect(tgEl(t)),m:es.filter(e=>e.t===t)})).sort((a,b)=>b.r.cy-a.r.cy);
+    const total=es.length;let acc=.04;
+    for(const g of gs){const share=.94*g.m.length/total;busLines(g.m.map(e=>({e,r:R(e.f)})),g.r,side,gapEdge,acc,acc+share-.02,lines);acc+=share}
+  };
+  sideBus("push","R","right");
+  sideBus("feed","L","left");
+  const s=N[sel]||{};
+  const hot=l=>l.e.f===sel||l.e.t===sel||(l.e.k==="feed"&&(s.sup||[]).includes(l.e.f));
+  const col=l=>l.alt?(hot(l)?"#e2cfff":"#c9a7ff"):(hot(l)?"#ffb26b":"#c9834a");
+  const one=l=>{const h=hot(l),p=l.p[0];return`<path d="${pathD(l.p)}" fill="none" stroke="${col(l)}" stroke-width="${h?2.6:1.6}" opacity="${h?1:.8}"${l.alt?' stroke-dasharray="4 4"':` marker-end="url(#a${h?1:0})"`}/>`+(l.alt?"":`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="none" stroke="${col(l)}" stroke-width="1.5"/>`)};
+  svg.innerHTML=`<defs><marker id="a0" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#c9834a"/></marker><marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#ffb26b"/></marker></defs>`+lines.filter(l=>!hot(l)).map(one).join("")+lines.filter(hot).map(one).join("");
+}
+
+function renderPanel(n){
+  const transcriptFile=path=>{
+    const name=path.split(/[\\/]/).pop();
+    return '<span class="ev-file weak" title="'+esc(path)+'">'+esc(name)+'</span>';
+  };
+  const ids=[...new Set([...(n.src||[]),...n.co.flatMap(c=>c.s||[])])];
+  const num=Object.fromEntries(ids.map((id,i)=>[id,i+1]));
+  const refs=a=>a&&a.length?a.map(i=>num[i]).join("、"):'<span class="tag">未查證</span>';
+  const rows=n.co.map(c=>`<tr><td class="c" data-l="代號">${esc(c.c||"—")}</td><td class="c" data-l="公司">${esc(c.n)}</td><td data-l="角色">${esc(c.r)}</td><td class="r" data-l="來源">${refs(c.s)}</td></tr>`).join("");
+  const chips=a=>`<div class="chips">${a.filter(r=>N[r]).map(r=>`<button type="button" class="chip" data-go="${r}">${esc(N[r].name)}</button>`).join("")}</div>`;
+  const coBlock=n.co.length?`<table class="stack"><thead><tr><th>代號</th><th>公司</th><th>角色與觀察點</th><th>來源</th></tr></thead><tbody>${rows}</tbody></table>`:`<p class="note">${n.tier==="proc"?"這一步在板廠內完成，相關台股請看 PCB 成品與下方的設備、材料供應商。":"本節點沒有直接對應的台股公司。"}</p>`;
+  panel.innerHTML=`<div class="pk"><span>${esc(D.tierName[n.tier])}</span><span class="tag"><i class="pad st-${n.status}"></i>${ST[n.status]}</span><span class="tag">${CR[n.cred]}</span></div>
+<h2>${esc(n.name)}</h2><p class="what">${esc(n.what)}</p>
+${(n.judgments||[]).map(j=>`<p class="what"><a href="judgments/${encodeURIComponent(j.file)}">${esc(j.label)}</a></p>`).join("")}
+<dl class="kv">${n.push?`<dt>推進力</dt><dd class="b">${esc(n.push)}</dd>`:""}<dt>規格</dt><dd>${esc(n.spec)}</dd></dl>
+<h3>慣性、痛點、限制</h3><dl class="kv"><dt>慣性</dt><dd>${esc(n.inertia)}</dd><dt>痛點</dt><dd>${esc(n.pain)}</dd><dt>限制</dt><dd>${esc(n.limit)}</dd></dl>
+<h3>接下來要盯</h3><ul class="watch">${n.watch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
+<h3>台股公司</h3>${coBlock}
+${n.sup?`<h3>設備與材料供應商</h3>${chips(n.sup)}`:""}
+${(n.ev||[]).length?`<h3>法說會原話</h3><ul class="watch">${n.ev.map(v=>`<li><b>${esc(v.c)} ${esc(v.n||"")} ${esc(v.d)}</b>：「${esc(v.q)}」${v.note?` <span class="weak">${esc(v.note)}</span>`:""} ${transcriptFile(v.f)}</li>`).join("")}</ul><p class="note">法說引文來自語音辨識，數字請對照該場法說的錄音或簡報。</p>`:""}
+${n.subtree?`<h3>子樹</h3><p class="what"><a href="${esc(n.subtree)}.html">開啟「${esc(n.name)}」子樹</a></p>`:""}
+${n.glob?`<h3>海外與其他</h3><p class="what">${esc(n.glob)}</p>`:""}
+<h3>關聯節點</h3>${chips(n.rel)}
+<h3>來源</h3>${ids.length?`<ol class="src">${ids.map(i=>{const s=S[i];return`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.d?` <span class="weak">${esc(s.d)}</span>`:""}${s.w?' <span class="tag">社群整理，待查</span>':""}</li>`}).join("")}</ol>`:'<p class="note">本節點尚無來源。</p>'}
+<button class="btn back" type="button" data-back>回到地圖</button>`;
+}
+
+function select(id,scroll){
+  if(!N[id])return;sel=id;
+  document.querySelectorAll(".node").forEach(el=>{el.classList.toggle("sel",el.dataset.id===id);el.classList.toggle("rel",N[id].rel.includes(el.dataset.id))});
+  renderPanel(N[id]);draw();
+  try{history.replaceState(null,"","#"+id)}catch(e){}
+  if(scroll&&innerWidth<1240)panel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
+}
+
+controls.addEventListener("click",e=>{
+  const choice=e.target.closest("[data-view]");
+  if(!choice || choice.getAttribute("aria-pressed")==="true")return;
+  const map=choice.dataset.view==="map";
+  board.classList.toggle("map",map);
+  board.classList.toggle("list",!map);
+  for(const button of controls.querySelectorAll("button"))button.setAttribute("aria-pressed",String(button===choice));
+  panHint.hidden=true;
+  lastMapWidth=0;
+  draw();
+});
+board.addEventListener("click",e=>{const b=e.target.closest(".node");if(b)select(b.dataset.id,true)});
+panel.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){select(g.dataset.go,true);return}if(e.target.closest("[data-back]"))viewport.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})});
+
+$("#q").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase(),hits=$("#hits");
+  document.querySelectorAll(".node.hit").forEach(el=>el.classList.remove("hit"));
+  if(!q){hits.textContent="";return}
+  const m=D.nodes.filter(n=>n.name.toLowerCase().includes(q)||(n.aka||[]).some(a=>a.toLowerCase().includes(q))||n.co.some(c=>c.c.includes(q)||c.n.toLowerCase().includes(q)));
+  m.forEach(n=>document.getElementById("n-"+n.id).classList.add("hit"));
+  hits.textContent=m.length?`出現在 ${m.length} 個節點：${m.map(n=>n.name).join("、")}`:"沒有符合的節點";
+});
+
+const T=D.timeline,pct=w=>((w-T.from)/(T.to-T.from)*100).toFixed(2)+"%";
+const yrs=[2027,2028,2029].map(y=>`<span style="left:${pct(y)}">${y}</span>`).join("")+`<span style="left:auto;right:0;transform:none">2030</span>`;
+$("#tl").innerHTML=`<div class="trw" style="border:0;padding-bottom:0"><span></span><div class="yrs">${yrs}</div></div>`+T.rows.map(r=>`<div class="trw"><button type="button" class="tn" data-go="${r.n}">${esc(N[r.n].name)}</button><div><div class="trk"><span class="today" style="left:${pct(T.today)}"></span>${r.ev.map(e=>`<i class="dot ${e.k}" style="left:${pct(e.w)}" title="${esc(e.lab+" "+e.txt)}"></i>`).join("")}</div><div class="evs">${r.ev.map(e=>`<span><b>${esc(e.lab)}</b> ${esc(e.txt)}</span>`).join("")}</div></div></div>`).join("");
+$("#tl").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){select(g.dataset.go,false);document.getElementById("n-"+g.dataset.go).scrollIntoView({behavior:reduce?"auto":"smooth",block:"center",inline:"nearest"})}});
+
+const json=JSON.stringify(D,null,2);
+$("#json").textContent=json;
+$("#copy").addEventListener("click",async()=>{const m=$("#cmsg");try{await navigator.clipboard.writeText(json);m.textContent="已複製"}catch(e){m.textContent="無法自動複製，請展開下方 JSON 手動複製"}});
+
+if(window.ResizeObserver){
+  const ro=new ResizeObserver(draw);ro.observe(board);ro.observe(viewport);
+}else{
+  window.addEventListener("resize",draw);
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+const h=decodeURIComponent(location.hash.slice(1));
+const interactiveMap=$("#interactive-map");
+interactiveMap.hidden=false;
+try {
+  select(N[h]?h:D.meta.focus,false);
+  $("#static-flow").hidden=true;
+} catch (error) {
+  interactiveMap.hidden=true;
+  throw error;
+}
+controls.hidden=false;
+}
+</script>
+</body>
+</html>
