@@ -676,14 +676,12 @@ for(const level of ['product','rd','theme']){
    sectionNodes.taiwan.append(card);
  }
 }
-function openTaiwanAnchor(){
+function openGuideAnchor(){
  const id=location.hash.slice(1);
- if(!/^tw-\d+$/.test(id))return;
+ if(!/^(tw-\d+|route-[a-z][a-z0-9_]*)$/.test(id))return;
  const card=byId(id);
  if(card){card.open=true;card.scrollIntoView({block:'start'});}
 }
-openTaiwanAnchor();
-window.addEventListener('hashchange',openTaiwanAnchor);
 if(glossary.length){
  const grid=element('div','gloss-grid');
  for(const g of glossary)grid.append(entryDetails(g.term,[array(g.aka).length?element('p','meta',array(g.aka).join(' · ')):null,
@@ -709,9 +707,8 @@ function updateNav(){
 let ticking=false;
 window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{updateNav();ticking=false;});}},{passive:true});
 updateNav();
-if(location.hash && location.hash.startsWith('#route-')){
- const detail=byId(location.hash.slice(1));if(detail)detail.open=true;
-}
+openGuideAnchor();
+window.addEventListener('hashchange',openGuideAnchor);
 </script>
 </body>
 </html>
