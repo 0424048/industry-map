@@ -465,6 +465,92 @@ body.mk-reading #toTop{display:none}
 @media(max-width:370px){.mk-row{gap:6px 4px;padding:12px 6px}.mk-row small{font-size:.71rem}.mk-row b{font-size:.8rem}.mk-firm,.mk-price{font-size:.96rem}}
 
 #tw-waves,.wv-case,#wv-scenarios,#wv-groups{scroll-margin-top:12px}
+.wv-group,.pt-entry{scroll-margin-top:15px}
+.wv-group>small,.us-row>small{margin-top:10px;letter-spacing:.04em;font-weight:650}
+.wv-group>p{margin-bottom:6px}
+.wv-group .wv-title a{font-size:.8rem}
+.us-row{margin:8px 0 0}
+.us-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.us-ref{max-width:100%;min-width:0}
+.us-ref summary{display:flex;align-items:center;gap:7px;cursor:pointer;padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--blue);font-size:.86rem;background:var(--bg);min-height:38px;line-height:1.4}
+.us-ref summary::-webkit-details-marker{display:none}
+.us-ref summary span{font-size:.8rem;color:var(--muted)}
+.us-ref summary:after{content:"＋";margin-left:auto}
+.us-ref[open] summary:after{content:"−"}
+.us-ref[open]{flex-basis:100%}
+.us-ref[open] summary,.us-ref summary:hover{border-color:var(--blue)}
+.us-ref>div{padding:10px 12px;background:var(--bg);border-radius:0 0 8px 8px;font-size:.9rem}
+.us-ref>div p{margin:4px 0 8px}
+.us-ref>div a{font-size:.84rem;font-weight:650}
+#tw-potential{font-variant-numeric:tabular-nums}
+.pt-tools{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;margin:18px 0 6px}
+.pt-tools label{font-size:.87rem;font-weight:600;color:var(--muted)}
+.pt-tools select{border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--green);background:var(--paper);min-height:44px;padding:6px 9px}
+.pt-grid{display:grid;grid-template-columns:minmax(200px,1.65fr) repeat(2,minmax(90px,1fr)) repeat(3,minmax(90px,1.03fr));align-items:center;text-align:center;gap:0 6px}
+.pt-head{margin-top:14px;font-size:.87rem;font-weight:650;background:var(--tint);padding:10px 12px;color:var(--green);border-radius:9px}
+.pt-label,.pt-head span:first-child{text-align:left}
+.pt-label{display:flex;gap:12px;align-items:center}
+.pt-label strong{display:block;font-size:1.04rem;line-height:1.45}
+.pt-label a{font-size:.81rem;text-decoration:none;font-weight:600}
+.pt-rank{display:inline-flex;width:38px;height:38px;flex:none;align-items:center;justify-content:center;border-radius:50%;font-size:.92rem;background:var(--bg);color:var(--muted)}
+.pt-entry[data-rank="1"] .pt-rank,.pt-entry[data-rank="2"] .pt-rank{color:var(--paper);background:var(--green)}
+.pt-entry{border-bottom:1px solid var(--line);padding:12px 12px 3px}
+.pt-entry:target{border-radius:9px;outline:2px solid var(--green);outline-offset:1px}
+.pt-grade b{display:inline-block;min-width:56px;border-radius:6px;color:var(--muted);background:var(--bg);font-size:.88rem;padding:3px 8px}
+.pt-grade[data-level="5"] b{background:var(--tint);color:var(--green)}
+.pt-grade[data-level="4"] b{background:var(--bg);color:var(--ink)}
+.pt-grade small,.pt-num small{display:none}
+.pt-num{font-size:.9rem;border-radius:8px;padding:5px 0}
+.pt-num strong{display:block;font-size:1.13rem;line-height:1.35}
+.pt-num span{color:var(--muted);font-size:.78rem}
+.pt-pos strong{color:var(--rust)}
+.pt-neg strong{color:var(--green)}
+#pt-list[data-sort="case0"] .pt-num:nth-child(4),#pt-list[data-sort="case1"] .pt-num:nth-child(5),#pt-list[data-sort="case2"] .pt-num:nth-child(6){background:var(--bg);box-shadow:inset 0 0 0 1px var(--line)}
+.pt-more{font-size:.88rem}
+.pt-more summary{padding:7px 0;color:var(--green);cursor:pointer;min-height:37px;width:fit-content;font-weight:600}
+.pt-more[open]{padding-bottom:10px}
+.pt-more p{margin:6px 0}
+.pt-more p a{white-space:nowrap}
+.pt-breakdown{border-radius:8px;background:var(--bg);padding:5px 12px;margin:10px 0}
+.pt-breakdown>div{display:grid;grid-template-columns:minmax(100px,1.4fr) repeat(3,minmax(0,1fr));align-items:center;text-align:right;border-bottom:1px solid var(--line);padding:6px 0;font-size:.9rem}
+.pt-breakdown>div:last-child{border:0}
+.pt-breakdown>div>:first-child{text-align:left}
+.pt-breakdown a{font-weight:700}
+.pt-breakdown small{display:inline}
+@media(max-width:860px){
+ .pt-head{display:none}
+ #pt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px;align-items:start}
+ .pt-entry{border:1px solid var(--line);border-radius:12px;padding:12px 10px 2px}
+ .pt-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 4px}
+ .pt-label{grid-column:1/-1}
+ .pt-label>div{flex:1;display:flex;align-items:center;justify-content:space-between;gap:2px;flex-wrap:wrap}
+ .pt-label strong{font-size:1rem}
+ .pt-rank{height:32px;width:32px}
+ .pt-grade{grid-column:span 3;display:flex;justify-content:center;align-items:center;gap:7px}
+ .pt-grade b{min-width:unset;padding:2px 6px;font-size:.84rem}
+ .pt-num{grid-column:span 2;padding:6px 0;background:var(--bg)}
+ .pt-num small,.pt-grade small{display:block;font-size:.8rem}
+ .pt-num strong{font-size:1.03rem;margin:4px 0}
+ .pt-num span{font-size:.75rem}
+ .pt-breakdown{padding:4px 7px}
+ .pt-breakdown>div{grid-template-columns:minmax(76px,1.3fr) repeat(3,minmax(0,1fr));font-size:.78rem}
+ .pt-breakdown small{display:block;font-size:.72rem}
+ .pt-more summary{min-height:44px;padding:10px 0}
+ .us-ref summary{min-height:44px}
+}
+@media(max-width:700px){
+ #pt-list{grid-template-columns:1fr}
+ .pt-tools{margin:12px 0 7px}
+ .pt-tools label{display:flex;align-items:center;justify-content:space-between;width:100%;gap:10px}
+ .pt-tools select{flex:1}
+}
+@media(max-width:370px){
+ .pt-num strong{font-size:.91rem}
+ .pt-grade small,.pt-breakdown>div{font-size:.72rem}
+ .pt-label{gap:6px}
+ .pt-breakdown{padding-inline:3px}
+ .us-ref summary{padding:6px;gap:4px}
+}
 #tw-waves{font-variant-numeric:tabular-nums}
 .wv-title,.wv-jump,.wv-tabs,.wv-names,.wv-roles{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
 .wv-title,.wv-jump{justify-content:space-between;font-size:.88rem}
@@ -539,7 +625,7 @@ body.mk-reading #toTop{display:none}
 </style></head>
 <body>
 <header class="wrap">
-<div class="bar"><a href="index.html">← 產業森林</a><nav><a href="#overview">總圖</a><a href="#tw-waves">六波與劇本</a><a href="#tw-market">漲幅與需求</a><a href="#map">子樹</a><a href="#taiwan">台股 32 家</a><a href="#trace">路徑</a><a href="#matrix">場景</a><a href="#scenario">試算</a><a href="#signals">假設</a><a href="#registry">證據缺口</a><a href="#sources">來源</a></nav></div>
+<div class="bar"><a href="index.html">← 產業森林</a><nav><a href="#overview">總圖</a><a href="#tw-potential">潛力與估值</a><a href="#tw-waves">六波與劇本</a><a href="#tw-market">漲幅與需求</a><a href="#map">子樹</a><a href="#taiwan">台股 32 家</a><a href="#trace">路徑</a><a href="#matrix">場景</a><a href="#scenario">試算</a><a href="#signals">假設</a><a href="#registry">證據缺口</a><a href="#sources">來源</a></nav></div>
 <div class="hero"><div class="eyebrow">R1 — R6　／　2026-12-13</div><h1>機器人產業森林</h1><p>從原料查到零件與機型。看哪些規格交期拉長、哪些只見需求增加，再追客戶驗收與替代方案。</p><div class="hero-count">117 個節點　·　276 份來源　·　14 組場景對照</div>
 <svg viewBox="0 0 285 160" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
 <g stroke-dasharray="3 5" opacity=".45"><path d="M4 133H282M98 7V143M226 36v110"/><circle cx="98" cy="94" r="72"/></g>
@@ -567,7 +653,7 @@ body.mk-reading #toTop{display:none}
 <div class="legend"><span>資料支持該段</span><span>橫向比較</span><span>供應待證</span></div>
 <p>點節點查看角色與證據。標示「對照」的公司只作技術比較，未證實供應該案。供需色只適用於標示的市場或廠別，每條線只說明相鄰兩點。</p>
 </section>
-<div class="quick"><a href="#tw-waves">六波發動順序 ↘</a><a href="#wv-scenarios">三種行情劇本 ↘</a><a href="#tw-market">台股漲幅與需求 ↘</a><a href="#tw-rotation">產業輪動 ↘</a><a href="robotics_scores.html">台股評分與論點卡 ↗</a><a href="#taiwan">台股公司卡 ↘</a><a href="#supply">材料供需 36 項 ↘</a><a href="#scenario">試算年產 500 萬台 ↘</a><a href="#functions">依功能看 R1 至 R6 ↘</a><a href="#trace">追供應關係 ↘</a></div>
+<div class="quick"><a href="#tw-potential">上漲潛力與估值 ↘</a><a href="#wv-groups">台美股對照 ↘</a><a href="#tw-waves">六波發動順序 ↘</a><a href="#wv-scenarios">三種行情劇本 ↘</a><a href="#tw-market">台股漲幅與需求 ↘</a><a href="#tw-rotation">產業輪動 ↘</a><a href="robotics_scores.html">台股評分與論點卡 ↗</a><a href="#taiwan">台股公司卡 ↘</a><a href="#supply">材料供需 36 項 ↘</a><a href="#scenario">試算年產 500 萬台 ↘</a><a href="#functions">依功能看 R1 至 R6 ↘</a><a href="#trace">追供應關係 ↘</a></div>
 <details class="block m-functions" id="functions"><summary>依功能查閱　R1 至 R6、整機與使用場景</summary>
 <div class="atlas-scroll" tabindex="0" aria-label="功能分圖"><div class="function-sheet">
 <div class="bands"><div class="band"><strong>場景</strong><a class="jump" href="#rb_bmw">工廠製造 ↗</a><a class="jump" href="#rb_gxo">物流倉儲 ↗</a><a class="jump" href="#rb_care">醫療照護 ↗</a><a class="jump" href="#rb_campus">商用服務 ↗</a><a class="jump" href="#rb_homewalk">家庭生活 ↗</a></div><div class="band"><strong>整機</strong><a class="jump" href="#rb_kth">機械臂 ↗</a><a class="jump" href="#rb_dhl">移動車 ↗</a><a class="jump" href="#rb_aloha">輪式雙臂 ↗</a><a class="jump" href="#rb_figure02">雙足人形 ↗</a><a class="jump" href="#rb_spotto">四足機器人 ↗</a><a class="jump" href="#rb_exo">外骨骼 ↗</a></div></div>
@@ -631,13 +717,131 @@ body.mk-reading #toTop{display:none}
 <section id="unitcost"><h3>R6　每輪合格上料成本</h3><p>按相同期間、幣別與合格標準手填。以 BMW 的三件全對為一輪。沒有資料請留白，確認無此費用才填 0。月租若含維修就不要再算一次，停線損失也不要重複算進人工或設備費。</p>
 <form id="costForm" autocomplete="off"><div id="costFields"></div><button type="reset">清空成本</button>　<a href="#rb_cycle_cost">回到驗收節點 ↗</a></form></section>
 </section>
+<section id="tw-potential" class="block">
+       <div class="wv-title"><small>評估 2026-12-13　·　台股收盤 2026-12-11</small><a href="#tw-waves">看發動順序與台美股 ↓</a></div>
+       <h2>哪一波的上漲潛力較大？</h2>
+       <p>左側名次評估未來 6～18 個月的產業機會。波段編號代表可能先後，原有五關分數維持獨立。三種估值空間採台股全公司獲利，可能受其他業務影響。</p>
+       <div class="pt-tools"><strong>六個月估值空間 · 各組中位數</strong>
+       <label hidden>排序 <select id="pt-sort"><option value="rank">潛力排名</option><option value="case0">保守空間由高到低</option><option value="case1">基本空間由高到低</option><option value="case2">樂觀空間由高到低</option></select></label></div>
+       <small id="pt-context" aria-live="polite">依潛力排名。百分比下方為可估家數／該波台股家數。</small>
+       <div class="pt-grid pt-head" aria-hidden="true"><span>潛力名次與產業</span><span>短線爆發力</span><span>中長期潛力</span><span>保守</span><span>基本</span><span>樂觀</span></div>
+       <div id="pt-list"><div class="pt-entry" id="potential-2" data-rank="1" data-wave="2" data-case0="-44.84429615821353" data-case1="4.311556240369785" data-case2="74.93371978021979">
+          <div class="pt-grid">
+           <div class="pt-label"><b class="pt-rank" aria-label="潛力第 1 名">01</b>
+           <div><strong>視覺與運算</strong>
+           <a href="#wv-companies-2">第 2 波 · 台美股 ↓</a></div></div>
+           <div class="pt-grade" data-level="5">
+          <small>短線爆發力</small><b>極高</b></div><div class="pt-grade" data-level="5">
+          <small>中長期潛力</small><b>極高</b></div><div class="pt-num pt-neg"><small>保守</small>
+             <strong>-44.8%</strong><span>6 / 7 家</span></div><div class="pt-num pt-pos"><small>基本</small>
+             <strong>+4.3%</strong><span>7 / 7 家</span></div><div class="pt-num pt-pos"><small>樂觀</small>
+             <strong>+74.9%</strong><span>7 / 7 家</span></div>
+          </div>
+          <details class="pt-more"><summary>排名理由與 7 家估值明細</summary>
+            <div><p>工業電腦可同時用在多種自動化場景，視覺辨識與即時運算能一起增加需求。 <a href="https://www.cna.com.tw/news/afe/202612070243.aspx" target="_blank" rel="noopener noreferrer">研華營收與應用 ↗</a></p>
+             <p><b>改判條件</b>　若新機量產沿用同一套平台、同客戶增加工站，才提高機器人貢獻。若只有一般網通回補，就下修。</p></div>
+            <div class="pt-breakdown"><div><b>台股論點卡</b><b>保守</b><b>基本</b><b>樂觀</b></div><div><a href="robotics_scores.html#s2359">所羅門 <small>2359 ↗</small></a><span>-95.3%</span><span>-78.2%</span><span>-46.7%</span></div><div><a href="robotics_scores.html#s2395">研華 <small>2395 ↗</small></a><span>-45.0%</span><span>+4.3%</span><span>+59.0%</span></div><div><a href="robotics_scores.html#s3022">威強電 <small>3022 ↗</small></a><span>-52.9%</span><span>+3.3%</span><span>+91.6%</span></div><div><a href="robotics_scores.html#s3227">原相 <small>3227 ↗</small></a><span>-31.9%</span><span>+18.6%</span><span>+74.9%</span></div><div><a href="robotics_scores.html#s6166">凌華 <small>6166 ↗</small></a><span>-44.7%</span><span>+42.8%</span><span>+154.3%</span></div><div><a href="robotics_scores.html#s6922">宸曜 <small>6922 ↗</small></a><span>-34.6%</span><span>+55.0%</span><span>+176.9%</span></div><div><a href="robotics_scores.html#s8234">新漢 <small>8234 ↗</small></a><span>不適用</span><span>-56.9%</span><span>+20.9%</span></div></div>
+            <small>點公司可查原始假設。情境每股盈餘為零或負值時，本益比法不適用，該格排除於中位數計算。</small>
+          </details></div><div class="pt-entry" id="potential-4" data-rank="2" data-wave="4" data-case0="-47.30137254901962" data-case1="-5.844135472370759" data-case2="50.50903743315507">
+          <div class="pt-grid">
+           <div class="pt-label"><b class="pt-rank" aria-label="潛力第 2 名">02</b>
+           <div><strong>齒輪與關節</strong>
+           <a href="#wv-companies-4">第 4 波 · 台美股 ↓</a></div></div>
+           <div class="pt-grade" data-level="4">
+          <small>短線爆發力</small><b>高</b></div><div class="pt-grade" data-level="5">
+          <small>中長期潛力</small><b>極高</b></div><div class="pt-num pt-neg"><small>保守</small>
+             <strong>-47.3%</strong><span>3 / 4 家</span></div><div class="pt-num pt-neg"><small>基本</small>
+             <strong>-5.8%</strong><span>3 / 4 家</span></div><div class="pt-num pt-pos"><small>樂觀</small>
+             <strong>+50.5%</strong><span>3 / 4 家</span></div>
+          </div>
+          <details class="pt-more"><summary>排名理由與 4 家估值明細</summary>
+            <div><p>關節設計定案後，合格齒輪與減速機有機會隨同一機種重複出貨。 <a href="https://ec.ltn.com.tw/article/breakingnews/5666562" target="_blank" rel="noopener noreferrer">鈞興送樣進度 ↗</a></p>
+             <p><b>改判條件</b>　追合格通知和第二張採購單。若買方改自製或換傳動設計，就下修外購量。</p></div>
+            <div class="pt-breakdown"><div><b>台股論點卡</b><b>保守</b><b>基本</b><b>樂觀</b></div><div><a href="robotics_scores.html#s1504">東元 <small>1504 ↗</small></a><span>-47.3%</span><span>-5.8%</span><span>+50.5%</span></div><div><a href="robotics_scores.html#s1536">和大 <small>1536 ↗</small></a><span>不適用</span><span>不適用</span><span>不適用</span></div><div><a href="robotics_scores.html#s4571">鈞興-KY <small>4571 ↗</small></a><span>-46.9%</span><span>-1.8%</span><span>+58.8%</span></div><div><a href="robotics_scores.html#s4583">台灣精銳 <small>4583 ↗</small></a><span>-52.2%</span><span>-17.2%</span><span>+29.2%</span></div></div>
+            <small>點公司可查原始假設。情境每股盈餘為零或負值時，本益比法不適用，該格排除於中位數計算。</small>
+          </details></div><div class="pt-entry" id="potential-1" data-rank="3" data-wave="1" data-case0="-66.52708317610856" data-case1="-11.80155335721132" data-case2="83.43660588135435">
+          <div class="pt-grid">
+           <div class="pt-label"><b class="pt-rank" aria-label="潛力第 3 名">03</b>
+           <div><strong>控制與傳動</strong>
+           <a href="#wv-companies-1">第 1 波 · 台美股 ↓</a></div></div>
+           <div class="pt-grade" data-level="5">
+          <small>短線爆發力</small><b>極高</b></div><div class="pt-grade" data-level="4">
+          <small>中長期潛力</small><b>高</b></div><div class="pt-num pt-neg"><small>保守</small>
+             <strong>-66.5%</strong><span>6 / 6 家</span></div><div class="pt-num pt-neg"><small>基本</small>
+             <strong>-11.8%</strong><span>6 / 6 家</span></div><div class="pt-num pt-pos"><small>樂觀</small>
+             <strong>+83.4%</strong><span>6 / 6 家</span></div>
+          </div>
+          <details class="pt-more"><summary>排名理由與 6 家估值明細</summary>
+            <div><p>備產消息可先帶動定位、驅動與傳動設備的關注，部分成長已反映在價格。 <a href="https://www.cna.com.tw/news/afe/202611100191.aspx" target="_blank" rel="noopener noreferrer">上銀法說 ↗</a></p>
+             <p><b>改判條件</b>　分開看滑軌小單、螺桿採用與半導體設備拉貨。若人形機型未複購，就下修。</p></div>
+            <div class="pt-breakdown"><div><b>台股論點卡</b><b>保守</b><b>基本</b><b>樂觀</b></div><div><a href="robotics_scores.html#s1597">直得 <small>1597 ↗</small></a><span>-69.2%</span><span>-21.1%</span><span>+39.5%</span></div><div><a href="robotics_scores.html#s2049">上銀 <small>2049 ↗</small></a><span>-50.3%</span><span>+7.2%</span><span>+84.7%</span></div><div><a href="robotics_scores.html#s2464">盟立 <small>2464 ↗</small></a><span>-87.7%</span><span>-56.5%</span><span>+1.6%</span></div><div><a href="robotics_scores.html#s4540">全球傳動 <small>4540 ↗</small></a><span>-93.8%</span><span>-27.5%</span><span>+85.0%</span></div><div><a href="robotics_scores.html#s4576">大銀微系統 <small>4576 ↗</small></a><span>-63.9%</span><span>-2.5%</span><span>+82.2%</span></div><div><a href="robotics_scores.html#s7750">新代 <small>7750 ↗</small></a><span>-38.5%</span><span>+32.1%</span><span>+127.9%</span></div></div>
+            <small>點公司可查原始假設。情境每股盈餘為零或負值時，本益比法不適用，該格排除於中位數計算。</small>
+          </details></div><div class="pt-entry" id="potential-5" data-rank="4" data-wave="5" data-case0="-42.093599273580935" data-case1="25.991272030651345" data-case2="106.78760919540227">
+          <div class="pt-grid">
+           <div class="pt-label"><b class="pt-rank" aria-label="潛力第 4 名">04</b>
+           <div><strong>特殊材料</strong>
+           <a href="#wv-companies-5">第 5 波 · 台美股 ↓</a></div></div>
+           <div class="pt-grade" data-level="2">
+          <small>短線爆發力</small><b>中</b></div><div class="pt-grade" data-level="5">
+          <small>中長期潛力</small><b>極高</b></div><div class="pt-num pt-neg"><small>保守</small>
+             <strong>-42.1%</strong><span>2 / 4 家</span></div><div class="pt-num pt-pos"><small>基本</small>
+             <strong>+26.0%</strong><span>3 / 4 家</span></div><div class="pt-num pt-pos"><small>樂觀</small>
+             <strong>+106.8%</strong><span>3 / 4 家</span></div>
+          </div>
+          <details class="pt-more"><summary>排名理由與 4 家估值明細</summary>
+            <div><p>若減重、耐磨或散熱成為限制，特定材料有機會取得新用途。每台用量和採用率仍是關鍵。 <a href="https://money.udn.com/money/amp/story/5612/9930365" target="_blank" rel="noopener noreferrer">拓凱法說 ↗</a></p>
+             <p><b>改判條件</b>　先查帶載壽命、用量和批次簽收。若只有開模洽談或材料送樣，維持低確定性。</p></div>
+            <div class="pt-breakdown"><div><b>台股論點卡</b><b>保守</b><b>基本</b><b>樂觀</b></div><div><a href="robotics_scores.html#s1609">大亞 <small>1609 ↗</small></a><span>-45.1%</span><span>+31.3%</span><span>+150.7%</span></div><div><a href="robotics_scores.html#s2002">中鋼 <small>2002 ↗</small></a><span>不適用</span><span>-76.7%</span><span>-26.3%</span></div><div><a href="robotics_scores.html#s4536">拓凱 <small>4536 ↗</small></a><span>-39.1%</span><span>+26.0%</span><span>+106.8%</span></div><div><a href="robotics_scores.html#s8935">邦泰 <small>8935 ↗</small></a><span>不適用</span><span>不適用</span><span>不適用</span></div></div>
+            <small>點公司可查原始假設。情境每股盈餘為零或負值時，本益比法不適用，該格排除於中位數計算。</small>
+          </details></div><div class="pt-entry" id="potential-3" data-rank="5" data-wave="3" data-case0="-80.07457783119492" data-case1="-52.084189091457766" data-case2="-22.421569579288025">
+          <div class="pt-grid">
+           <div class="pt-label"><b class="pt-rank" aria-label="潛力第 5 名">05</b>
+           <div><strong>整機與整合</strong>
+           <a href="#wv-companies-3">第 3 波 · 台美股 ↓</a></div></div>
+           <div class="pt-grade" data-level="4">
+          <small>短線爆發力</small><b>高</b></div><div class="pt-grade" data-level="4">
+          <small>中長期潛力</small><b>高</b></div><div class="pt-num pt-neg"><small>保守</small>
+             <strong>-80.1%</strong><span>4 / 5 家</span></div><div class="pt-num pt-neg"><small>基本</small>
+             <strong>-52.1%</strong><span>4 / 5 家</span></div><div class="pt-num pt-neg"><small>樂觀</small>
+             <strong>-22.4%</strong><span>5 / 5 家</span></div>
+          </div>
+          <details class="pt-more"><summary>排名理由與 5 家估值明細</summary>
+            <div><p>跨廠導入能增加整機與整合需求，但大量客製、維護和保固可能吃掉新增利潤。 <a href="https://www.tm-robot.com/zh-hant/company/news/techman-robot-thales-global-strategic-partnership" target="_blank" rel="noopener noreferrer">達明部署公告 ↗</a></p>
+             <p><b>改判條件</b>　同套系統在第二廠的安裝工時若下降，且買方付費追加，才上修可複製性。</p></div>
+            <div class="pt-breakdown"><div><b>台股論點卡</b><b>保守</b><b>基本</b><b>樂觀</b></div><div><a href="robotics_scores.html#s4585">達明 <small>4585 ↗</small></a><span>-89.8%</span><span>-68.3%</span><span>-24.4%</span></div><div><a href="robotics_scores.html#s6125">廣運 <small>6125 ↗</small></a><span>不適用</span><span>不適用</span><span>-97.9%</span></div><div><a href="robotics_scores.html#s6188">廣明 <small>6188 ↗</small></a><span>-71.3%</span><span>-39.0%</span><span>+14.5%</span></div><div><a href="robotics_scores.html#s6215">和椿 <small>6215 ↗</small></a><span>-45.8%</span><span>+31.1%</span><span>+141.9%</span></div><div><a href="robotics_scores.html#s8374">羅昇 <small>8374 ↗</small></a><span>-88.8%</span><span>-65.2%</span><span>-22.4%</span></div></div>
+            <small>點公司可查原始假設。情境每股盈餘為零或負值時，本益比法不適用，該格排除於中位數計算。</small>
+          </details></div><div class="pt-entry" id="potential-6" data-rank="6" data-wave="6" data-case0="-39.93084" data-case1="20.136372774869105" data-case2="98.24863854267268">
+          <div class="pt-grid">
+           <div class="pt-label"><b class="pt-rank" aria-label="潛力第 6 名">06</b>
+           <div><strong>代工與平台</strong>
+           <a href="#wv-companies-6">第 6 波 · 台美股 ↓</a></div></div>
+           <div class="pt-grade" data-level="1">
+          <small>短線爆發力</small><b>中低</b></div><div class="pt-grade" data-level="3">
+          <small>中長期潛力</small><b>中高</b></div><div class="pt-num pt-neg"><small>保守</small>
+             <strong>-39.9%</strong><span>5 / 6 家</span></div><div class="pt-num pt-pos"><small>基本</small>
+             <strong>+20.1%</strong><span>5 / 6 家</span></div><div class="pt-num pt-pos"><small>樂觀</small>
+             <strong>+98.2%</strong><span>6 / 6 家</span></div>
+          </div>
+          <details class="pt-more"><summary>排名理由與 6 家估值明細</summary>
+            <div><p>集團營收基數較大，早期機器人訂單對整體獲利的貢獻可能有限。 <a href="https://www.honhai.com/zh-tw/press-center/press-releases/latest-news/2153" target="_blank" rel="noopener noreferrer">鴻海法說 ↗</a></p>
+             <p><b>改判條件</b>　需拆出機器人製造或平台的出貨和毛利。若只有伺服器或電源本業成長，維持原判。</p></div>
+            <div class="pt-breakdown"><div><b>台股論點卡</b><b>保守</b><b>基本</b><b>樂觀</b></div><div><a href="robotics_scores.html#s2308">台達電 <small>2308 ↗</small></a><span>-31.6%</span><span>+20.1%</span><span>+87.1%</span></div><div><a href="robotics_scores.html#s2317">鴻海 <small>2317 ↗</small></a><span>-33.8%</span><span>+37.2%</span><span>+109.4%</span></div><div><a href="robotics_scores.html#s2324">仁寶 <small>2324 ↗</small></a><span>-57.5%</span><span>+18.7%</span><span>+114.0%</span></div><div><a href="robotics_scores.html#s2357">華碩 <small>2357 ↗</small></a><span>-39.9%</span><span>+26.4%</span><span>+122.1%</span></div><div><a href="robotics_scores.html#s2454">聯發科 <small>2454 ↗</small></a><span>-71.0%</span><span>-38.5%</span><span>+18.3%</span></div><div><a href="robotics_scores.html#s3323">加百裕 <small>3323 ↗</small></a><span>不適用</span><span>不適用</span><span>-34.2%</span></div></div>
+            <small>點公司可查原始假設。情境每股盈餘為零或負值時，本益比法不適用，該格排除於中位數計算。</small>
+          </details></div></div>
+       <details class="wv-audit"><summary>排名和估值怎麼看？</summary>
+        <p>潛力名次是研究判斷，綜合需求增量、技術壁壘、獲利彈性、估值及商業化進度。短線看消息與量價可能帶來的反應，中長期看訂單能否持續轉成獲利。分級依序為中低、中、中高、高、極高，尚未回測。</p>
+        <p>估值沿用 <a href="robotics_scores.html">32 家論點卡</a> 的保守（原卡稱悲觀）、基本、樂觀假設。各公司以未來四季每股盈餘乘上情境本益比，再除以 2026-12-11 收盤價、減一，換算百分比。先算每家公司，再以未四捨五入的空間取組內中位數。</p>
+        <p>各情境獨立排除每股盈餘不為正的公司，樣本可能不同。這些數字沒有按市值加權，也沒有扣除本業以外的成長。美股僅供業務對照。情境試算沒有賦予機率，不代表預期報酬。</p>
+       </details>
+       <div class="wv-jump"><a href="#tw-waves">六波發動順序 ↓</a><a href="#tw-market">實際漲幅 ↓</a><a href="robotics_scores.html">五關評分 ↗</a></div>
+       </section>
 <section id="tw-waves" class="block">
        <div class="wv-title"><small>情境推演　2026-12-13　·　行情截至 2026-12-11</small><a href="#tw-market">看實際漲幅 ↓</a></div>
        <h2>機器人行情可能怎麼擴散？</h2>
        <p>先看有多少家真的上漲，再看哪些訂單能重複。以下依可能的市場關注順序分組，每家只列一個主要波段。劇本可以重疊，先後可變，均不計入五關評分。</p>
        <div class="wv-intro"><b>近 5 日有 7 家上漲，31 家跑贏大盤</b>
        <p>加權指數 -10.13%。上漲股分布在 2 個波段，其中 3 家上漲且成交量達前段兩倍。跑贏大盤也可能只是跌得少。</p></div>
-       <div class="wv-jump"><a href="#wv-scenarios">看三種劇本 ↓</a><a href="#taiwan">篩選與比較公司 ↓</a></div>
+       <div class="wv-jump"><a href="#tw-potential">上漲潛力排名 ↑</a><a href="#wv-scenarios">三種劇本 ↓</a><a href="#taiwan">比較公司 ↓</a></div>
        <div class="wv-split">
          <div class="wv-axis"><h3>六波可能順序</h3>
           <p>點一列看該波公司。每格上方是上漲家數，下方是該組漲跌幅中位數。</p>
@@ -663,21 +867,84 @@ body.mk-reading #toTop{display:none}
                        <span>-7.93%</span></span></button></div>
           <small>以兩個不重疊的 5 日收盤區間回看，依研究假設分組，與原有八個產業分類不同。這是事後對照，無法證明未來順序。</small>
          </div>
-         <div id="wv-groups"><div class="wv-title"><h3 id="wv-caption" aria-live="polite">全部 32 家</h3>
+         <div id="wv-groups"><div class="wv-title"><h3 id="wv-caption" aria-live="polite">台股 32 家 · 美股 14 家</h3>
            <button id="wv-all" type="button" hidden>顯示全部</button></div>
-           <small>點公司查看催化劑、待驗證訊號及改判條件。</small><div class="wv-group" data-wave="1">
-          <div class="wv-title"><strong>第 1 波　精密控制、傳動與自動化</strong><small>6 家</small></div>
-          <p>整機廠若開始備產，市場可能先關注做定位、驅動和裝配設備的公司。要區分機器人訂單和半導體設備拉貨。</p><div class="wv-names"><a href="#tw-1597">直得 <span>1597</span></a><a href="#tw-2049">上銀 <span>2049</span></a><a href="#tw-2464">盟立 <span>2464</span></a><a href="#tw-4540">全球傳動 <span>4540</span></a><a href="#tw-4576">大銀微系統 <span>4576</span></a><a href="#tw-7750">新代 <span>7750</span></a></div></div><div class="wv-group" data-wave="2">
-          <div class="wv-title"><strong>第 2 波　AI 視覺、工業電腦與邊緣運算</strong><small>7 家</small></div>
-          <p>機器人要看懂現場、即時決定下一個動作，視覺與運算平台就有機會進入量產機型。要追相機、電腦與控制器的實際選用。</p><div class="wv-names"><a href="#tw-2359">所羅門 <span>2359</span></a><a href="#tw-2395">研華 <span>2395</span></a><a href="#tw-3022">威強電 <span>3022</span></a><a href="#tw-3227">原相 <span>3227</span></a><a href="#tw-6166">凌華 <span>6166</span></a><a href="#tw-6922">宸曜 <span>6922</span></a><a href="#tw-8234">新漢 <span>8234</span></a></div></div><div class="wv-group" data-wave="3">
-          <div class="wv-title"><strong>第 3 波　協作機器人、整機與系統整合</strong><small>5 家</small></div>
-          <p>第一個工站穩定運轉後，買方才容易把預算擴到第二條線。追付費驗收與重複部署，避免把母子公司同一案算兩次。</p><div class="wv-names"><a href="#tw-4585">達明 <span>4585</span></a><a href="#tw-6125">廣運 <span>6125</span></a><a href="#tw-6188">廣明 <span>6188</span></a><a href="#tw-6215">和椿 <span>6215</span></a><a href="#tw-8374">羅昇 <span>8374</span></a></div></div><div class="wv-group" data-wave="4">
-          <div class="wv-title"><strong>第 4 波　精密齒輪、減速機與關節零件</strong><small>4 家</small></div>
-          <p>當關節尺寸、扭力與壽命需求確定，測試中的零件才有機會轉成固定採購。要看合格料號和後續批次。</p><div class="wv-names"><a href="#tw-1504">東元 <span>1504</span></a><a href="#tw-1536">和大 <span>1536</span></a><a href="#tw-4571">鈞興-KY <span>4571</span></a><a href="#tw-4583">台灣精銳 <span>4583</span></a></div></div><div class="wv-group" data-wave="5">
-          <div class="wv-title"><strong>第 5 波　特殊材料與輕量化</strong><small>4 家</small></div>
-          <p>當重量、磨耗或發熱限制連續運轉，客戶可能重新選材。先查合格材料與單台用量，再看交付量能否影響本業。</p><div class="wv-names"><a href="#tw-1609">大亞 <span>1609</span></a><a href="#tw-2002">中鋼 <span>2002</span></a><a href="#tw-4536">拓凱 <span>4536</span></a><a href="#tw-8935">邦泰 <span>8935</span></a></div></div><div class="wv-group" data-wave="6">
-          <div class="wv-title"><strong>第 6 波　大型代工、電源與運算平台</strong><small>6 家</small></div>
-          <p>機器人要擴到多廠、多車隊或多機種，相關業務才比較容易在全公司業績中看見。電池、雲端或伺服器本業要分開追。</p><div class="wv-names"><a href="#tw-2308">台達電 <span>2308</span></a><a href="#tw-2317">鴻海 <span>2317</span></a><a href="#tw-2324">仁寶 <span>2324</span></a><a href="#tw-2357">華碩 <span>2357</span></a><a href="#tw-2454">聯發科 <span>2454</span></a><a href="#tw-3323">加百裕 <span>3323</span></a></div></div>
+           <small>點台股看公司卡，點美股代號看業務與原廠資料。美股僅作產業對照，不計入台股漲幅、估值或五關評分。並列不代表雙方有供貨關係。</small>
+           <small>美股查核 2026-12-13 · <a href="https://www.sec.gov/files/company_tickers_exchange.json" target="_blank" rel="noopener noreferrer">SEC 代號資料 ↗</a></small><div class="wv-group" data-wave="1" id="wv-companies-1">
+          <div class="wv-title"><strong>第 1 波　精密控制、傳動與自動化</strong><a href="#potential-1">看潛力與估值 ↑</a></div>
+          <p>整機廠若開始備產，市場可能先關注做定位、驅動和裝配設備的公司。要區分機器人訂單和半導體設備拉貨。</p><small>台股 · 6 家</small><div class="wv-names"><a href="#tw-1597">直得 <span>1597</span></a><a href="#tw-2049">上銀 <span>2049</span></a><a href="#tw-2464">盟立 <span>2464</span></a><a href="#tw-4540">全球傳動 <span>4540</span></a><a href="#tw-4576">大銀微系統 <span>4576</span></a><a href="#tw-7750">新代 <span>7750</span></a></div>
+          <div class="us-row"><small>美股對照</small><div class="us-chips"><details class="us-ref"><summary title="Rockwell Automation（NYSE · ROK）" aria-label="Rockwell Automation（NYSE · ROK） 伺服驅動">
+           <b>ROK</b><span>伺服驅動</span></summary>
+           <div><strong>Rockwell Automation（NYSE · ROK）</strong><p>Kinetix 伺服馬達與驅動器用於工業運動控制。特定人形機種的訂單待查。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://www.rockwellautomation.com/en-us/products/hardware/motion-control.html">查看原廠資料 ↗</a></div>
+         </details><details class="us-ref"><summary title="Parker Hannifin（NYSE · PH）" aria-label="Parker Hannifin（NYSE · PH） 直線馬達">
+           <b>PH</b><span>直線馬達</span></summary>
+           <div><strong>Parker Hannifin（NYSE · PH）</strong><p>高精度直線馬達可用來對照定位需求。仍需機器人買方與用量資料。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://discover.parker.com/LinearMotorSolutions">查看原廠資料 ↗</a></div>
+         </details></div></div></div><div class="wv-group" data-wave="2" id="wv-companies-2">
+          <div class="wv-title"><strong>第 2 波　AI 視覺、工業電腦與邊緣運算</strong><a href="#potential-2">看潛力與估值 ↑</a></div>
+          <p>機器人要看懂現場、即時決定下一個動作，視覺與運算平台就有機會進入量產機型。要追相機、電腦與控制器的實際選用。</p><small>台股 · 7 家</small><div class="wv-names"><a href="#tw-2359">所羅門 <span>2359</span></a><a href="#tw-2395">研華 <span>2395</span></a><a href="#tw-3022">威強電 <span>3022</span></a><a href="#tw-3227">原相 <span>3227</span></a><a href="#tw-6166">凌華 <span>6166</span></a><a href="#tw-6922">宸曜 <span>6922</span></a><a href="#tw-8234">新漢 <span>8234</span></a></div>
+          <div class="us-row"><small>美股對照</small><div class="us-chips"><details class="us-ref"><summary title="NVIDIA（Nasdaq · NVDA）" aria-label="NVIDIA（Nasdaq · NVDA） 邊緣運算">
+           <b>NVDA</b><span>邊緣運算</span></summary>
+           <div><strong>NVIDIA（Nasdaq · NVDA）</strong><p>Jetson Thor 運算模組已開放採購。早期使用者名單無法推算單一機種的採購量。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://nvidianews.nvidia.com/news/nvidia-blackwell-powered-jetson-thor-now-available-accelerating-the-age-of-general-robotics">查看原廠資料 ↗</a></div>
+         </details><details class="us-ref"><summary title="Cognex（Nasdaq · CGNX）" aria-label="Cognex（Nasdaq · CGNX） 視覺引導">
+           <b>CGNX</b><span>視覺引導</span></summary>
+           <div><strong>Cognex（Nasdaq · CGNX）</strong><p>In-Sight 可引導手臂辨識、抓取及放置物件。文件未列付費工站數。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://docs.cognex.com/isvs_2610/web/EN/InSight_Sheet/Content/Topics/HowTo/vision-guided-robotics.htm">查看原廠資料 ↗</a></div>
+         </details></div></div></div><div class="wv-group" data-wave="3" id="wv-companies-3">
+          <div class="wv-title"><strong>第 3 波　協作機器人、整機與系統整合</strong><a href="#potential-3">看潛力與估值 ↑</a></div>
+          <p>第一個工站穩定運轉後，買方才容易把預算擴到第二條線。追付費驗收與重複部署，避免把母子公司同一案算兩次。</p><small>台股 · 5 家</small><div class="wv-names"><a href="#tw-4585">達明 <span>4585</span></a><a href="#tw-6125">廣運 <span>6125</span></a><a href="#tw-6188">廣明 <span>6188</span></a><a href="#tw-6215">和椿 <span>6215</span></a><a href="#tw-8374">羅昇 <span>8374</span></a></div>
+          <div class="us-row"><small>美股對照</small><div class="us-chips"><details class="us-ref"><summary title="Teradyne（Nasdaq · TER）" aria-label="Teradyne（Nasdaq · TER） 協作手臂">
+           <b>TER</b><span>協作手臂</span></summary>
+           <div><strong>Teradyne（Nasdaq · TER）</strong><p>旗下 Universal Robots 與 MiR 分別提供協作手臂及自主移動機器人，和集團半導體測試業務分開看。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://www.teradyne.com/robotics/">查看原廠資料 ↗</a></div>
+         </details><details class="us-ref"><summary title="Symbotic（Nasdaq · SYM）" aria-label="Symbotic（Nasdaq · SYM） 倉儲整合">
+           <b>SYM</b><span>倉儲整合</span></summary>
+           <div><strong>Symbotic（Nasdaq · SYM）</strong><p>整合倉儲機器人與調度軟體。倉庫部署不能推算人形機器人出貨。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://ir.symbotic.com/news-releases/news-release-details/symbotic-reports-third-quarter-fiscal-year-2026-results">查看原廠資料 ↗</a></div>
+         </details><details class="us-ref"><summary title="Tesla（Nasdaq · TSLA）" aria-label="Tesla（Nasdaq · TSLA） 人形整機開發">
+           <b>TSLA</b><span>人形整機開發</span></summary>
+           <div><strong>Tesla（Nasdaq · TSLA）</strong><p>Tesla 將 Optimus 定位為可執行重複性工作的通用雙足機器人。該頁說明開發方向，未證實外部客戶收貨量。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://www.tesla.com/SI">查看原廠資料 ↗</a></div>
+         </details></div></div></div><div class="wv-group" data-wave="4" id="wv-companies-4">
+          <div class="wv-title"><strong>第 4 波　精密齒輪、減速機與關節零件</strong><a href="#potential-4">看潛力與估值 ↑</a></div>
+          <p>當關節尺寸、扭力與壽命需求確定，測試中的零件才有機會轉成固定採購。要看合格料號和後續批次。</p><small>台股 · 4 家</small><div class="wv-names"><a href="#tw-1504">東元 <span>1504</span></a><a href="#tw-1536">和大 <span>1536</span></a><a href="#tw-4571">鈞興-KY <span>4571</span></a><a href="#tw-4583">台灣精銳 <span>4583</span></a></div>
+          <div class="us-row"><small>美股對照</small><div class="us-chips"><details class="us-ref"><summary title="Timken（NYSE · TKR）" aria-label="Timken（NYSE · TKR） 關節減速">
+           <b>TKR</b><span>關節減速</span></summary>
+           <div><strong>Timken（NYSE · TKR）</strong><p>提供機械臂用擺線與諧波減速機。特定人形機種的採用進度待查。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://www.timken.com/markets/automation-robotics-industrial-solutions/">查看原廠資料 ↗</a></div>
+         </details><details class="us-ref"><summary title="Regal Rexnord（NYSE · RRX）" aria-label="Regal Rexnord（NYSE · RRX） 齒輪與馬達">
+           <b>RRX</b><span>齒輪與馬達</span></summary>
+           <div><strong>Regal Rexnord（NYSE · RRX）</strong><p>旗下 Berg 精密齒輪與 Kollmorgen 關節馬達可對照人形關節。展會介紹尚不足以認定量產。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://www.kollmorgen.com/en-us/company/events/join-regal-rexnord-motion-brands-humanoid-robot-forum-automate-2026">查看原廠資料 ↗</a></div>
+         </details></div></div></div><div class="wv-group" data-wave="5" id="wv-companies-5">
+          <div class="wv-title"><strong>第 5 波　特殊材料與輕量化</strong><a href="#potential-5">看潛力與估值 ↑</a></div>
+          <p>當重量、磨耗或發熱限制連續運轉，客戶可能重新選材。先查合格材料與單台用量，再看交付量能否影響本業。</p><small>台股 · 4 家</small><div class="wv-names"><a href="#tw-1609">大亞 <span>1609</span></a><a href="#tw-2002">中鋼 <span>2002</span></a><a href="#tw-4536">拓凱 <span>4536</span></a><a href="#tw-8935">邦泰 <span>8935</span></a></div>
+          <div class="us-row"><small>美股對照</small><div class="us-chips"><details class="us-ref"><summary title="MP Materials（NYSE · MP）" aria-label="MP Materials（NYSE · MP） 稀土磁材">
+           <b>MP</b><span>稀土磁材</span></summary>
+           <div><strong>MP Materials（NYSE · MP）</strong><p>釹鐵硼磁鐵的用途包含機器人致動器。仍需查證各機種的採用與用量。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://www.mpmaterials.com/product/ndfeb-magnets/">查看原廠資料 ↗</a></div>
+         </details><details class="us-ref"><summary title="Celanese（NYSE · CE）" aria-label="Celanese（NYSE · CE） 輕量化樹脂">
+           <b>CE</b><span>輕量化樹脂</span></summary>
+           <div><strong>Celanese（NYSE · CE）</strong><p>與 VIGOR Precision 合作開發人形機器人的輕量化塑膠關節。量產訂單及實際交貨待查。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://investors.celanese.com/news/vigor-and-celanese-sign-strategic-partnership-agreement/923d1d97-74ea-49ae-bff8-96975cfcb088">查看原廠資料 ↗</a></div>
+         </details></div></div></div><div class="wv-group" data-wave="6" id="wv-companies-6">
+          <div class="wv-title"><strong>第 6 波　大型代工、電源與運算平台</strong><a href="#potential-6">看潛力與估值 ↑</a></div>
+          <p>機器人要擴到多廠、多車隊或多機種，相關業務才比較容易在全公司業績中看見。電池、雲端或伺服器本業要分開追。</p><small>台股 · 6 家</small><div class="wv-names"><a href="#tw-2308">台達電 <span>2308</span></a><a href="#tw-2317">鴻海 <span>2317</span></a><a href="#tw-2324">仁寶 <span>2324</span></a><a href="#tw-2357">華碩 <span>2357</span></a><a href="#tw-2454">聯發科 <span>2454</span></a><a href="#tw-3323">加百裕 <span>3323</span></a></div>
+          <div class="us-row"><small>美股對照</small><div class="us-chips"><details class="us-ref"><summary title="Jabil（NYSE · JBL）" aria-label="Jabil（NYSE · JBL） 整機代工">
+           <b>JBL</b><span>整機代工</span></summary>
+           <div><strong>Jabil（NYSE · JBL）</strong><p>與 Apptronik 公布 Apollo 人形機器人的製造及廠內部署合作。量產台數待查。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://investors.jabil.com/news/news-details/2025/Apptronik-and-Jabil-Collaborate-to-Scale-Production-of-Apollo-Humanoid-Robots-and-Deploy-in-Manufacturing-Operations/default.aspx">查看原廠資料 ↗</a></div>
+         </details><details class="us-ref"><summary title="Texas Instruments（Nasdaq · TXN）" aria-label="Texas Instruments（Nasdaq · TXN） 電池管理">
+           <b>TXN</b><span>電池管理</span></summary>
+           <div><strong>Texas Instruments（Nasdaq · TXN）</strong><p>人形機器人電池管理晶片與參考設計。需再查電池組廠採用料號及交付量。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://www.ti.com/solution/humanoid-robot-bms/">查看原廠資料 ↗</a></div>
+         </details><details class="us-ref"><summary title="Amazon（Nasdaq · AMZN）" aria-label="Amazon（Nasdaq · AMZN） 倉儲平台自用">
+           <b>AMZN</b><span>倉儲平台自用</span></summary>
+           <div><strong>Amazon（Nasdaq · AMZN）</strong><p>Amazon 在自家物流中心部署機器人，並開發 DeepFleet 協調移動路徑。自用案例無法推算對外銷售或特定台廠訂單。</p>
+           <a target="_blank" rel="noopener noreferrer" href="https://www.aboutamazon.com/news/operations/amazon-million-robots-ai-foundation-model">查看原廠資料 ↗</a></div>
+         </details></div></div></div>
          </div>
        </div>
        <div class="wv-scenarios" id="wv-scenarios">
@@ -2602,6 +2869,7 @@ scenario.addEventListener("submit",e=>e.preventDefault());
     });
     reading.observe(panel);
     reading.observe(byId('tw-waves'));
+    reading.observe(byId('tw-potential'));
     reading.observe(byId('taiwan'));
   }
   panel.querySelector('.mk-controls').hidden=false;
@@ -2628,6 +2896,33 @@ scenario.addEventListener("submit",e=>e.preventDefault());
     if(mobile.matches)list.scrollIntoView({block:'start'});
   });
   reset.onclick=()=>selectWave('');
+  const sort=byId('pt-sort'), potential=byId('pt-list'), entries=all('.pt-entry');
+  sort.parentElement.hidden=false;
+  function reorder(){
+    const k=sort.value;
+    const direction=k==='rank'?1:-1;
+    const score=el=>el.dataset[k]===''?-Infinity:Number(el.dataset[k]);
+    const arranged=[...entries].sort((a,b)=>direction*(score(a)-score(b))||a.dataset.rank-b.dataset.rank);
+    potential.append(...arranged);
+    byId('pt-context').textContent=(k==='rank'?'依潛力排名。':'依'+sort.selectedOptions[0].text+'排列，原潛力名次不變。')+'百分比下方為可估家數／該波台股家數。';
+    potential.dataset.sort=k;
+  }
+  sort.addEventListener('change',reorder);
+  reorder();
+  function showGroup(hash){
+    const matched=hash.match(/^#wv-companies-([1-6])$/);
+    if(matched){
+      selectWave(matched[1]);
+      list.scrollIntoView({block:'start'});
+    }
+    if(hash==='#wv-groups')selectWave('');
+  }
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#wv-"]');
+    if(a&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)showGroup(a.hash);
+  });
+  window.addEventListener('hashchange',()=>showGroup(location.hash));
+  showGroup(location.hash);
   function pickCase(id){
     for(const panel of cases)panel.open=panel.id===id;
     for(const a of links){
