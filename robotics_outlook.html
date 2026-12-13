@@ -28,7 +28,7 @@ dialog{margin:auto;border:0;padding:0;width:min(980px,96vw);max-width:100%;max-h
 </style>
 </head>
 <body>
-<nav aria-label="回到森林"><a href="robotics.html">← 機器人產業森林</a><div class="row"><a href="robotics.html#tw-potential">六個月估值</a><a href="robotics_scores.html">五關論點卡</a></div></nav>
+<nav aria-label="回到森林"><a href="robotics.html">← 機器人產業森林</a><div class="row"><a href="robotics_risk.html">中國競爭與題材</a><a href="robotics_recovery32.html">量價回落</a><a href="robotics32_mobile.html">手機簡版</a><a href="robotics.html#tw-potential">六個月估值</a><a href="robotics_scores.html">五關論點卡</a></div></nav>
 <header><div class="mast"><div><div class="micro">台股研究　／　機器人供應鏈　 ·　2026.12.13</div><h1>誰能把機器人訂單變成獲利？</h1><p>32 家台廠的競爭力、交付證據與 2026～2029 年獲利試算。點公司可查同業、看估值假設，或拿掉新增訂單重算。</p></div>
 <aside><div class="micro" id="headline"></div><p id="summary"></p><a href="#method" id="methodLink">評分與模型怎麼算 ↓</a></aside></div></header>
 <main>
@@ -141,7 +141,7 @@ function details(a){
  '<p>沿用六個月研究的本益比 '+f.pe.join('／')+' 倍。原先的取值理由如下。</p><p>'+esc(f.peNote)+'</p><details><summary>完整模型規則</summary><ol>'+$('notes').innerHTML+'</ol></details></details>'+
  '<details><summary>財報、月營收與轉股依據</summary>'+fields([['前三季營收／營益',n(f.nine)+'／'+n(f.op)+' 億元'],['業外／歸母淨利',n(f.non)+'／'+n(f.net)+' 億元'],['前三季基本 EPS',eps(f.eps)+' 元'],['10／11 月營收',n(f.oct)+'／'+n(f.nov)+' 億元'],['12 月情境估計',n(a.cases[scenario][0].dec)+' 億元'],['月報累計差額',n(f.diff,5)+' 億元']])+
  '<p class="mut">交易所連結隨日期滾動，快照保留截至當期的數字。差額為月報累計減前三季與 10、11 月合計。</p>'+refs(f.refs)+'</details>'+
- '<div class="split blurb"><a href="robotics.html#tw-'+c+'">森林公司卡 ↗</a><a href="robotics_scores.html#s'+c+'">原五關與論點 ↗</a></div>';
+ '<div class="split blurb"><a href="robotics.html#tw-'+c+'">森林公司卡 ↗</a><a href="robotics_scores.html#s'+c+'">原五關與論點 ↗</a><a href="robotics_risk.html#c'+c+'">中國競爭與題材 ↗</a><a href="robotics_recovery32.html#c'+c+'">量價回落 ↗</a></div>';
  function adjust(){
  const pe=$('pe').valueAsNumber,rate=$('disc').valueAsNumber;
  if(!(pe>=1&&pe<=500&&rate>=0&&rate<=60)){$('adjust').textContent='倍數請填 1～500，折現率請填 0～60。';return}

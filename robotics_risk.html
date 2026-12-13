@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中國競爭與機器人題材純度｜32 家台股</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5ef;--paper:#fffefa;--text:#153831;--mute:#526c65;--edge:#d7e2da;--accent:#056553;--wash:#e7f2eb;--warm:#9a481c;--line:#258472}
+@media(prefers-color-scheme:dark){:root{--bg:#101e1b;--paper:#192c27;--text:#ecf4ee;--mute:#aec7bc;--edge:#365048;--accent:#8ce1cb;--wash:#1f4037;--warm:#ffba83;--line:#7cd7be}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{width:min(1160px,94%);margin:0 auto 62px}a{color:var(--accent);text-underline-offset:.23em}nav,.links,.filters,.heading,.picks{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}nav{padding:14px 0;justify-content:space-between}
+nav a,.links a,.picks a,.tiles a{text-decoration:none}nav a:hover,.links a:hover,.picks a:hover{text-decoration:underline}
+nav,.links{font-size:.9rem}h1,h2,h3,p,dl,dd{margin:0}h1,h2,h3{line-height:1.32}h1{font-size:clamp(1.7rem,4vw,2.65rem);margin:10px 0}h2{font-size:1.45rem}h3{font-size:1.04rem;margin-bottom:8px}small,.small{font-size:.84rem;color:var(--mute)}.small{margin:8px 0 12px}.num{font-weight:700;letter-spacing:.025em}.hero{background:#103f35;padding:26px 30px;border-radius:18px;color:#f5fff8}
+.hero small{color:#a4ddc7;letter-spacing:.06em}.hero p{max-width:49em;color:#e4f5ec}.hero b{color:#ffdfa9}
+.tiles,.cols,.events,.sim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tiles{margin:14px 0 22px}.tiles a,.panel,.firm{border:1px solid var(--edge);background:var(--paper);border-radius:15px}
+.tiles a{color:var(--text);padding:15px 18px;display:grid;gap:6px;align-content:start}.tiles b{font-size:1.15rem;color:var(--accent)}.tiles a:first-child b{color:var(--warm)}.tiles a:hover,.firm:hover{border-color:var(--accent)}
+.tiles span{font-size:.9rem;line-height:1.5}.heading{justify-content:space-between;margin:15px 0 8px}.heading a{font-size:.88rem}
+.filters{align-items:end;gap:10px}.filters label{display:grid;font-size:.83rem;color:var(--mute);flex:1;gap:3px;min-width:138px}.filters label:first-child{flex:1.4}.filters input,select,button{min-width:0;font:inherit;font-size:1rem;background:var(--paper);color:var(--text);border:1px solid var(--edge);border-radius:9px;padding:8px 10px;min-height:42px}select,button,summary{cursor:pointer}button:hover{color:var(--accent)}
+.picks{gap:6px;margin:12px 0}.picks a,.links.nav a{background:var(--wash);padding:8px 13px;border-radius:9px;font-size:.92rem;font-weight:650}.picks a[aria-current]{color:var(--paper);background:var(--accent)}
+#compare,.firm,.panel{scroll-margin-top:12px}.firm{margin:7px 0;overflow:hidden}.firm summary{display:grid;grid-template-columns:1.4fr 1fr .85fr .85fr 1.02fr .6fr 22px;align-items:center;gap:16px;list-style:none;padding:13px 18px}
+summary::-webkit-details-marker{display:none}.firm summary small,.share b,.who b,.corr b{display:block}.who,.pair,.pair>span{display:flex;align-items:center;gap:11px}.who b{font-size:1.07rem}.who .num{font-size:.82rem;color:var(--accent)}.pair>span{flex-direction:column;gap:2px}.chip{display:inline-block;font-size:.88rem;line-height:1.85;min-width:3.4em;border-radius:6px;text-align:center;color:#fff}
+.l0{background:#922f3a}.l1{background:#b24c26}.l2{background:#f4cb86;color:#563409}.l3{background:#e0e5de;color:#344f43}.l4{background:#bce4d7;color:#12493e}.l5{background:#116553}
+.corr i,.meter{display:block;background:var(--edge);height:5px;border-radius:4px;overflow:hidden;margin-top:3px}.corr i:before,.meter:before{content:"";display:block;width:var(--w);height:100%;background:var(--line);border-radius:4px}.corr i.negative:before,.meter:before{background:var(--warm)}
+.toggle:before{content:'＋';font-size:1.15rem;color:var(--accent)}.firm[open] .toggle:before{content:'−'}.firm[open] summary{background:var(--wash)}
+.body{padding:18px 20px}.cols{grid-template-columns:1fr 1fr;gap:24px}.cols section{min-width:0}
+dt{color:var(--accent);font-weight:700;margin:8px 0 2px}.body .links{margin:10px 0 16px;font-size:.82rem;gap:7px 13px}.body .links.nav{margin:0;padding-top:14px;border-top:1px solid var(--edge)}
+.events{grid-template-columns:1fr 1fr;gap:7px}.events div,.sim article{background:var(--bg);padding:12px;border-radius:10px}.events span,.events b{display:block;font-size:.87rem}
+.panel{padding:20px 24px;margin:16px 0}.panel h3{margin-top:18px}.panel p{margin:10px 0}.panel summary{font-weight:700;color:var(--accent)}.panel .links{margin-top:12px}
+.sim{grid-template-columns:repeat(4,minmax(0,1fr))}.sim strong,.sim small{display:block}.sim output{color:var(--warm);font-weight:750;font-size:1.48rem}.sim .meter{height:7px;margin:7px 0}
+.slider{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;padding:12px 0}.slider input{width:100%;display:block;accent-color:var(--accent);height:30px;margin:0}
+.slider output{font-weight:bold;color:var(--accent)}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--line);outline-offset:-3px}
+@media(max-width:940px){.firm summary{gap:9px;padding:13px}.sim{grid-template-columns:1fr 1fr}.pair{gap:5px}.tiles{gap:8px}.tiles a{padding:12px}.pair>span{gap:3px}.share small,.corr small,.extra small{font-size:.75rem}}
+@media(max-width:760px){.cols,.tiles{grid-template-columns:1fr}.tiles{margin:10px 0 16px}.tiles a{grid-template-columns:1fr auto;gap:4px 8px;align-items:center;padding:10px 13px}.tiles span{grid-column:1/-1}.tiles b{font-size:1rem}.hero,.panel,.body{padding:16px}.hero p,.tiles span,.body{font-size:.92rem}
+nav{gap:5px;font-size:.84rem}nav .links{font-size:.82rem;gap:6px 12px}.heading{gap:4px}.filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px}.filters label{min-width:0}.filters label:first-child{grid-column:1/-1}.filters label:nth-child(3){max-width:120px}.filters button{grid-column:1/-1;min-height:34px;padding:4px}
+.firm summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.8fr);gap:8px 5px;position:relative}.who,.pair{grid-column:span 2}.who b{font-size:1rem}.pair{justify-content:flex-end;gap:10px;padding-right:19px}.pair>span{gap:1px}.chip{font-size:.8rem;min-width:3em}.toggle{position:absolute;top:18px;right:8px}.share,.extra,.corr{font-size:.9rem;align-self:start}.share small:last-child{font-size:.69rem;line-height:1.4}.extra{text-align:right}.picks a{font-size:.82rem;padding:8px 10px}.cols{gap:4px}.panel,.firm{border-radius:12px}.sim{gap:7px}.sim article,.events div{padding:9px}.sim small{font-size:.76rem}.sim output{font-size:1.2rem}.slider{font-size:.89rem;gap:8px}}
+@media(max-width:370px){.who{gap:6px}.who b{font-size:.93rem}.tiles small{font-size:.74rem}.pair{gap:5px}.firm summary{padding:10px}.sim strong{font-size:.9rem}.slider,.events{grid-template-columns:1fr}.filters label:nth-child(3){max-width:100px}}
+</style></head><body>
+<main>
+<nav><a href="robotics.html">← 機器人產業森林</a><div class="links"><a href="robotics.html#rb-anatomy">拆解圖</a><a href="robotics_recovery32.html">回落與量縮</a><a href="robotics32_mobile.html">手機簡版</a></div></nav>
+<header class="hero">
+<small>機器人研究　／　台股 32 家　·　2026.12.13</small>
+<h1>中國競爭與機器人題材純度</h1>
+<p>降價會傷到哪個產品？這筆生意又占全公司多少？把<b>價格壓力、股價連動、實際營收</b>分開看，才知道機器人行情降溫時，哪些公司還有其他業務支撐。</p>
+</header>
+<div class="tiles">
+<a href="#c4540"><small>價格壓力　／　全公司</small><b>全球傳動 ↗</b><span>滑軌與螺桿營收集中，標準件易比價。觀察高階研磨螺桿能否維持交期與毛利。</span></a>
+<a href="#c4576"><small>今年連動最高　／　0.691</small><b>大銀微系統 ↗</b><span>近 60 日由羅昇居首。大銀微另有矽光子訂單，股價走強可能有多重原因。</span></a>
+<a href="#c4585"><small>已揭露手臂收入　／　85.7%</small><b>達明 ↗</b><span>前三季收入集中在協作手臂。人形收入未拆，手臂降價時要特別看營業利益。</span></a>
+</div>
+<section id="compare">
+<div class="heading"><h2>逐家比較</h2><div class="links"><a href="#stress">試算降價影響 ↓</a><a href="#method">研究方法 ↓</a></div></div>
+<div id="controls" hidden>
+<div class="picks"><a href="#china" data-sort="rank">中國威脅</a><a href="#theme" data-sort="theme">炒作純度</a><a href="#recent" data-sort="recent">近 60 日</a><a href="#share" data-sort="share">營收純度</a></div>
+<div class="filters">
+<label>排序<select id="sort"><option value="rank">公司風險由高到低</option><option value="safe">公司風險由低到高</option><option value="product">產品風險由高到低</option><option value="theme">今年連動由高到低</option><option value="recent">近 60 日連動由高到低</option><option value="change">連動增幅由大到小</option><option value="share">營收占比由高到低</option><option value="up">強勢日相對漲幅由高到低</option><option value="down">弱勢日相對跌幅由深到淺</option></select></label>
+<label>搜尋<input type="search" id="query" placeholder="代號、公司或產品"></label>
+<label>公司風險<select id="level"><option value="">全部</option><option value="極高">極高 · 2 家</option><option value="高">高 · 2 家</option><option value="中高">中高 · 5 家</option><option value="中">中 · 9 家</option><option value="中低">中低 · 9 家</option><option value="低">低 · 5 家</option></select></label>
+<button type="button" id="reset">重設</button>
+</div></div>
+<p class="small" id="count" aria-live="polite">共 32 家，點公司可看證據與改判條件。</p>
+<p class="small">連動係數介於 −1 與 1，越接近 1 越同步。<span id="hint">強勢日欄為族群最強 23 天，平均相對大盤的漲跌幅，單位為百分點。</span>各家收入期間和範圍不同，未拆不等於零。</p>
+<div id="rows"><details class="firm" id="c4540" data-rank="1" data-product="0" data-level="極高" data-theme="0.5960583801612818" data-recent="0.7137564737892194" data-share="-1" data-change="0.1176980936279376" data-up="4.436364106110924" data-down="-3.4996558373838083">
+    <summary><span class="who"><small class="num">01</small><span><b>全球傳動</b><small>4540</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l0">極高</b></span><span><small>產品</small><b class="chip l0">極高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.596</b><i style="--w:59.61%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.714</b><i style="--w:71.38%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 年 12 月報導</small></span>
+    <span class="extra"><small>強勢日</small>+4.44</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 1 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>中國博泰 2025 年滑軌、滾珠螺桿產量各增 166%、56%。若客戶轉買當地標準件，訂單和報價都會承壓。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2025 年兩類產品占營收約 93%。2026 年 7 月報導中國市場占八成多，但研磨螺桿仍供不應求。</dd>
+    <dt>什麼情況要改判</dt><dd>若研磨級交期縮短，且中國銷售單價與毛利率同步下滑，價格壓力就已擴及高階品。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/tbi-motion-4540/annual-report/2026/48015083/">公司年報｜營收結構與市占分母｜2025 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=b158fa91-6a0f-414e-93c4-c8d4e1365c52">全球傳動訪談｜2026/07 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-12-10/1225716324.PDF#page=194">睿能併購博泰核查意見｜2026/12 ↗</a></div></section>
+    <section><h3>靈巧手螺桿與下肢致動器</h3><p>媒體報導微型螺桿已供中國靈巧手廠，美系客戶仍在送樣。微型螺桿也用於矽光子設備，未查到機器人專屬營收。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://ww2.money-link.com.tw/RealtimeNews/NewsContent.aspx?pu=News_0002_3&amp;sn=6256559001">時報資訊・靈巧手出貨（2026-08-02） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://m.moneydj.com/f1a.aspx?a=ee5cd656-c9dd-4678-be52-663199d70b7d&amp;c=MB070100">MoneyDJ・送樣與擴產（2026-12-04） ↗</a></div>
+    <h3>題材連動 <small>今年第 5 名 · 近 60 日第 2 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +5.08%</span><span>相對大盤 +4.44 個百分點</span><span>贏過大盤 20 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -2.80%</span><span>相對大盤 -3.50 個百分點</span><span>贏過大盤 2 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 5～7 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-4540">森林公司卡</a>
+    <a href="robotics_recovery32.html#c4540">量縮與回落</a><a href="robotics_outlook.html#c4540">競爭力與估值</a>
+    <a href="robotics_scores.html#s4540">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c3323" data-rank="2" data-product="1" data-level="極高" data-theme="0.33960204254286613" data-recent="0.4534588863205535" data-share="-1" data-change="0.11385684377768734" data-up="0.7445315270538353" data-down="-1.4528340351950453">
+    <summary><span class="who"><small class="num">02</small><span><b>加百裕</b><small>3323</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l0">極高</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.340</b><i style="--w:33.96%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.453</b><i style="--w:45.35%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>+0.74</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 2 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>財務長指出，中國在地採購與客戶策略改變，已影響聯想筆電電池新機種出貨。</dd>
+    <dt>影響能否擴及全公司</dt><dd>壓力已碰到筆電本業。搬運車電池仍在評估，未見能填補缺口的訂單。</dd>
+    <dt>什麼情況要改判</dt><dd>若非筆電電池量產且營業利益連兩季轉正，可下調風險。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.ttv.com.tw/finance/view/022026051117FF591C91BDFD4B00A7E3B653467CBC5240AA/587">加百裕法說報導｜2026/05 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ba21bf2c-8cb9-4e29-9252-d03ac6e70aec">MoneyDJ．加百裕搬運車應用評估｜2026-08-06 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=c7c7e012-c7e3-4170-b5ce-fcd23b2c900b">MoneyDJ 轉載加百裕第三季合併財報｜2026-11-12 ↗</a></div></section>
+    <section><h3>搬運車與移動機器人電池</h3><p>8 月報導指公司仍在評估搬運車電池。伺服器備援電池送樣需分開看，尚未確認機器人客戶採用及收入。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=ba21bf2c-8cb9-4e29-9252-d03ac6e70aec">MoneyDJ・搬運車評估（2026-08-06） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=c7c7e012-c7e3-4170-b5ce-fcd23b2c900b">加百裕第三季財報公告（2026-11-12） ↗</a></div>
+    <h3>題材連動 <small>今年第 18 名 · 近 60 日第 15 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +1.39%</span><span>相對大盤 +0.74 個百分點</span><span>贏過大盤 16 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.76%</span><span>相對大盤 -1.45 個百分點</span><span>贏過大盤 7 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 17～19 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-3323">森林公司卡</a>
+    <a href="robotics_recovery32.html#c3323">量縮與回落</a><a href="robotics_outlook.html#c3323">競爭力與估值</a>
+    <a href="robotics_scores.html#s3323">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c2002" data-rank="3" data-product="1" data-level="高" data-theme="0.03154416601626923" data-recent="0.11988636823637469" data-share="-1" data-change="0.08834220222010547" data-up="-0.4801615036091869" data-down="-0.7895960849970907">
+    <summary><span class="who"><small class="num">03</small><span><b>中鋼</b><small>2002</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l1">高</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.032</b><i style="--w:3.15%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.120</b><i style="--w:11.99%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 年 12 月法說</small></span>
+    <span class="extra"><small>強勢日</small>-0.48</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 3 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>經濟部認定中國與韓國涉案電磁鋼降價，已使國內產業受損。兩國影響未分開。</dd>
+    <dt>影響能否擴及全公司</dt><dd>案件限厚度 0.135 至 0.715 毫米等規格。0.10 毫米機器人用鋼在範圍外，這項調查無法證明它也被削價。</dd>
+    <dt>什麼情況要改判</dt><dd>追一般電磁鋼內銷價格與稼動率是否回升，另查超薄規格是否有客戶持續採購。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://traderemedy.trade.gov.tw/web/main/news/wfrmNews.aspx?kind=1&amp;menu_id=29&amp;news_id=5155">經濟部電磁鋼損害調查｜2026/11 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://web.customs.gov.tw/singlehtml/40?cntId=8975374c0a5443ee9a8fd2197c31c96f">財政部關務署｜電磁鋼範圍｜2026/09 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.cna.com.tw/news/afe/202604090303.aspx">中央社．中鋼開發 0.10 毫米電磁鋼｜2026-04-09 ↗</a></div></section>
+    <section><h3>馬達鐵芯用超薄電磁鋼片</h3><p>公司已公布超薄鋼材與自黏鐵芯開發成果。不同厚度的產線用途有別，機器人客戶驗收、出貨及營收比重未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.cna.com.tw/news/afe/202604090303.aspx">中央社・中鋼動力系統（2026-04-09） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/2002/earnings-calls/597">中鋼法說逐字稿（2026-12-10） ↗</a></div>
+    <h3>題材連動 <small>今年第 30 名 · 近 60 日第 29 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +0.16%</span><span>相對大盤 -0.48 個百分點</span><span>贏過大盤 10 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.09%</span><span>相對大盤 -0.79 個百分點</span><span>贏過大盤 10 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 30～32 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-2002">森林公司卡</a>
+    <a href="robotics_recovery32.html#c2002">量縮與回落</a><a href="robotics_outlook.html#c2002">競爭力與估值</a>
+    <a href="robotics_scores.html#s2002">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c4585" data-rank="4" data-product="0" data-level="高" data-theme="0.5744741131256121" data-recent="0.49255298807965264" data-share="85.7" data-change="-0.0819211250459595" data-up="3.0215424492808687" data-down="-2.4809847552424538">
+    <summary><span class="who"><small class="num">04</small><span><b>達明</b><small>4585</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l1">高</b></span><span><small>產品</small><b class="chip l0">極高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.574</b><i style="--w:57.45%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.493</b><i style="--w:49.26%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>85.7%</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>+3.02</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 4 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>越疆六軸協作手臂均價從 2023 年人民幣 5.66 萬元降至 2025 年 3.82 萬元。含低價機型占比上升，不能當作同款降幅。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2026 前三季手臂占營收 85.7%。既有客戶換手臂要重寫程式與調校視覺，新工站較容易比價。</dd>
+    <dt>什麼情況要改判</dt><dd>若手臂出貨增加但收入停滯、毛利率同步下滑，風險上修。海外同廠重複採購可緩解。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/tri-4585/interim-quarterly-report/2026/76167895/">達明｜合併季報｜2026 前三季 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062201645_c.pdf#page=94">越疆審核回覆｜2026/06 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.tm-robot.com/zh-hant/company/news/techman-robot-thales-global-strategic-partnership">達明｜公司公告｜2026-12-09 ↗</a></div></section>
+    <section><h3>協作機器人手臂</h3><p>季報列手臂收入 12.81 億元，占合併營收 14.95 億元的 85.7%。自動化整合另列。公司表示 Thales 在巴西及新加坡導入，未拆人形機器人收入。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/tri-4585/interim-quarterly-report/2026/76167895/">達明季報・產品別收入（2026 前三季） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.tm-robot.com/zh-hant/company/news/techman-robot-thales-global-strategic-partnership">達明與 Thales 合作（2026-12-09） ↗</a></div>
+    <h3>題材連動 <small>今年第 8 名 · 近 60 日第 13 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +3.72%</span><span>相對大盤 +3.02 個百分點</span><span>贏過大盤 20 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -1.86%</span><span>相對大盤 -2.48 個百分點</span><span>贏過大盤 5 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 6～8 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-4585">森林公司卡</a>
+    <a href="robotics_recovery32.html#c4585">量縮與回落</a><a href="robotics_outlook.html#c4585">競爭力與估值</a>
+    <a href="robotics_scores.html#s4585">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c2324" data-rank="5" data-product="1" data-level="中高" data-theme="0.061439495898345554" data-recent="0.17828520246472548" data-share="-1" data-change="0.11684570656637994" data-up="-0.042639770960277636" data-down="-0.8178771548598837">
+    <summary><span class="who"><small class="num">05</small><span><b>仁寶</b><small>2324</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l2">中高</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.061</b><i style="--w:6.14%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.178</b><i style="--w:17.83%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 第三季</small></span>
+    <span class="extra"><small>強勢日</small>-0.04</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 5 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>華勤、聯寶等中國筆電代工廠擴大供貨選擇，標準機種換廠可能壓低組裝費。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2026 第三季非個人電腦業務占 36%。醫院送藥已有合作，對集團收入的貢獻未拆。</dd>
+    <dt>什麼情況要改判</dt><dd>若主要品牌改單且筆電出貨與營益率同降，風險上修。觀察伺服器獲利能否補足。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.eet-china.com/mp/a519631.html">Omdia 筆電代工｜2026 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.compal.com/zh-hant/media/360/ren-bao-dian-nao-gong-bu-min-guo-115nian-di-san-ji">仁寶｜公司公告｜2026-11-12 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://web.csh.org.tw/web/csh/?p=29755">中山附醫｜院方說明｜2026-12-08 ↗</a></div></section>
+    <section><h3>醫院送藥機器人</h3><p>中山附醫與仁寶共同開發送藥機器人，醫院預估每月可分擔逾 1,500 趟配送。第三季非個人電腦業務占 36%，還含伺服器，送藥系統收入未拆。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://web.csh.org.tw/web/csh/?p=29755">中山附醫・送藥機器人（2026-12-08） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.compal.com/zh-hant/media/360/ren-bao-dian-nao-gong-bu-min-guo-115nian-di-san-ji">仁寶第三季財報公告（2026-11-12） ↗</a></div>
+    <h3>題材連動 <small>今年第 29 名 · 近 60 日第 28 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +0.60%</span><span>相對大盤 -0.04 個百分點</span><span>贏過大盤 12 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.12%</span><span>相對大盤 -0.82 個百分點</span><span>贏過大盤 6 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 28～30 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-2324">森林公司卡</a>
+    <a href="robotics_recovery32.html#c2324">量縮與回落</a><a href="robotics_outlook.html#c2324">競爭力與估值</a>
+    <a href="robotics_scores.html#s2324">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c1536" data-rank="6" data-product="1" data-level="中高" data-theme="0.48427738964339356" data-recent="0.6079084767789071" data-share="-1" data-change="0.12363108713551357" data-up="2.0119989341630444" data-down="-2.2674050766448866">
+    <summary><span class="who"><small class="num">06</small><span><b>和大</b><small>1536</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l2">中高</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.484</b><i style="--w:48.43%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.608</b><i style="--w:60.79%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 年 12 月法說</small></span>
+    <span class="extra"><small>強勢日</small>+2.01</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 6 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>中國雙環同時做車用齒輪與機器人減速器。既有車用訂單與新關節案都可能遇到報價競爭。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2025 年汽車齒輪與軸類占 88.45%。車廠認證有保護力，新關節仍須另外通過耐久測試。</dd>
+    <dt>什麼情況要改判</dt><dd>追車用廠稼動率和毛利，若關節由送驗轉為跨季交付且獲利改善，風險下降。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/hota-1536/annual-report/2026/46369956/">公司年報｜營收結構及國內產值口徑｜2025 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-08-26/1225504495.PDF#page=10">雙環傳動半年報｜2026 H1 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/5710/9918760">經濟日報｜人形四部位開發送驗｜2026-12-03 ↗</a></div></section>
+    <section><h3>頸、肩、腰、髖關節減速器</h3><p>據法說報導，客戶已委託開發或承製，相關零件陸續送驗。車用傳動仍是原有業務，人形量產金額及重複採購未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/5710/9918760">經濟日報・四部位關節開發（2026-12-03） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/hota-1536/annual-report/2026/46369956/">和大年報・營收結構（2025） ↗</a></div>
+    <h3>題材連動 <small>今年第 11 名 · 近 60 日第 7 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +2.66%</span><span>相對大盤 +2.01 個百分點</span><span>贏過大盤 17 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -1.57%</span><span>相對大盤 -2.27 個百分點</span><span>贏過大盤 3 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 11～12 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-1536">森林公司卡</a>
+    <a href="robotics_recovery32.html#c1536">量縮與回落</a><a href="robotics_outlook.html#c1536">競爭力與估值</a>
+    <a href="robotics_scores.html#s1536">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c6188" data-rank="7" data-product="0" data-level="中高" data-theme="0.4759134355276495" data-recent="0.5648166968378713" data-share="22" data-change="0.0889032613102218" data-up="1.4817909053355083" data-down="-2.0365750906406364">
+    <summary><span class="who"><small class="num">07</small><span><b>廣明</b><small>6188</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l2">中高</b></span><span><small>產品</small><b class="chip l0">極高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.476</b><i style="--w:47.59%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.565</b><i style="--w:56.48%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>22%</b><small>2026 第一季</small></span>
+    <span class="extra"><small>強勢日</small>+1.48</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 7 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>子公司達明面對中國低價協作手臂。新工站若改用其他品牌，集團會少掉手臂和後續整合的收入。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2026 首季機器人占 22%，另有儲存與擴充座。廣明與達明合併範圍重疊，同筆訂單只算一次。</dd>
+    <dt>什麼情況要改判</dt><dd>同看達明手臂毛利與廣明儲存業務。兩邊都降價，集團緩衝就縮小。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/company-731/interim-quarterly-report/2026/76061424/">廣明｜合併季報｜2026 前三季 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://blog.fugle.tw/post/earnings-call-6188-2026-04-30">富果｜法說摘要｜2026-04-30 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062201645_c.pdf#page=94">越疆審核回覆｜2026/06 ↗</a></div></section>
+    <section><h3>達明協作手臂及相關業務</h3><p>第一季法說將機器人列為營收的 22%。廣明合併報表已涵蓋達明，兩家公司不能重複加總。全年比重未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://blog.fugle.tw/post/earnings-call-6188-2026-04-30">廣明第一季法說摘要（2026-04-30） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/company-731/interim-quarterly-report/2026/76061424/">廣明季報・子公司持股（2026 前三季） ↗</a></div>
+    <h3>題材連動 <small>今年第 12 名 · 近 60 日第 9 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +2.18%</span><span>相對大盤 +1.48 個百分點</span><span>贏過大盤 15 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -1.41%</span><span>相對大盤 -2.04 個百分點</span><span>贏過大盤 2 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 9～14 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-6188">森林公司卡</a>
+    <a href="robotics_recovery32.html#c6188">量縮與回落</a><a href="robotics_outlook.html#c6188">競爭力與估值</a>
+    <a href="robotics_scores.html#s6188">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c8935" data-rank="8" data-product="1" data-level="中高" data-theme="0.2655221177074348" data-recent="0.36970387995873605" data-share="-1" data-change="0.10418176225130127" data-up="0.4754143616074687" data-down="-1.6836449899428108">
+    <summary><span class="who"><small class="num">08</small><span><b>邦泰</b><small>8935</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l2">中高</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.266</b><i style="--w:26.55%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.370</b><i style="--w:36.97%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>+0.48</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 8 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>恒勃已獲具身智能客戶選定供應 PEEK 精密件。同款齒輪及實際交付量未查證，競爭先發生在選材和送樣階段。</dd>
+    <dt>影響能否擴及全公司</dt><dd>邦泰已有送樣。2026 前三季複材部門占 77.5%，涵蓋多種材料，機器人用量仍未拆。</dd>
+    <dt>什麼情況要改判</dt><dd>若客戶通過耐磨測試後正式下單，並連續兩季複購，風險下降。若沿用金屬齒輪，則延後估計需求。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-10-23/1225618977.PDF#page=13">恒勃公告｜2026/10 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://udn.com/news/amp/story/7241/9287816">經濟日報．邦泰齒輪送樣｜2026-01-25 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.pontex.com/en/solutions/robotics-materials-en/">邦泰．機器人材料選用與驗證｜查閱 2026-12-13 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.pontex.com/wp-content/uploads/2026/09/115Q3.pdf#page=49">邦泰第三季合併財報．部門收入｜2026 年前三季 ↗</a></div></section>
+    <section><h3>PEEK 複材行星齒輪</h3><p>公司年初表示已送樣。複材部門約占營收 77.5%，涵蓋多種材料。尚未確認機器人齒輪通過客戶驗證、批量採購及收入。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://udn.com/news/amp/story/7241/9287816">經濟日報・邦泰送樣（2026-01-25） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.pontex.com/wp-content/uploads/2026/09/115Q3.pdf#page=49">邦泰季報・部門收入（2026 年前三季） ↗</a></div>
+    <h3>題材連動 <small>今年第 21 名 · 近 60 日第 18 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +1.12%</span><span>相對大盤 +0.48 個百分點</span><span>贏過大盤 11 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.99%</span><span>相對大盤 -1.68 個百分點</span><span>贏過大盤 8 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 19～23 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-8935">森林公司卡</a>
+    <a href="robotics_recovery32.html#c8935">量縮與回落</a><a href="robotics_outlook.html#c8935">競爭力與估值</a>
+    <a href="robotics_scores.html#s8935">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c8234" data-rank="9" data-product="1" data-level="中高" data-theme="0.5859366968622245" data-recent="0.6336474823287191" data-share="-1" data-change="0.047710785466494654" data-up="3.2316689479409093" data-down="-3.0302058191091166">
+    <summary><span class="who"><small class="num">09</small><span><b>新漢</b><small>8234</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l2">中高</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.586</b><i style="--w:58.59%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.634</b><i style="--w:63.36%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>+3.23</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 9 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>中國廠若把控制器、手臂和設定軟體一起報價，尚未定案的新工站可能直接採用整套設備。</dd>
+    <dt>影響能否擴及全公司</dt><dd>已驗收的工廠換控制器須重調動作。2026 前三季物聯網智動化約占 31%，還包含其他工控用途。</dd>
+    <dt>什麼情況要改判</dt><dd>追創博控制器能否從雙臂展示轉為客戶驗收與同機型續單。只見展示增加，保護力仍有限。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.cna.com.tw/news/afe/202603050071.aspx">中央社．創博總經理談客戶和量產｜2026-03-05 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.nexcom.com.tw/news/Detail/computex-2026-nexcom">新漢．與英業達雙臂組裝展示｜2026-05-18 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://blog.fugle.tw/post/earnings-call-8234-2026-11-17">富果．新漢第三季法說摘要｜2026-11-17 ↗</a></div></section>
+    <section><h3>創博控制器與運動控制軟體</h3><p>創博表示 AI 控制器約占子公司營收 30%。新漢合併口徑的物聯網智動化約占 31%，包含其他工廠用途。兩項都無法單獨推算集團機器人收入。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/amp/story/5612/9701546">中央社・創博控制器（2026-08-19） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://blog.fugle.tw/post/earnings-call-8234-2026-11-17">新漢第三季法說摘要（2026-11-17） ↗</a></div>
+    <h3>題材連動 <small>今年第 6 名 · 近 60 日第 5 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +3.88%</span><span>相對大盤 +3.23 個百分點</span><span>贏過大盤 22 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -2.33%</span><span>相對大盤 -3.03 個百分點</span><span>贏過大盤 2 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 4～8 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-8234">森林公司卡</a>
+    <a href="robotics_recovery32.html#c8234">量縮與回落</a><a href="robotics_outlook.html#c8234">競爭力與估值</a>
+    <a href="robotics_scores.html#s8234">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c6125" data-rank="10" data-product="1" data-level="中" data-theme="0.46931399412363406" data-recent="0.522348419831211" data-share="-1" data-change="0.05303442570757699" data-up="2.0207542850254936" data-down="-2.681137499403856">
+    <summary><span class="who"><small class="num">10</small><span><b>廣運</b><small>6125</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l3">中</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.469</b><i style="--w:46.93%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.522</b><i style="--w:52.23%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 年 6 月底訂單</small></span>
+    <span class="extra"><small>強勢日</small>+2.02</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 10 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>新倉庫採購若把移動車拆出來比價，低價車廠會先壓縮硬體利潤。</dd>
+    <dt>影響能否擴及全公司</dt><dd>既有倉儲有軌道、控制程式及維修需求。半導體物流另含空中搬運設備，可分散單一車型的壓力。</dd>
+    <dt>什麼情況要改判</dt><dd>追新案毛利與售後維護續約。若得標金額成長、毛利反降，須查硬體降價與工程超支各占多少。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.autodesk.com/tw/customer-stories/kenmec">Autodesk｜合作方案例｜未載日期，2026-12-13 查閱 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.cna.com.tw/news/afe/202608190109.aspx">中央社｜媒體｜2026-08-19 ↗</a></div></section>
+    <section><h3>移動機器人與倉儲搬運</h3><p>公司有半導體廠移動機器人及天車訂單。6 月底在手訂單 66.6 億元涵蓋多種專案，待查移動機器人驗收及實際認列金額。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.cna.com.tw/news/afe/202608190109.aspx">中央社・廣運搬運訂單（2026-08-19） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ec.ltn.com.tw/article/breakingnews/5544796">自由財經・訂單結構（2026-08-19） ↗</a></div>
+    <h3>題材連動 <small>今年第 13 名 · 近 60 日第 11 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +2.66%</span><span>相對大盤 +2.02 個百分點</span><span>贏過大盤 20 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -1.98%</span><span>相對大盤 -2.68 個百分點</span><span>贏過大盤 2 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 11～14 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-6125">森林公司卡</a>
+    <a href="robotics_recovery32.html#c6125">量縮與回落</a><a href="robotics_outlook.html#c6125">競爭力與估值</a>
+    <a href="robotics_scores.html#s6125">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c2359" data-rank="11" data-product="1" data-level="中" data-theme="0.6637360106882134" data-recent="0.6134564515934648" data-share="-1" data-change="-0.05027955909474857" data-up="4.417579926978132" data-down="-3.3394387724244554">
+    <summary><span class="who"><small class="num">11</small><span><b>所羅門</b><small>2359</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l3">中</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.664</b><i style="--w:66.37%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.613</b><i style="--w:61.35%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 年 8 月報導</small></span>
+    <span class="extra"><small>強勢日</small>+4.42</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 11 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>中國手臂廠若把相機和取放軟體一起賣，客戶另購視覺授權的意願可能降低。</dd>
+    <dt>影響能否擴及全公司</dt><dd>既有工站累積影像與例外處理經驗。2026 年 8 月報導視覺與機器人合計約一成，集團還有其他業務。</dd>
+    <dt>什麼情況要改判</dt><dd>追同客戶增設工站是否仍付軟體授權費，若改採手臂原廠內建方案，風險上升。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.solomon-3d.com/case-studies/accupick/warehouse-depalletizing-of-randomly-positioned-boxes/">所羅門｜公司案例｜未載日期，2026-12-13 查閱 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/5612/9706595">經濟日報｜媒體｜2026-08-21 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062201645_c.pdf#page=94">越疆審核回覆｜2026/06 ↗</a></div></section>
+    <section><h3>三維視覺與機械手臂取放</h3><p>泰國 TAOT 已用 AccuPick 協助手臂搬取紙箱。AI 視覺與機器人合計接近營收一成，含其他視覺應用，機器人單項占比未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/5612/9706595">經濟日報・營收結構（2026-08-21） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.solomon-3d.com/case-studies/accupick/warehouse-depalletizing-of-randomly-positioned-boxes/">所羅門・泰國 TAOT 案例（未載日期，2026-12-13 查閱） ↗</a></div>
+    <h3>題材連動 <small>今年第 3 名 · 近 60 日第 6 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +5.06%</span><span>相對大盤 +4.42 個百分點</span><span>贏過大盤 22 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -2.64%</span><span>相對大盤 -3.34 個百分點</span><span>贏過大盤 1 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 2～4 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-2359">森林公司卡</a>
+    <a href="robotics_recovery32.html#c2359">量縮與回落</a><a href="robotics_outlook.html#c2359">競爭力與估值</a>
+    <a href="robotics_scores.html#s2359">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c8374" data-rank="12" data-product="1" data-level="中" data-theme="0.6644780860418391" data-recent="0.7353713560572334" data-share="-1" data-change="0.07089327001539425" data-up="4.264249503737089" data-down="-3.495042515629047">
+    <summary><span class="who"><small class="num">12</small><span><b>羅昇</b><small>8374</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l3">中</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.664</b><i style="--w:66.45%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.735</b><i style="--w:73.54%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 第三季</small></span>
+    <span class="extra"><small>強勢日</small>+4.26</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 12 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>採用相同晶片和標準接口時，中國供應商較易用低價主機搭配控制器搶新案。</dd>
+    <dt>影響能否擴及全公司</dt><dd>公司稱運算平台海外出貨累計數千套。改版要重測驅動程式與感測延遲，既有機型較有保護。</dd>
+    <dt>什麼情況要改判</dt><dd>追同一客戶下一代機型是否續用，若出貨增長但平台單價和毛利都降，風險上修。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0615/2026061500014_c.pdf#page=108">仙工智能｜招股書｜2026-06-15 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://m.cnyes.com/news/id/6662118">鉅亨網｜法說報導｜2026-11-13 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://blog.fugle.tw/post/earnings-call-8374-2026-11-13">富果｜法說摘要｜2026-11-13 ↗</a></div></section>
+    <section><h3>機器人運算平台與控制器</h3><p>公司在 11 月法說表示，海外運算平台累計出貨數千套。第三季自動控制約占 34%，同時涵蓋其他工控產品，機器人平台收入未分列。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://m.cnyes.com/news/id/6662118">鉅亨網・海外累計出貨（2026-11-13） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://blog.fugle.tw/post/earnings-call-8374-2026-11-13">羅昇第三季法說摘要（2026-11-13） ↗</a></div>
+    <h3>題材連動 <small>今年第 2 名 · 近 60 日第 1 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +4.91%</span><span>相對大盤 +4.26 個百分點</span><span>贏過大盤 21 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -2.80%</span><span>相對大盤 -3.50 個百分點</span><span>贏過大盤 1 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 1～4 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-8374">森林公司卡</a>
+    <a href="robotics_recovery32.html#c8374">量縮與回落</a><a href="robotics_outlook.html#c8374">競爭力與估值</a>
+    <a href="robotics_scores.html#s8374">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c4583" data-rank="13" data-product="2" data-level="中" data-theme="0.46337475472657114" data-recent="0.456583052478688" data-share="-1" data-change="-0.0067917022478831135" data-up="1.797469763658386" data-down="-2.704589631390619">
+    <summary><span class="who"><small class="num">13</small><span><b>台灣精銳</b><small>4583</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l3">中</b></span><span><small>產品</small><b class="chip l2">中高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.463</b><i style="--w:46.34%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.457</b><i style="--w:45.66%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>+1.80</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 13 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>紐氏達特在申報文件列出中國中高階行星減速機競爭者。標準型號可直接比價，不能套用諧波減速器降幅。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2026 前三季減速機占 77.6%，應用分散。若連輪組一起設計，換廠須重測負載和煞車距離。</dd>
+    <dt>什麼情況要改判</dt><dd>看標準型號售價、整合輪組續單與整體毛利率。若輪組也被客戶拆開比價，保護力下滑。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://dataclouds.cninfo.com.cn/sjother2/documents/2026/2026-10-23/d992ac3948d2b07d125292d6344858d9.pdf#page=48">紐氏達特申報文件｜2026/10 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/apexdyna-4583/interim-quarterly-report/2026/75628454/">合併季報｜產品別收入｜2026 前三季 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://blog.fugle.tw/post/earnings-call-4583-2026-08-20">富果法說整理｜GV 含輪方案與人形進度｜2026-08-20 ↗</a></div></section>
+    <section><h3>搬運車與機械手臂減速機</h3><p>減速機約占合併營收 77.6%，涵蓋一般工業設備。媒體報導已供應 Amazon 移動機器人，搬運車與人形收入未分列。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/apexdyna-4583/interim-quarterly-report/2026/75628454/">台灣精銳季報・產品別收入（2026 前三季） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/5710/9649512?from=edn_search_result">經濟日報・Amazon 供應範圍（2026-07-24） ↗</a></div>
+    <h3>題材連動 <small>今年第 14 名 · 近 60 日第 14 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +2.44%</span><span>相對大盤 +1.80 個百分點</span><span>贏過大盤 17 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -2.01%</span><span>相對大盤 -2.70 個百分點</span><span>贏過大盤 1 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 10～14 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-4583">森林公司卡</a>
+    <a href="robotics_recovery32.html#c4583">量縮與回落</a><a href="robotics_outlook.html#c4583">競爭力與估值</a>
+    <a href="robotics_scores.html#s4583">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c2049" data-rank="14" data-product="2" data-level="中" data-theme="0.501627820357933" data-recent="0.3941435000446823" data-share="12" data-change="-0.10748432031325067" data-up="3.0806197269407254" data-down="-2.3528967920667596">
+    <summary><span class="who"><small class="num">14</small><span><b>上銀</b><small>2049</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l3">中</b></span><span><small>產品</small><b class="chip l2">中高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.502</b><i style="--w:50.16%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.394</b><i style="--w:39.41%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>12%</b><small>2026 第三季</small></span>
+    <span class="extra"><small>強勢日</small>+3.08</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 14 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>博泰等中國廠商提高滑軌與螺桿產量，先威脅可按規格替換的標準零件。增產本身不足以證明過剩。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2026 第三季滑軌、螺桿各占 61%、20%。高精度研磨品仍有交期，客戶換廠要重驗摩擦和壽命。</dd>
+    <dt>什麼情況要改判</dt><dd>若研磨螺桿交期與毛利率同降，才提高高階產品的競爭風險。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-12-10/1225716324.PDF#page=194">睿能併購博泰核查意見｜2026/12 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/2049/earnings-calls/333">上銀 Q3 法說｜2026 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=c0c8c010-bf09-437c-b6ca-7499ea32fca3">MoneyDJ｜11 月營收與研磨交期｜2026-12-08 ↗</a></div></section>
+    <section><h3>工業及晶圓機器人、移載平台</h3><p>12% 涵蓋工業及晶圓搬運等用途。公司另稱已取得美系人形機器人的小批量滑軌訂單，人形收入占比未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/2049/earnings-calls/333">上銀法說逐字稿（2026-11-10） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ec.ltn.com.tw/amp/article/breakingnews/5635804">自由財經・產品組合（2026-11-10） ↗</a></div>
+    <h3>題材連動 <small>今年第 9 名 · 近 60 日第 17 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +3.64%</span><span>相對大盤 +3.08 個百分點</span><span>贏過大盤 18 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -1.38%</span><span>相對大盤 -2.35 個百分點</span><span>贏過大盤 3 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 9～13 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-2049">森林公司卡</a>
+    <a href="robotics_recovery32.html#c2049">量縮與回落</a><a href="robotics_outlook.html#c2049">競爭力與估值</a>
+    <a href="robotics_scores.html#s2049">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c1597" data-rank="15" data-product="2" data-level="中" data-theme="0.5760320532806791" data-recent="0.5586043542113847" data-share="-1" data-change="-0.017427699069294422" data-up="4.267835640827986" data-down="-3.2656100537155313">
+    <summary><span class="who"><small class="num">15</small><span><b>直得</b><small>1597</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l3">中</b></span><span><small>產品</small><b class="chip l2">中高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.576</b><i style="--w:57.60%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.559</b><i style="--w:55.86%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 年 12 月報導</small></span>
+    <span class="extra"><small>強勢日</small>+4.27</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 15 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>滑軌產能增加後，標準尺寸容易比價。中國同業是否能穩定供應相同潔淨等級的微型滑軌仍未查證。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2025 年滑軌占 92.56%。無塵室換件要重驗掉塵和潤滑，能減輕部分壓力。</dd>
+    <dt>什麼情況要改判</dt><dd>若客戶讓第二家滑軌廠通過無塵驗收且開始分單，風險上升。追新整機的驗收與續購。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-12-10/1225716324.PDF#page=194">睿能併購博泰核查意見｜2026/12 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/cpc-1597/annual-report/2026/47853307/">公司年報｜滑軌收入與外銷比率口徑｜2025 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/amp/story/5710/9932974">經濟日報｜無塵室整機預定交期與營收｜2026-12-10 ↗</a></div></section>
+    <section><h3>微型滑軌、關節與無塵室人形機器人</h3><p>無塵室整機預計 12 月底出貨，另有關節模組因客戶改規格重新送樣。尚待確認整機交付、驗收與各產品營收。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/amp/story/5710/9932974">經濟日報・整機進度（2026-12-10） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.moneydj.com/KMDJ/News/NewsViewer.aspx?a=b83b201d-ecc2-40d0-a284-c5589c75ce82">MoneyDJ・關節送樣（2026-12-04） ↗</a></div>
+    <h3>題材連動 <small>今年第 7 名 · 近 60 日第 10 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +4.91%</span><span>相對大盤 +4.27 個百分點</span><span>贏過大盤 23 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -2.57%</span><span>相對大盤 -3.27 個百分點</span><span>贏過大盤 4 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 5～8 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-1597">森林公司卡</a>
+    <a href="robotics_recovery32.html#c1597">量縮與回落</a><a href="robotics_outlook.html#c1597">競爭力與估值</a>
+    <a href="robotics_scores.html#s1597">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c4571" data-rank="16" data-product="2" data-level="中" data-theme="0.488272332936077" data-recent="0.5705182180054975" data-share="8.3" data-change="0.08224588506942049" data-up="2.3783324151091145" data-down="-2.192649055625806">
+    <summary><span class="who"><small class="num">16</small><span><b>鈞興-KY</b><small>4571</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l3">中</b></span><span><small>產品</small><b class="chip l2">中高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.488</b><i style="--w:48.83%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.571</b><i style="--w:57.05%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>估 8.3%</b><small>2026 上半年</small></span>
+    <span class="extra"><small>強勢日</small>+2.38</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 16 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>雙環也供應電動工具齒輪與工業機器人減速器，客戶可在新機種開模前要求多家報價。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2026 第三季電動工具占 70.55%。既有齒輪要重開模和測耐久，機器人新案缺少這層保護。</dd>
+    <dt>什麼情況要改判</dt><dd>若主要工具客戶改由中國廠雙供，且原有訂單毛利下滑，風險上升。另看新齒輪能否通過驗證。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2026-08-26/1225504495.PDF#page=10">雙環傳動半年報｜2026 H1 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/khgears-4571/annual-report/2026/37278163/">公司年報｜同業與工業機器人訂單｜2025 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://wwwc.twse.com.tw/staticFiles/news/event/8a8216d6a19afd9c01a1e80224e804d3.pdf#page=9">公司法說｜各應用營收比重｜2026 第 3 季 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ec.ltn.com.tw/article/breakingnews/5666562">自由財經｜工具出貨與機器人新案送驗｜2026-12-08 ↗</a></div></section>
+    <section><h3>機器人齒輪（推算）</h3><p>按媒體報導的機器人齒輪收入 1.26 億元，除以同期合併營收 15.11453 億元，估計占 8.3%。第三季另列的智能傳動涵蓋更多用途，人形占比未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://fnc.ebc.net.tw/fncnews/stock/217564">財訊快報・齒輪營收（2026-09-04） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=10b8acee-b1d7-4623-915e-73c3fc50904e">鈞興半年報公告（2026-08-28） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://wwwc.twse.com.tw/staticFiles/news/event/8a8216d6a19afd9c01a1e80224e804d3.pdf#page=9">鈞興法說・各應用比重（2026 第 3 季） ↗</a></div>
+    <h3>題材連動 <small>今年第 10 名 · 近 60 日第 8 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +2.99%</span><span>相對大盤 +2.38 個百分點</span><span>贏過大盤 20 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -1.80%</span><span>相對大盤 -2.19 個百分點</span><span>贏過大盤 2 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 9～13 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-4571">森林公司卡</a>
+    <a href="robotics_recovery32.html#c4571">量縮與回落</a><a href="robotics_outlook.html#c4571">競爭力與估值</a>
+    <a href="robotics_scores.html#s4571">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c7750" data-rank="17" data-product="3" data-level="中" data-theme="0.2454313745817519" data-recent="0.296433240890068" data-share="2" data-change="0.0510018663083161" data-up="3.108428629105114" data-down="-1.2023614437078194">
+    <summary><span class="who"><small class="num">17</small><span><b>新代</b><small>7750</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l3">中</b></span><span><small>產品</small><b class="chip l3">中</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.245</b><i style="--w:24.54%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.296</b><i style="--w:29.64%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>約 2%</b><small>2025 全年</small></span>
+    <span class="extra"><small>強勢日</small>+3.11</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 17 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>中國手臂廠若連控制器和電箱一起供應，會擠壓獨立控制器。聯達也委託珞石、華沿代工，採購成本可能受惠。</dd>
+    <dt>影響能否擴及全公司</dt><dd>機床和手臂搭售可沿用控制程式。董事長稱 2025 年機器人控制應用約占 2%，主要風險仍在工具機。</dd>
+    <dt>什麼情況要改判</dt><dd>追手臂搭售率及自家控制器採用率。若代工廠轉向整套直售且工具機客戶改單，風險提高。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/7750/earnings-calls/433">新代 Q3 法說｜2026 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/5612/9702921">經濟日報｜董事長區分實績與預期｜2026-08-20 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://m.moneydj.com/f1a.aspx?a=515e8f4d-05e7-42ef-8a9b-f9fb767d8aeb">MoneyDJ｜聯達手臂銷量與應用｜2026-08-27 ↗</a></div></section>
+    <section><h3>機器人控制應用</h3><p>董事長表示 2025 年約占 2%，2026 年達 4% 是公司預期。聯達智能已搭配新代控制器銷售工具機上下料手臂，人形收入未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/5612/9702921">經濟日報・新代營收結構（2026-08-20） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://m.moneydj.com/f1a.aspx?a=515e8f4d-05e7-42ef-8a9b-f9fb767d8aeb">MoneyDJ・聯達手臂銷量（2026-08-27） ↗</a></div>
+    <h3>題材連動 <small>今年第 24 名 · 近 60 日第 24 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +3.75%</span><span>相對大盤 +3.11 個百分點</span><span>贏過大盤 15 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.51%</span><span>相對大盤 -1.20 個百分點</span><span>贏過大盤 10 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 20～25 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-7750">森林公司卡</a>
+    <a href="robotics_recovery32.html#c7750">量縮與回落</a><a href="robotics_outlook.html#c7750">競爭力與估值</a>
+    <a href="robotics_scores.html#s7750">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c6215" data-rank="18" data-product="1" data-level="中" data-theme="0.6471710806970821" data-recent="0.6538436020920191" data-share="10" data-change="0.006672521394937014" data-up="3.3139206146337985" data-down="-2.6458643292232886">
+    <summary><span class="who"><small class="num">18</small><span><b>和椿</b><small>6215</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l3">中</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.647</b><i style="--w:64.72%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.654</b><i style="--w:65.38%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>約 10%</b><small>2026 上半年</small></span>
+    <span class="extra"><small>強勢日</small>+3.31</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 18 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>中國原廠若直接服務工廠，經銷商賣單台配送車的價差容易縮水。採購降價也可能讓更多工廠願意導入。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2026 上半年機器人約占 10%。協助接入廠內叫料流程、提供維修，比單純轉售更有續約機會。</dd>
+    <dt>什麼情況要改判</dt><dd>若出貨增長但服務續約率下降、合併毛利率走低，風險上修。追老客戶跨廠部署。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.cna.com.tw/news/afe/202608110297.aspx">中央社｜媒體｜2026-08-11 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://aurotek.com/cases/pd50-advantech-20241011/">和椿｜公司案例｜2024-10-11 ↗</a></div></section>
+    <section><h3>配送等機器人業務</h3><p>公司曾公開研華工廠導入 PD50 配送物料的案例。機器人約占營收一成，設備及次系統另占 54%。配送與人形收入未分列。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.cna.com.tw/news/afe/202608110297.aspx">中央社・和椿營收結構（2026-08-11） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://aurotek.com/cases/pd50-advantech-20241011/">和椿・研華配送案例（2024-10-11） ↗</a></div>
+    <h3>題材連動 <small>今年第 4 名 · 近 60 日第 4 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +4.14%</span><span>相對大盤 +3.31 個百分點</span><span>贏過大盤 20 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -1.88%</span><span>相對大盤 -2.65 個百分點</span><span>贏過大盤 1 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 1～5 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-6215">森林公司卡</a>
+    <a href="robotics_recovery32.html#c6215">量縮與回落</a><a href="robotics_outlook.html#c6215">競爭力與估值</a>
+    <a href="robotics_scores.html#s6215">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c1504" data-rank="19" data-product="1" data-level="中低" data-theme="0.24349300544681934" data-recent="0.3110354970683428" data-share="-1" data-change="0.06754249162152348" data-up="0.18020444837297855" data-down="-1.1914321662469303">
+    <summary><span class="who"><small class="num">19</small><span><b>東元</b><small>1504</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l4">中低</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.243</b><i style="--w:24.35%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.311</b><i style="--w:31.10%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 第三季</small></span>
+    <span class="extra"><small>強勢日</small>+0.18</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 19 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>宇樹等整機廠已有關節產品。若客戶改買整套或自行開發，單獨外購關節馬達的機會減少。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2026 第三季機電系統占 42.7%、電力能源占 30%。大型馬達和電力工程可分散關節報價的影響。</dd>
+    <dt>什麼情況要改判</dt><dd>若關節只賣零件、連大型馬達也出現同規格削價與訂單流失，才上修全公司風險。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.unitree.com/mobile/go1/motor/">同業產品｜宇樹 GO 關節馬達｜2026-12-13 查閱 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.teco.com.tw/Upload/att/2026-11/202611121357003442598568.pdf#page=11">公司法說｜各事業營收比重｜2026-11-12 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.cna.com.tw/news/afe/202608060119.aspx">中央社｜四足關節採用與人形開發｜2026-08-06 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.cna.com.tw/news/afe/202611120307.aspx">中央社｜大馬達接單與資料中心電力限制｜2026-11-12 ↗</a></div></section>
+    <section><h3>四足機器人旋轉關節</h3><p>公司表示關節模組已用於四足機器狗，人形應用仍在共同開發。機電系統占營收 42.7%，包含大型馬達，機器人關節收入未拆。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.cna.com.tw/news/afe/202608060119.aspx">中央社・東元四足關節（2026-08-06） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.teco.com.tw/Upload/att/2026-11/202611121357003442598568.pdf#page=11">東元法說・事業別營收（2026-11-12） ↗</a></div>
+    <h3>題材連動 <small>今年第 25 名 · 近 60 日第 21 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +0.82%</span><span>相對大盤 +0.18 個百分點</span><span>贏過大盤 10 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.49%</span><span>相對大盤 -1.19 個百分點</span><span>贏過大盤 5 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 21～25 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-1504">森林公司卡</a>
+    <a href="robotics_recovery32.html#c1504">量縮與回落</a><a href="robotics_outlook.html#c1504">競爭力與估值</a>
+    <a href="robotics_scores.html#s1504">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c1609" data-rank="20" data-product="2" data-level="中低" data-theme="0.18920393396171786" data-recent="0.26765041873832157" data-share="-1" data-change="0.07844648477660371" data-up="-0.21314178477503654" data-down="-0.9996721150956805">
+    <summary><span class="who"><small class="num">20</small><span><b>大亞</b><small>1609</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l4">中低</b></span><span><small>產品</small><b class="chip l2">中高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.189</b><i style="--w:18.92%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.268</b><i style="--w:26.77%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>-0.21</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 20 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>漆包線若有第二家通過相同耐熱和黏合測試，客戶便能按每公斤加工費比價。銅價上漲可能掩蓋降價。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2026 前三季漆包線約占銷售金額 14%，另有電網電纜。關節線材要配合繞線與絕緣製程。</dd>
+    <dt>什麼情況要改判</dt><dd>追扣除銅價後的加工收益與客戶認證。若加工收益、產線稼動率同步下降，風險上修。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.taya.com.tw/events-page2203">大亞．力矩馬達與無人機用線材｜2026-04-14 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/1609/earnings-calls/485">財報狗．大亞法說逐字稿｜2026-11-19 ↗</a></div></section>
+    <section><h3>關節馬達用漆包線</h3><p>公司已展示高導熱漆包線的機器人用途。漆包線約占銷售金額 14%，也用於其他馬達與電器，機器人用線量產及收入未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.taya.com.tw/events-page2203">大亞・關節馬達用線（2026-04-14） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/1609/earnings-calls/485">大亞法說逐字稿（2026-11-19） ↗</a></div>
+    <h3>題材連動 <small>今年第 26 名 · 近 60 日第 26 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +0.43%</span><span>相對大盤 -0.21 個百分點</span><span>贏過大盤 9 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.30%</span><span>相對大盤 -1.00 個百分點</span><span>贏過大盤 6 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 25～27 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-1609">森林公司卡</a>
+    <a href="robotics_recovery32.html#c1609">量縮與回落</a><a href="robotics_outlook.html#c1609">競爭力與估值</a>
+    <a href="robotics_scores.html#s1609">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c4536" data-rank="21" data-product="3" data-level="中低" data-theme="0.25140651320486085" data-recent="0.18399246804537894" data-share="-1" data-change="-0.0674140451594819" data-up="0.008599179565343227" data-down="-0.9520607957838596">
+    <summary><span class="who"><small class="num">21</small><span><b>拓凱</b><small>4536</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l4">中低</b></span><span><small>產品</small><b class="chip l3">中</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.251</b><i style="--w:25.14%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.184</b><i style="--w:18.40%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>+0.01</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 21 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>中國複材廠若壓低標準支架報價，客戶也可能要求客製件降價。低價碳纖維同時有利於降低用料成本。</dd>
+    <dt>影響能否擴及全公司</dt><dd>醫療外骨骼已見應用。模具、纖維鋪層和疲勞測試要共同開發，航太與自行車也能分散需求。</dd>
+    <dt>什麼情況要改判</dt><dd>若大型客戶把既有模具交給第二供應商且持續分單，風險上升。追同款續單毛利。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/5710/9508460">經濟日報．外骨骼出貨｜2026-05-17 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/5612/9930365">經濟日報．拓凱法說及航太展望｜2026-12-09 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/4536/earnings-calls/427">財報狗．拓凱法說逐字稿｜2026 年第三季 ↗</a></div></section>
+    <section><h3>外骨骼與人形結構複材</h3><p>公司稱膝、腰外骨骼零件已供應日本醫材客戶。12 月法說仍在洽談人形應用，兩類收入未分列。自行車仍占前三季營收約 41%。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/5710/9508460">經濟日報・外骨骼出貨（2026-05-17） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/5612/9930365">經濟日報・拓凱法說（2026-12-09） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/4536/earnings-calls/427">拓凱法說逐字稿（2026 年第三季） ↗</a></div>
+    <h3>題材連動 <small>今年第 23 名 · 近 60 日第 27 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +0.65%</span><span>相對大盤 +0.01 個百分點</span><span>贏過大盤 12 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.26%</span><span>相對大盤 -0.95 個百分點</span><span>贏過大盤 8 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 20～25 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-4536">森林公司卡</a>
+    <a href="robotics_recovery32.html#c4536">量縮與回落</a><a href="robotics_outlook.html#c4536">競爭力與估值</a>
+    <a href="robotics_scores.html#s4536">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c3227" data-rank="22" data-product="3" data-level="中低" data-theme="0.26562393680535024" data-recent="0.3054591809770654" data-share="-1" data-change="0.03983524417171519" data-up="0.21547074292955334" data-down="-1.3147133172003285">
+    <summary><span class="who"><small class="num">22</small><span><b>原相</b><small>3227</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l4">中低</b></span><span><small>產品</small><b class="chip l3">中</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.266</b><i style="--w:26.56%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.305</b><i style="--w:30.55%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 第三季</small></span>
+    <span class="extra"><small>強勢日</small>+0.22</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 22 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>同類光學感測器可競標新掃地機。若品牌改用相機導航，原有位移感測器的每機用量也可能減少。</dd>
+    <dt>影響能否擴及全公司</dt><dd>換晶片須重調鏡頭與演算法。2026 第三季滑鼠占 64%，若中國競爭延伸到滑鼠晶片，集團影響更大。</dd>
+    <dt>什麼情況要改判</dt><dd>追滑鼠主力客戶下一代晶片選用與掃地機每台感測器數量。兩邊同時失單才上修全公司風險。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://static.cninfo.com.cn/finalpage/2025-08-30/1224627201.PDF#page=197">巨潮資訊申報文件．希格瑪同業分析第 197 頁｜2025-08-30 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://ieknet.iek.org.tw/ieknews/news_open.aspx?actiontype=ieknews&amp;indu_idno=1&amp;nsl_id=c24b2fd57e304ef9b837e06cc8d1e955">中央社．掃拖機器人採用原相感測器｜2021-06-21 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/3227/earnings-calls/184">財報狗．原相第三季法說逐字稿｜2026-11-12 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.ovt.com/applications/iot-emerging/robotic-vacuums/">豪威．Roomba 採用的視覺定位技術｜未註日期，2026-12-13 查閱 ↗</a></div></section>
+    <section><h3>掃拖機器人光學感測器</h3><p>2021 年已有美韓掃拖機器人採用報導。第三季滑鼠仍占營收 64%，其他感測用途眾多，無法推算機器人新品收入。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://ieknet.iek.org.tw/ieknews/news_open.aspx?actiontype=ieknews&amp;indu_idno=1&amp;nsl_id=c24b2fd57e304ef9b837e06cc8d1e955">中央社・掃拖機器人應用（2021-06-21） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/3227/earnings-calls/184">原相法說逐字稿（2026-11-12） ↗</a></div>
+    <h3>題材連動 <small>今年第 20 名 · 近 60 日第 23 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +0.86%</span><span>相對大盤 +0.22 個百分點</span><span>贏過大盤 11 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.62%</span><span>相對大盤 -1.31 個百分點</span><span>贏過大盤 7 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 21～22 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-3227">森林公司卡</a>
+    <a href="robotics_recovery32.html#c3227">量縮與回落</a><a href="robotics_outlook.html#c3227">競爭力與估值</a>
+    <a href="robotics_scores.html#s3227">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c2357" data-rank="23" data-product="2" data-level="中低" data-theme="0.013811040163953235" data-recent="0.03667740182620554" data-share="-1" data-change="0.022866361662252303" data-up="0.20366401900897219" data-down="0.3152390222222048">
+    <summary><span class="who"><small class="num">23</small><span><b>華碩</b><small>2357</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l4">中低</b></span><span><small>產品</small><b class="chip l2">中高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.014</b><i style="--w:1.38%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.037</b><i style="--w:3.67%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 第三季</small></span>
+    <span class="extra"><small>強勢日</small>+0.20</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 23 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>單一品牌機器人若內附免費調度程式，醫院另購平台的意願會降低。中國代工供應擴大也可能降低品牌採購成本。</dd>
+    <dt>影響能否擴及全公司</dt><dd>Maestro 目前可見虛擬醫院展示，付費比重未拆。整體獲利仍受電腦品牌產品組合影響。</dd>
+    <dt>什麼情況要改判</dt><dd>追醫院付費部署、跨品牌設備數與續約。若主力電腦售價和品牌毛利同步下滑，才提高集團風險。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.eet-china.com/mp/a519631.html">Omdia 筆電代工｜2026 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://press.asus.com/tw/news/press-releases/asus-maestro-physical-ai-healthcare-expo-2026/">華碩｜公司公告｜2026-11-25 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.asus.com/event/Investor/Content/attachment_en/2026Q3%20IR.pdf#page=5">華碩｜法說簡報｜2026 第三季 ↗</a></div></section>
+    <section><h3>Maestro 機器人調度平台</h3><p>華碩於 11 月以虛擬醫院展示跨設備接待與導引。實體醫院的付費驗收、授權及維運收入未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://press.asus.com/tw/news/press-releases/asus-maestro-physical-ai-healthcare-expo-2026/">華碩・虛擬醫院展示（2026-11-25） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.asus.com/event/Investor/Content/attachment_en/2026Q3%20IR.pdf#page=5">華碩法說・品牌事業（2026 第三季） ↗</a></div>
+    <h3>題材連動 <small>今年第 32 名 · 近 60 日第 30 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +0.85%</span><span>相對大盤 +0.20 個百分點</span><span>贏過大盤 14 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 +1.01%</span><span>相對大盤 +0.32 個百分點</span><span>贏過大盤 13 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 31～32 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-2357">森林公司卡</a>
+    <a href="robotics_recovery32.html#c2357">量縮與回落</a><a href="robotics_outlook.html#c2357">競爭力與估值</a>
+    <a href="robotics_scores.html#s2357">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c6166" data-rank="24" data-product="3" data-level="中低" data-theme="0.3497956919917823" data-recent="0.42062785062357727" data-share="6.5" data-change="0.07083215863179498" data-up="3.085304423038014" data-down="-1.9505532488743003">
+    <summary><span class="who"><small class="num">24</small><span><b>凌華</b><small>6166</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l4">中低</b></span><span><small>產品</small><b class="chip l3">中</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.350</b><i style="--w:34.98%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.421</b><i style="--w:42.06%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>約 6～7%</b><small>2026 年 8 月法說</small></span>
+    <span class="extra"><small>強勢日</small>+3.09</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 24 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>同用 NVIDIA 模組的運算主機能共用部分軟體，中國板卡廠可能以低價爭取改款訂單。</dd>
+    <dt>影響能否擴及全公司</dt><dd>Moby 平台需處理供電、影像同步和機身固定。2026 年 8 月公司估機器人占 6% 至 7%，含設計費。</dd>
+    <dt>什麼情況要改判</dt><dd>追新機量產時是否沿用凌華主機，若開發費到期後未轉為批量出貨，風險上修。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/6166/earnings-calls/166">財報狗．凌華法說逐字稿｜2026-08-04 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.adlinktech.com/tw/News/adlink-partners-with-Noble-Machines?lang=zh-Hant">凌華．Moby 運算平台｜2026-04-28 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby">客戶 Noble Machines．新一代 Moby｜2026-12-09 ↗</a></div></section>
+    <section><h3>機器人運算平台及設計費（約 6～7%）</h3><p>公司估計約 6～7%，排序採區間中點 6.5%。含既有機型與共同開發費。凌華已公布與 Noble Machines 的合作，新一代 Moby 尚待交付驗證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/6166/earnings-calls/166">凌華法說逐字稿（2026-08-04） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.adlinktech.com/tw/News/adlink-partners-with-Noble-Machines?lang=zh-Hant">凌華・Moby 運算平台（2026-04-28） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.noblemachines.ai/blog/noble-machines-launches-next-generation-moby">Noble Machines・新一代 Moby（2026-12-09） ↗</a></div>
+    <h3>題材連動 <small>今年第 16 名 · 近 60 日第 16 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +3.64%</span><span>相對大盤 +3.09 個百分點</span><span>贏過大盤 17 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -1.51%</span><span>相對大盤 -1.95 個百分點</span><span>贏過大盤 5 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 16～18 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-6166">森林公司卡</a>
+    <a href="robotics_recovery32.html#c6166">量縮與回落</a><a href="robotics_outlook.html#c6166">競爭力與估值</a>
+    <a href="robotics_scores.html#s6166">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c3022" data-rank="25" data-product="3" data-level="中低" data-theme="0.32089728765989123" data-recent="0.3582831253259724" data-share="-1" data-change="0.03738583766608117" data-up="1.3691219149456788" data-down="-1.6793051506131262">
+    <summary><span class="who"><small class="num">25</small><span><b>威強電</b><small>3022</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l4">中低</b></span><span><small>產品</small><b class="chip l3">中</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.321</b><i style="--w:32.09%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.358</b><i style="--w:35.83%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>+1.37</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 25 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>搬運車若採標準處理器與板卡接口，客戶可重選同規格電腦。原廠軟體若能移植，換板更容易。</dd>
+    <dt>影響能否擴及全公司</dt><dd>友上已有整機展示，仍須通過驗收。醫療和網通業務分散單一機型的降價風險。</dd>
+    <dt>什麼情況要改判</dt><dd>追展示機轉批量訂單後的板卡型號，若被替換且醫療、網通毛利也轉弱，風險上修。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.castec.com.tw/index.php?id=928&amp;index=1&amp;lang=en&amp;option=module&amp;task=pageinfo">友上科技．i-Operator 搬運平台｜2026-07-31 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/3022/earnings-calls/547">財報狗．威強電法說逐字稿｜2026-12-02 ↗</a></div></section>
+    <section><h3>搬運機器人單板電腦</h3><p>友上已展示搭載威強電板卡的搬運平台。產業電腦占營收 72%，邊緣運算占 31%，分別按產品及用途統計，兩者重疊，機器人收入未拆。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.castec.com.tw/index.php?id=928&amp;index=1&amp;lang=en&amp;option=module&amp;task=pageinfo">友上・i-Operator 搬運平台（2026-07-31） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/3022/earnings-calls/547">威強電法說逐字稿（2026-12-02） ↗</a></div>
+    <h3>題材連動 <small>今年第 19 名 · 近 60 日第 19 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +2.01%</span><span>相對大盤 +1.37 個百分點</span><span>贏過大盤 17 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.98%</span><span>相對大盤 -1.68 個百分點</span><span>贏過大盤 7 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 17～24 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-3022">森林公司卡</a>
+    <a href="robotics_recovery32.html#c3022">量縮與回落</a><a href="robotics_outlook.html#c3022">競爭力與估值</a>
+    <a href="robotics_scores.html#s3022">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c2464" data-rank="26" data-product="1" data-level="中低" data-theme="0.4016034864467123" data-recent="0.5088945605912818" data-share="-1" data-change="0.10729107414456951" data-up="4.24354863398136" data-down="-1.788366800351055">
+    <summary><span class="who"><small class="num">26</small><span><b>盟立</b><small>2464</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l4">中低</b></span><span><small>產品</small><b class="chip l1">高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.402</b><i style="--w:40.16%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.509</b><i style="--w:50.89%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>+4.24</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 26 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>來福諧波減速器均價從 2023 年人民幣 795 元降至 2025 年 571 元，含產品組合變化。新關節案報價可能承壓。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2026 前三季半導體設備約占 70%。數位科技與 AI 機器人合列約 9%，關節單一品項影響較小。</dd>
+    <dt>什麼情況要改判</dt><dd>追北美關節案續單單價、良率與半導體設備訂單。若降價擴及設備主業，才上修集團風險。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200048_c.pdf#page=134">來福諧波招股文件｜2026/06 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/2464/earnings-calls/593">財報狗｜法說逐字稿｜2026-12-10 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=41418b74-2bd7-4e40-a23b-748028d9fc13">MoneyDJ｜媒體｜2026-12-10 ↗</a></div></section>
+    <section><h3>人形減速機與自動搬運</h3><p>公司稱已向北美人形客戶量產供貨。數位科技與 AI 機器人合計約占營收 9%，半導體設備約占 70%。減速機實際交付量與收入未單列。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/2464/earnings-calls/593">盟立法說逐字稿（2026-12-10） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=41418b74-2bd7-4e40-a23b-748028d9fc13">MoneyDJ・盟英減速機（2026-12-10） ↗</a></div>
+    <h3>題材連動 <small>今年第 15 名 · 近 60 日第 12 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +4.89%</span><span>相對大盤 +4.24 個百分點</span><span>贏過大盤 19 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -1.09%</span><span>相對大盤 -1.79 個百分點</span><span>贏過大盤 8 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 15～15 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-2464">森林公司卡</a>
+    <a href="robotics_recovery32.html#c2464">量縮與回落</a><a href="robotics_outlook.html#c2464">競爭力與估值</a>
+    <a href="robotics_scores.html#s2464">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c2317" data-rank="27" data-product="2" data-level="中低" data-theme="0.08075023418524106" data-recent="-0.12583690528217759" data-share="-1" data-change="-0.20658713946741863" data-up="-0.02046208962984541" data-down="-0.15733292925350598">
+    <summary><span class="who"><small class="num">27</small><span><b>鴻海</b><small>2317</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l4">中低</b></span><span><small>產品</small><b class="chip l2">中高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.081</b><i style="--w:8.08%" class=""></i></span><span class="corr"><small>近 60 日</small><b>-0.126</b><i style="--w:12.58%" class="negative"></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 第三季</small></span>
+    <span class="extra"><small>強勢日</small>-0.02</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 27 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>中國整機廠若把製造留在自家工廠，能外包的組裝量會變少。低價機器人也能降低鴻海自有產線建置成本。</dd>
+    <dt>影響能否擴及全公司</dt><dd>已有 Robust.AI 製造合作，對外交貨量未拆。現有供應網和品質追溯要花時間重建，集團仍以電子製造為主。</dd>
+    <dt>什麼情況要改判</dt><dd>追外部客戶是否增加第二代工廠，以及內部部署節省工時能否抵銷折舊。伺服器代工也失單才上修全公司風險。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.foxconn.com/zh-tw/press-center/press-releases/latest-news/1596">鴻海｜公司公告｜2025-05-16 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://image.honhai.com/upload/202611/law_talk/Hon_Hai_3Q26_Results_Transcript_Chinese_20261112_0176.pdf#page=10">鴻海｜第三季法說逐字稿｜2026-11-12 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.honhai.com/zh-tw/press-center/press-releases/latest-news/2153">鴻海｜公司公告｜2026-11-12 ↗</a></div></section>
+    <section><h3>倉儲機器人代工與自用工站</h3><p>鴻海與 Robust.AI 公告合作生產 Carter，另有自製機器人用於自家產線。內部部署要看工時及良率，對外代工交貨量與收入未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.foxconn.com/zh-tw/press-center/press-releases/latest-news/1596">鴻海與 Robust.AI 合作（2025-05-16） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://image.honhai.com/upload/202611/law_talk/Hon_Hai_3Q26_Results_Transcript_Chinese_20261112_0176.pdf#page=10">鴻海法說・自有產線（2026-11-12） ↗</a></div>
+    <h3>題材連動 <small>今年第 28 名 · 近 60 日第 32 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +0.62%</span><span>相對大盤 -0.02 個百分點</span><span>贏過大盤 12 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 +0.54%</span><span>相對大盤 -0.16 個百分點</span><span>贏過大盤 11 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 28～29 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-2317">森林公司卡</a>
+    <a href="robotics_recovery32.html#c2317">量縮與回落</a><a href="robotics_outlook.html#c2317">競爭力與估值</a>
+    <a href="robotics_scores.html#s2317">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c6922" data-rank="28" data-product="3" data-level="低" data-theme="0.3445668347679917" data-recent="0.32361861704457956" data-share="-1" data-change="-0.020948217723412155" data-up="1.5187019385626572" data-down="-1.2999647500542098">
+    <summary><span class="who"><small class="num">28</small><span><b>宸曜</b><small>6922</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l5">低</b></span><span><small>產品</small><b class="chip l3">中</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.345</b><i style="--w:34.46%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.324</b><i style="--w:32.36%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>+1.52</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 28 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>若車載電腦改用標準接頭、相機驅動可直接移植，客戶換用低價主機更容易。</dd>
+    <dt>影響能否擴及全公司</dt><dd>強固主機須重驗散熱、振動與相機。2026 前三季中國大陸占 12%，美洲和歐洲合計 59%，仍須防海外競爭。</dd>
+    <dt>什麼情況要改判</dt><dd>追歐美客戶新車型是否沿用主機。若同平台被低價替換且毛利率持續下降，風險上修。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/6922/earnings-calls/616">宸曜法說｜2026 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.neousys-tech.com/tw/news/press-room/2026/597-neousys-launches-edge-ai-gpu-platform-with-4-gmsl2-automotive-camera-support-for-amr-applications">宸曜．新機型 Nuvo-9154GC｜2026-06-29 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.ttv.com.tw/finance/view/?from=587&amp;i=122026080900FE5A534B90F6424B9F99CA25BC45317E764E">台視財經．宸曜產品組合｜2026 年前三季 ↗</a></div></section>
+    <section><h3>移動機器人車載運算主機</h3><p>宸曜已推出支援多路相機的移動機器人主機。AI 邊緣電腦約占營收 45%，還涵蓋其他車載與工業用途，新機型批量採購未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.neousys-tech.com/tw/news/press-room/2026/597-neousys-launches-edge-ai-gpu-platform-with-4-gmsl2-automotive-camera-support-for-amr-applications">宸曜・Nuvo 車載平台（2026-06-29） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.ttv.com.tw/finance/view/?from=587&amp;i=122026080900FE5A534B90F6424B9F99CA25BC45317E764E">台視財經・宸曜產品組合（2026 年前三季） ↗</a></div>
+    <h3>題材連動 <small>今年第 17 名 · 近 60 日第 20 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +2.16%</span><span>相對大盤 +1.52 個百分點</span><span>贏過大盤 15 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.60%</span><span>相對大盤 -1.30 個百分點</span><span>贏過大盤 7 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 16～18 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-6922">森林公司卡</a>
+    <a href="robotics_recovery32.html#c6922">量縮與回落</a><a href="robotics_outlook.html#c6922">競爭力與估值</a>
+    <a href="robotics_scores.html#s6922">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c2395" data-rank="29" data-product="3" data-level="低" data-theme="0.25252628493617246" data-recent="0.31037185484182045" data-share="-1" data-change="0.05784556990564799" data-up="1.214717222993412" data-down="-1.2269730407631163">
+    <summary><span class="who"><small class="num">29</small><span><b>研華</b><small>2395</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l5">低</b></span><span><small>產品</small><b class="chip l3">中</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.253</b><i style="--w:25.25%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.310</b><i style="--w:31.04%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>+1.21</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 29 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>標準邊緣電腦若採同款晶片，中國供應商可用低價搶新設計。既有機種則要重測相機與電源。</dd>
+    <dt>影響能否擴及全公司</dt><dd>已與威剛合作移動機器人，法說稱機器人貢獻仍小。工業電腦跨多種應用，單案流失影響較小。</dd>
+    <dt>什麼情況要改判</dt><dd>追主力客戶平台換代與工業電腦毛利。若中國同業在海外持續取代既有機種，風險上修。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.advantech.com/en-us/resources/news/advantech-collaborates-with-adata-to-build-amr-system-reducing-deployment">研華案例．威剛移動機器人｜2024-11-21 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://advcloudfiles.advantech.com/investor/Events/Advantech_3Q26_Earnings_Call_Transcript_Chinese.pdf#page=5">研華第三季法說逐字稿｜2026-11-04 ↗</a></div></section>
+    <section><h3>移動機器人機載電腦</h3><p>威剛消毒機器人採用研華電腦。邊緣 AI 占營收 24.5%，涵蓋各產業。公司稱機器人貢獻仍小，未提供單獨占比。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.advantech.com/en-us/resources/news/advantech-collaborates-with-adata-to-build-amr-system-reducing-deployment">研華・威剛消毒機器人（2024-11-21） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://advcloudfiles.advantech.com/investor/Events/Advantech_3Q26_Earnings_Call_Transcript_Chinese.pdf#page=5">研華法說逐字稿（2026-11-04） ↗</a></div>
+    <h3>題材連動 <small>今年第 22 名 · 近 60 日第 22 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +1.86%</span><span>相對大盤 +1.21 個百分點</span><span>贏過大盤 14 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -0.53%</span><span>相對大盤 -1.23 個百分點</span><span>贏過大盤 7 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 20～26 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-2395">森林公司卡</a>
+    <a href="robotics_recovery32.html#c2395">量縮與回落</a><a href="robotics_outlook.html#c2395">競爭力與估值</a>
+    <a href="robotics_scores.html#s2395">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c4576" data-rank="30" data-product="3" data-level="低" data-theme="0.691042417279885" data-recent="0.6576476430119698" data-share="-1" data-change="-0.03339477426791526" data-up="5.746802820670235" data-down="-3.7492710021721942">
+    <summary><span class="who"><small class="num">30</small><span><b>大銀微系統</b><small>4576</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l5">低</b></span><span><small>產品</small><b class="chip l3">中</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.691</b><i style="--w:69.10%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.658</b><i style="--w:65.76%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 第三季</small></span>
+    <span class="extra"><small>強勢日</small>+5.75</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 30 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>馬達與驅動器分開採購時，標準品容易被中國同業比價。整合多軸定位平台還要重調光路、控制和測試流程。</dd>
+    <dt>影響能否擴及全公司</dt><dd>公司稱矽光子檢測平台已量產並取得續單。即使機器人馬達降價，高階平台仍能提供緩衝。</dd>
+    <dt>什麼情況要改判</dt><dd>追矽光子客戶新平台續單、交期和毛利。若第二供應商通過同級精度驗收並分單，風險提高。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/4576/earnings-calls/440">大銀微 Q3 法說｜2026 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/2049/earnings-calls/333">上銀法說逐字稿｜物流機器人改規與大銀供貨｜2026-11-10 ↗</a></div></section>
+    <section><h3>物流機器人馬達與驅動器</h3><p>上銀表示物流機器人專案採用大銀馬達與驅動器，改規格後仍需測試。高階定位平台占出貨 58%，另有矽光子測試訂單，機器人營收未單列。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/2049/earnings-calls/333">上銀法說・物流機器人（2026-11-10） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://money.udn.com/money/story/11799/9902760?from=edn_search_result">經濟日報商情・平台出貨（2026-11-26） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://statementdog.com/analysis/4576/earnings-calls/440">大銀微法說逐字稿（2026-11-11） ↗</a></div>
+    <h3>題材連動 <small>今年第 1 名 · 近 60 日第 3 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +6.39%</span><span>相對大盤 +5.75 個百分點</span><span>贏過大盤 23 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 -3.05%</span><span>相對大盤 -3.75 個百分點</span><span>贏過大盤 3 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 1～3 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-4576">森林公司卡</a>
+    <a href="robotics_recovery32.html#c4576">量縮與回落</a><a href="robotics_outlook.html#c4576">競爭力與估值</a>
+    <a href="robotics_scores.html#s4576">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c2308" data-rank="31" data-product="2" data-level="低" data-theme="0.022862369380696787" data-recent="-0.0506178657200643" data-share="-1" data-change="-0.07348023510076108" data-up="-0.21071528939434372" data-down="-0.22891732059864506">
+    <summary><span class="who"><small class="num">31</small><span><b>台達電</b><small>2308</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l5">低</b></span><span><small>產品</small><b class="chip l2">中高</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.023</b><i style="--w:2.29%" class=""></i></span><span class="corr"><small>近 60 日</small><b>-0.051</b><i style="--w:5.06%" class="negative"></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 前三季</small></span>
+    <span class="extra"><small>強勢日</small>-0.21</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 31 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>中國供應商若把伺服、控制器和手臂整套折價，新工站競標可能更激烈。舊線更換須停機重測。</dd>
+    <dt>影響能否擴及全公司</dt><dd>2026 前三季自動化部門含樓宇約占合併營收 8.5%。電源及散熱等業務分散手臂價格風險。</dd>
+    <dt>什麼情況要改判</dt><dd>追自動化部門獲利與整線續約。若價格競爭再擴及資料中心電源和散熱，才上修全公司風險。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/delta-2308/interim-quarterly-report/2026/76611927/">合併季報｜自動化部門外部收入｜2026 前三季 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.deltaww.com/zh-TW/press/39750">公司案例｜義大利 ATS 裝配線｜2025 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.moneydj.com/KMDJ/news/newsviewer.aspx?a=05e8ac13-673a-4ade-bedd-c6194939bc4f">MoneyDJ｜法說資料中心與產品組合｜2026-10-29 ↗</a></div></section>
+    <section><h3>工業手臂、伺服與產線控制</h3><p>義大利 ATS 已導入台達手臂及控制器。自動化部門對外收入約占合併營收 8.5%，含樓宇自動化，手臂與人形收入未分列。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.deltaww.com/zh-TW/press/39750">台達・義大利 ATS 案例（2025） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://financialfilings.com/filings/delta-2308/interim-quarterly-report/2026/76611927/">台達電季報・自動化部門（2026 前三季） ↗</a></div>
+    <h3>題材連動 <small>今年第 31 名 · 近 60 日第 31 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +0.43%</span><span>相對大盤 -0.21 個百分點</span><span>贏過大盤 9 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 +0.47%</span><span>相對大盤 -0.23 個百分點</span><span>贏過大盤 10 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 29～32 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-2308">森林公司卡</a>
+    <a href="robotics_recovery32.html#c2308">量縮與回落</a><a href="robotics_outlook.html#c2308">競爭力與估值</a>
+    <a href="robotics_scores.html#s2308">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details><details class="firm" id="c2454" data-rank="32" data-product="3" data-level="低" data-theme="0.17987756520035472" data-recent="0.2837163938083314" data-share="-1" data-change="0.10383882860797669" data-up="2.3516669647494433" data-down="0.22203060619581447">
+    <summary><span class="who"><small class="num">32</small><span><b>聯發科</b><small>2454</small></span></span>
+    <span class="pair"><span><small>公司</small><b class="chip l5">低</b></span><span><small>產品</small><b class="chip l3">中</b></span></span>
+    <span class="corr"><small>今年連動</small><b>0.180</b><i style="--w:17.99%" class=""></i></span><span class="corr"><small>近 60 日</small><b>0.284</b><i style="--w:28.37%" class=""></i></span>
+    <span class="share"><small>機器人收入</small><b>未拆</b><small>2026 第三季</small></span>
+    <span class="extra"><small>強勢日</small>+2.35</span>
+    <span class="toggle" aria-hidden="true"></span></summary>
+    <div class="body"><div class="cols">
+    <section><h3>中國競爭 <small>全公司風險第 32 名</small></h3>
+    <dl><dt>產品在哪裡受壓</dt><dd>中國晶片廠若把推論晶片搭配開發工具低價供應，可爭取新機型。量產客戶換晶片須重做模型移植和功耗測試。</dd>
+    <dt>影響能否擴及全公司</dt><dd>Genio 已有開發套件，機器人專屬收入未拆。手機與資料中心晶片等業務可分散影響。</dd>
+    <dt>什麼情況要改判</dt><dd>追量產機型選用、軟體移植成本與手機晶片市占。若主力手機客戶也改用競品，風險上修。</dd></dl>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://m.moneydj.com/f1a.aspx?a=4626e688-b2ea-4ff6-8b04-a01cf31b48e0&amp;c=MB06">MoneyDJ 轉述 Counterpoint 手機晶片調查｜2026-12-08 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://genio-community.mediatek.com/t/genio-pro-5100-pre-release-2/3556">聯發科開發社群．Genio Pro 5100 評估板｜2026-11-17 ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q3/%E8%AA%AA%E6%98%8E%E6%9C%83%E9%80%90%E5%AD%97%E7%A8%BF.pdf#page=6">聯發科原廠法說逐字稿｜2026 年第三季 ↗</a></div></section>
+    <section><h3>Genio 運算晶片與開發平台</h3><p>公司已釋出 Genio Pro 5100 評估板預覽軟體。智慧裝置平台占營收 58%，包含其他終端，採用該晶片的量產機器人與收入未查證。</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://genio-community.mediatek.com/t/genio-pro-5100-pre-release-2/3556">聯發科・Genio 評估板（2026-11-17） ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.mediatek.com/hubfs/MediaTek-Assets/Pdfs/Quarterly%20Earnings%20Release/2026/Quarterly%20Earnings%20Release-2026Q3/%E8%AA%AA%E6%98%8E%E6%9C%83%E9%80%90%E5%AD%97%E7%A8%BF.pdf#page=6">聯發科法說逐字稿（2026 年第三季） ↗</a></div>
+    <h3>題材連動 <small>今年第 27 名 · 近 60 日第 25 名</small></h3>
+    <div class="events"><div><b>族群最強的 23 天</b><span>平均漲跌 +3.00%</span><span>相對大盤 +2.35 個百分點</span><span>贏過大盤 17 / 23 天</span></div><div><b>族群最弱的 23 天</b><span>平均漲跌 +0.92%</span><span>相對大盤 +0.22 個百分點</span><span>贏過大盤 11 / 23 天</span></div></div>
+    <p class="small">依次移除比較組中一家，重算五次，今年連動排名落在第 26～27 名。<a href="#method">計算方法</a></p></section></div>
+    <div class="links nav"><a href="robotics.html#tw-2454">森林公司卡</a>
+    <a href="robotics_recovery32.html#c2454">量縮與回落</a><a href="robotics_outlook.html#c2454">競爭力與估值</a>
+    <a href="robotics_scores.html#s2454">五關與論點</a><a href="#compare">回比較選單 ↑</a></div></div></details></div>
+</section>
+<section id="stress" class="panel">
+<h2>同樣降價，獲利會差多少？</h2>
+<p>用 2026 年前三季營業利益當基準。假設下列業務有一半收入需要降價 5%，銷量、總成本與其他業務不變。調整兩個滑桿，觀察全公司營業利益減少的比例。</p>
+<div class="slider" hidden id="sliders">
+<label>降價幅度　<output id="pct" for="cut">5%</output><input id="cut" type="range" min="0" max="15" step="0.5" value="5"></label>
+<label>受影響的業務比例　<output id="part" for="fraction">50%</output><input id="fraction" type="range" min="0" max="100" step="5" value="50"></label></div>
+<div class="sim">
+<article data-base="2051443.2" data-op="88670"><strong><a href="#c4540">全球傳動</a></strong><small>中國市場，估占 80%</small><output>減少 57.8%</output><div class="meter" style="--w:57.8%"></div><small class="balance">原營業利益 0.89 億元</small></article>
+<article data-base="1281050" data-op="92244"><strong><a href="#c4585">達明</a></strong><small>手臂占 85.7%</small><output>減少 34.7%</output><div class="meter" style="--w:34.7%"></div><small class="balance">原營業利益 0.92 億元</small></article>
+<article data-base="2030301" data-op="899384"><strong><a href="#c4583">台灣精銳</a></strong><small>減速機占 77.6%</small><output>減少 5.6%</output><div class="meter" style="--w:5.6%"></div><small class="balance">原營業利益 8.99 億元</small></article>
+<article data-base="45790882" data-op="91607475"><strong><a href="#c2308">台達電</a></strong><small>自動化占 8.5%</small><output>減少 1.2%</output><div class="meter" style="--w:1.2%"></div><small class="balance">原營業利益 916.07 億元</small></article>
+</div>
+<p class="small">計算方式為「所列業務收入 × 受影響比例 × 降價幅度 ÷ 全公司營業利益」。超過 100% 表示轉為營業虧損，長條最多顯示 100%。全球傳動用 7 月報導的中國市場占比約八成多，假設為 80% 乘上前三季合併收入。台達電含樓宇自動化，台灣精銳含一般工業用途。這是壓力測試，各家受影響範圍是假設，未納入原估值。</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=b158fa91-6a0f-414e-93c4-c8d4e1365c52">全球傳動市場占比 ↗</a><a target="_blank" rel="noopener" href="https://m.esunsec.com.tw/news/instant-detail.aspx?id=%7BB34E030C-154C-4A0C-878C-5143A61E3BBE%7D">損益表 ↗</a><a target="_blank" rel="noopener" href="https://financialfilings.com/filings/tri-4585/interim-quarterly-report/2026/76167895/">達明季報 ↗</a><a target="_blank" rel="noopener" href="https://financialfilings.com/filings/apexdyna-4583/interim-quarterly-report/2026/75628454/">台灣精銳季報 ↗</a><a target="_blank" rel="noopener" href="https://financialfilings.com/filings/delta-2308/interim-quarterly-report/2026/76611927/">台達電季報 ↗</a></div>
+</section>
+<section id="method" class="panel">
+<h2>這些數字怎麼看？</h2>
+<h3>中國競爭風險 · 未來三至五年</h3>
+<p>先看同等規格的產品能否替換、報價是否容易比較、換廠要重新驗證哪些項目。再看這塊收入有多大、營業利益能承受多少降價，以及其他業務或市場能否分散風險。產品欄依每張卡的競爭品項評估，包含筆電電池、一般鋼材等原有業務。</p>
+<p>排名是相對判斷，與原本五關評分分開。同級內名次只供研究排序，無法換算成倒閉機率。風險低的公司也可能失單。卡片列出事實依據，對未來價格、替代與續單的影響屬推論。</p>
+<p>國際機器人聯盟統計，2025 年中國占全球工業機器人新裝機量 59%，中國品牌在當地占比從 57% 降到 55%。市場擴大與當地品牌市占上升是兩件事。廠商平均售價也會受到產品組合影響。</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://ifr.org/ifr-press-releases/news/five-million-robots-now-operate-in-factories-globally">IFR 裝機統計 ↗</a><a target="_blank" rel="noopener" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062201645_c.pdf#page=94">越疆六軸產品均價 ↗</a><a target="_blank" rel="noopener" href="https://www.hkexnews.hk/listedco/listconews/sehk/2026/0622/2026062200048_c.pdf#page=133">來福諧波均價 ↗</a></div>
+<h3>題材連動 · 2026 年 1 月 2 日至 12 月 11 日</h3>
+<p>「炒作純度」以股價同步程度觀察。用達明、和椿、上銀、凌華及鈞興等權組成比較組，涵蓋協作手臂、配送、傳動、運算與齒輪。計算成員本身時排除該公司，廣明也排除達明，減少母子公司重複。</p>
+<p>以個股和比較組的每日報酬各自對加權指數做含截距線性迴歸，取兩組殘差的皮爾森相關係數。今年共 228 日，近 60 日從 9 月 14 日起。兩段時間重疊，排名用未四捨五入的數值。更換比較組會改變次序，結果仍受半導體、矽光子和中小型股行情影響。</p>
+<p>依比較組扣除大盤後的表現，取最高及最低各 23 天，觀察個股當日漲跌、與加權指數的差距和勝出天數。比較組不同時，入選日期也可能不同。這些天是事後選出，不能用來預測勝率或確認資金動機。</p>
+<h3>營收純度 · 7 家有數字，25 家未單列或未查證</h3>
+<p>各公司採用不同期間、業務分類和估算方式。每張卡保留分母與適用範圍，廣義機器人收入也包括工業手臂等。未拆的公司排在已知比例之後。股價統計、營收占比和中國風險互相獨立。</p>
+<p class="small">行情來源為 TEJ 歷史行情至 11 月底，12 月接證交所及櫃買中心收盤資料。資料截至 2026 年 12 月 13 日，僅供產業研究，不構成投資建議。</p>
+<div class="links"><a target="_blank" rel="noopener" href="https://www.twse.com.tw/zh/trading/historical/mi-index.html">證交所收盤行情 ↗</a><a target="_blank" rel="noopener" href="https://www.tpex.org.tw/zh-tw/mainboard/trading/info/stock-pricing.html">櫃買中心個股成交 ↗</a><a href="#compare">回比較選單 ↑</a></div>
+</section></main>
+<script>
+(function(){
+const el=id=>document.getElementById(id),rows=[...document.querySelectorAll('.firm')],sort=el('sort'),level=el('level'),query=el('query');
+const shortcuts=[...document.querySelectorAll('[data-sort]')];
+const modes={china:'rank',theme:'theme',recent:'recent',share:'share'};
+function render(){
+ let n=0, mode=sort.value, q=query.value.trim().toLowerCase();
+ const key=f=>mode==='safe'?-f.dataset.rank:['product','rank','down'].includes(mode)?+f.dataset[mode]:-f.dataset[mode];
+ const ranked=rows.slice().sort((a,b)=>key(a)-key(b)||a.dataset.rank-b.dataset.rank);
+ for (let [i,f] of ranked.entries()){
+  f.hidden=(!!level.value&&f.dataset.level!==level.value)||(q&&!f.textContent.toLowerCase().includes(q)&&!f.id.includes(q));
+  if(!f.hidden)n++;
+  f.querySelector('.num').textContent=mode==='share'&&+f.dataset.share<0?'—':String(i+1).padStart(2,'0');
+  let ex=f.querySelector('.extra'),d=f.dataset;
+  ex.innerHTML='<small>'+(mode==='change'?'增幅':mode==='down'?'弱勢日':'強勢日')+'</small>';
+  let value=+d[mode==='change'||mode==='down'?mode:'up'];
+  ex.append((value>0?'+':'')+value.toFixed(mode==='change'?3:2));
+ }
+ el('rows').replaceChildren(...ranked);
+ el('count').textContent=n?('顯示 '+n+' / 32 家　·　序號依全表排序　·　點開看依據與改判條件'):'沒有符合的公司，請調整搜尋詞或篩選。';
+ shortcuts.forEach(a=>{if(a.dataset.sort===mode)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
+ el('hint').textContent=mode==='change'?'增幅為近 60 日連動係數減去今年連動係數。':(mode==='down'?'弱勢日欄為族群最弱 23 天，平均相對大盤的漲跌幅，單位為百分點。':'強勢日欄為族群最強 23 天，平均相對大盤的漲跌幅，單位為百分點。');
+}
+function reset(){level.value=query.value='';sort.value='rank';rows.forEach(f=>f.open=false)}
+function route(){
+ const k=location.hash.slice(1);
+ if(Object.hasOwn(modes,k)){reset();sort.value=modes[k];render();el('compare').scrollIntoView()}
+ else if(/^c[0-9]{4}$/.test(k)&&el(k)){
+  let f=el(k);if(f.hidden){reset();render()}f.open=true; f.scrollIntoView();
+ }
+}
+function setRoute(hash){try{history.replaceState(null,'',hash)}catch(_){location.hash=hash}}
+for(let a of shortcuts)a.addEventListener('click',e=>{e.preventDefault();setRoute(a.hash);route()});
+el('reset').onclick=()=>{reset();render();setRoute('#compare')};
+query.oninput=level.onchange=sort.onchange=()=>{render();setRoute(shortcuts.find(a=>a.dataset.sort===sort.value)?.hash||'#compare')};
+rows.forEach(f=>f.querySelector('summary').addEventListener('click',()=>setRoute(f.open?'#compare':'#'+f.id)));
+document.querySelectorAll('.tiles a,.sim a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setRoute(a.hash);route()}));
+window.addEventListener('hashchange',route);
+el('controls').hidden=false;render();route();
+function simulate(){
+ const cut=+el('cut').value, fraction=+el('fraction').value;
+ el('pct').value=cut+'%';el('part').value=fraction+'%';
+ document.querySelectorAll('.sim article').forEach(a=>{
+  const op=+a.dataset.op, delta=+a.dataset.base*cut*fraction/10000, loss=100*delta/op;
+  a.querySelector('output').value=loss>100?'轉虧 −'+loss.toFixed(1)+'%':'減少 '+loss.toFixed(1)+'%';
+  a.querySelector('.meter').style.setProperty('--w',Math.min(100,loss)+'%');
+  a.querySelector('.balance').textContent='營業利益 '+(op/100000).toFixed(2)+' → '+((op-delta)/100000).toFixed(2)+' 億元';
+ });
+}
+el('sliders').hidden=false;el('cut').oninput=el('fraction').oninput=simulate;simulate();
+})();
+</script></body></html>
