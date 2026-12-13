@@ -101,6 +101,38 @@ h2{font-size:clamp(22px,2.3vw,28px);line-height:1.2;letter-spacing:-.01em;margin
 .node.hit{outline:2px solid var(--driver);outline-offset:3px}
 .nm{display:flex;align-items:center;gap:7px;font-weight:500;font-size:15px;line-height:1.25}
 .sb{font-size:13px;color:var(--silk2);line-height:1.4}
+.node{min-width:0;overflow-wrap:anywhere}
+.nm{font-weight:650}
+.co-list{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.co-tag,.co-count{display:inline-flex;align-items:baseline;max-width:100%;gap:5px;border-radius:6px;padding:3px 6px;font-family:inherit;font-weight:600;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+.co-tag{background:#27624f;color:#f3fbf7;border:1px solid #518470}
+.co-tag.us{background:#234960;border-color:#5488a1;color:#daf3ff;letter-spacing:.03em}
+.co-count{padding-inline:2px;color:var(--silk2);font-variant-numeric:tabular-nums}
+.co-tag.match{color:#092d21;background:#f5d381;border-color:var(--gold)}
+.co-tag small{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.panel .co-tag{font-size:14px;background:var(--bg);color:var(--ink);border-color:var(--line);padding:5px 9px}
+.panel .co-tag.us{border-color:var(--sky);color:var(--ink)}
+.panel button.co-tag{cursor:pointer;min-height:40px}
+.panel button.co-tag:hover,.panel button.co-tag:focus-visible{border-color:var(--acc);outline:1px solid var(--acc)}
+.panel .co-list{gap:6px;margin-bottom:9px}
+.co-table{container-type:inline-size}
+.co-table td{overflow-wrap:anywhere}
+.co-table td.r{white-space:normal}
+@container(max-width:470px){
+  .co-table table,.co-table tbody{display:block}
+  .co-table thead{display:none}
+  .co-table .stack tr{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px 8px;padding-block:10px;border-bottom:1px solid var(--line)}
+  .co-table .stack td{display:block;padding:0;border:0;white-space:normal}
+  .co-table .stack td:before{content:none}
+  .co-table .stack td:nth-child(2){grid-area:1/1}
+  .co-table .stack td:nth-child(1){grid-area:1/2;color:var(--mut)}
+  .co-table .stack td:nth-child(n+3){grid-column:1/-1}
+  .co-table .stack td.r:before{content:"來源　"}
+}
+.co-results{display:flex;flex-wrap:wrap;gap:5px;max-height:146px;overflow:auto;padding:2px}
+.co-results:empty{display:none}
+.co-results button{font:inherit;font-size:14px;min-height:40px;color:var(--acc);background:var(--paper);border:1px solid var(--line);border-radius:8px;cursor:pointer;padding:5px 10px}
+.co-results button:hover,.co-results button:focus-visible{border-color:var(--acc)}
 #tr{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .board.list #tr{display:none}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 20px 24px}
@@ -162,15 +194,20 @@ summary{cursor:pointer;color:var(--acc);margin-top:12px;font-size:15px}
 @media(prefers-reduced-motion:no-preference){.node{transition:box-shadow .15s,background .15s,border-color .15s}}
 </style>
 <style>
-.quantum-links{max-width:1720px;margin:0 auto;padding:6px 24px 12px;display:flex;flex-wrap:wrap;gap:6px}
-.quantum-links a{box-sizing:border-box;display:flex;align-items:center;min-height:44px;padding:6px 12px;
-border:1px solid var(--line,#cfdbd4);border-radius:8px;color:var(--ink,inherit);background:var(--paper,transparent);
-font-weight:600;text-decoration:none}
-.quantum-links a:hover,.quantum-links a:focus-visible{text-decoration:underline;text-underline-offset:.2em}
-@media(max-width:600px){.quantum-links{padding-inline:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.forest-hub{max-width:1720px;margin:0 auto;padding:6px 24px 12px;display:grid;grid-template-columns:minmax(300px,2fr) minmax(0,5fr);gap:20px}
+.quantum-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start}
+.quantum-links[aria-label="機器人研究"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.quantum-links::before{content:attr(aria-label);grid-column:1/-1;color:var(--mut);font-weight:700;font-size:.84rem;letter-spacing:.08em}
+.quantum-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px;
+border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--paper);line-height:1.4;
+font-weight:600;text-decoration:none;font-size:.9rem;text-align:center}
+.quantum-links a:first-child,.quantum-links a:hover,.quantum-links a:focus-visible{background:var(--mask);color:var(--silk);border-color:var(--pad)}
+.quantum-links a[href$="#tw-waves"]{border-color:var(--cu);color:var(--acc);background:var(--bg)}
+@media(max-width:1050px){.forest-hub{grid-template-columns:1fr;gap:12px}.quantum-links{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.forest-hub{padding-inline:14px}.forest-hub .quantum-links[aria-label]{grid-template-columns:repeat(2,minmax(0,1fr))}.forest-nav{padding-inline:14px}}
 </style></head>
 <body>
-<nav class="forest-nav" aria-label="產業地圖目錄"><details><summary>切換產業地圖（11 張）與導讀</summary><ul><li><a href="pcb_ai_server.html">AI 伺服器 PCB 產業地圖</a>　44 個節點，資料截至 2026-12-03</li><li><a href="quantum_computing.html">量子運算產業主樹</a>　29 個節點，資料截至 2026-12-05</li><li><a href="robotics.html">機器人產業森林</a>　117 個節點，資料截至 2026-12-13</li><li><a href="abf_substrate.html">ABF 載板與先進封裝產業地圖</a>　22 個節點，資料截至 2026-12-02（上層：pcb_ai_server）</li><li><a href="glass_fiber.html">電子級玻纖布產業地圖</a>　8 個節點，資料截至 2026-12-02（上層：pcb_ai_server）</li><li><a href="optical.html">AI 資料中心光通訊產業地圖</a>　9 個節點，資料截至 2026-12-03（上層：pcb_ai_server）</li><li><a href="power_dc.html">AI 資料中心電源與機房產業地圖</a>　7 個節點，資料截至 2026-12-03（上層：pcb_ai_server）</li><li><a href="quantum_atomic_materials.html">原子與同位素原料｜量子運算子樹</a>　10 個節點，資料截至 2026-12-05（上層：quantum_computing）</li><li><a href="quantum_chip_materials.html">晶片材料｜量子運算子樹</a>　8 個節點，資料截至 2026-12-05（上層：quantum_computing）</li><li><a href="quantum_cryogenics.html">極低溫材料與設備｜量子運算子樹</a>　10 個節點，資料截至 2026-12-04（上層：quantum_computing）</li><li><a href="quantum_laser_optics.html">雷射與光學｜量子運算子樹</a>　9 個節點，資料截至 2026-12-05（上層：quantum_computing）</li><li><a href="quantum_guide.html">量子產業導讀</a></li></ul></details></nav><nav class="quantum-links" aria-label="量子產業"><a href="quantum_guide.html">量子產業導讀</a><a href="quantum_us.html">美股量子公司深度</a><a href="quantum_computing.html">量子運算主樹</a><a href="judgments/J006_quantum_cooling_2026-12-04.html">J006 Helmi 案場卡</a></nav><nav class="quantum-links" aria-label="機器人研究"><a href="robotics.html">機器人產業森林</a><a href="robotics.html#tw-market">機器人台股漲幅與需求</a><a href="robotics_scores.html">機器人台股評分與論點卡</a><a href="robotics.html#overview">材料總圖</a><a href="robotics.html#supply">材料供需燈號</a><a href="robotics.html#scenario">機器人材料試算</a><a href="robotics.html#taiwan">台股研究與技術壁壘</a><a href="robotics.html#registry">機器人證據缺口表</a></nav>
+<nav class="forest-nav" aria-label="產業地圖目錄"><details><summary>切換產業地圖（11 張）與導讀</summary><ul><li><a href="pcb_ai_server.html">AI 伺服器 PCB 產業地圖</a>　44 個節點，資料截至 2026-12-03</li><li><a href="quantum_computing.html">量子運算產業主樹</a>　29 個節點，資料截至 2026-12-05</li><li><a href="robotics.html">機器人產業森林</a>　117 個節點，資料截至 2026-12-13</li><li><a href="abf_substrate.html">ABF 載板與先進封裝產業地圖</a>　22 個節點，資料截至 2026-12-02（上層：pcb_ai_server）</li><li><a href="glass_fiber.html">電子級玻纖布產業地圖</a>　8 個節點，資料截至 2026-12-02（上層：pcb_ai_server）</li><li><a href="optical.html">AI 資料中心光通訊產業地圖</a>　9 個節點，資料截至 2026-12-03（上層：pcb_ai_server）</li><li><a href="power_dc.html">AI 資料中心電源與機房產業地圖</a>　7 個節點，資料截至 2026-12-03（上層：pcb_ai_server）</li><li><a href="quantum_atomic_materials.html">原子與同位素原料｜量子運算子樹</a>　10 個節點，資料截至 2026-12-05（上層：quantum_computing）</li><li><a href="quantum_chip_materials.html">晶片材料｜量子運算子樹</a>　8 個節點，資料截至 2026-12-05（上層：quantum_computing）</li><li><a href="quantum_cryogenics.html">極低溫材料與設備｜量子運算子樹</a>　10 個節點，資料截至 2026-12-04（上層：quantum_computing）</li><li><a href="quantum_laser_optics.html">雷射與光學｜量子運算子樹</a>　9 個節點，資料截至 2026-12-05（上層：quantum_computing）</li><li><a href="quantum_guide.html">量子產業導讀</a></li></ul></details></nav><div class="forest-hub"><nav class="quantum-links" aria-label="量子產業"><a href="quantum_guide.html">量子產業導讀</a><a href="quantum_us.html">美股量子公司深度</a><a href="quantum_computing.html">量子運算主樹</a><a href="judgments/J006_quantum_cooling_2026-12-04.html">J006 Helmi 案場卡</a></nav><nav class="quantum-links" aria-label="機器人研究"><a href="robotics.html">機器人產業森林</a><a href="robotics.html#tw-waves">六波與三種劇本</a><a href="robotics.html#tw-market">台股漲幅與需求</a><a href="robotics_scores.html">五關評分與論點卡</a><a href="robotics.html#overview">材料總圖</a><a href="robotics.html#supply">材料供需燈號</a><a href="robotics.html#scenario">材料用量試算</a><a href="robotics.html#taiwan">32 家技術與壁壘</a><a href="robotics.html#registry">證據缺口表</a><a href="robotics.html#tw-rotation">產業輪動對照</a></nav></div>
 <section class="static-flow" id="static-flow" aria-label="產業流程圖"><h1>AI 伺服器 PCB 產業地圖</h1><p>缺貨從 CCL 一路往上游擴散到玻纖紗、銅箔、鑽針與設備，多數新產能 2027 年才開出；最下游的雲端業者 2027 年資本支出估再增約五成，電力與財務壓力是最遠端的變數。</p><ol class="static-stages"><li><strong>原料源頭</strong><div>電解銅、<a href="glass_fiber.html">玻纖紗・石英紗</a>、樹脂原料・填料</div></li><li><strong>上游材料</strong><div>銅箔、<a href="glass_fiber.html">玻纖布</a>、樹脂</div></li><li><strong>基板</strong><div>CCL 銅箔基板</div></li><li><strong>PCB製程</strong><div>內層線路、壓合、鑽孔、雷射微孔・HDI、電鍍、外層・防焊、表面處理、檢測</div></li><li><strong>PCB成品</strong><div>PCB 成品（板廠）</div></li><li><strong>系統終端</strong><div>其他終端、伺服器機櫃・ODM</div></li><li><strong>機房電力</strong><div><a href="power_dc.html">資料中心・電力</a>、重電・變壓器</div></li><li><strong>最終需求</strong><div>雲端資本支出、AI 推論需求</div></li></ol><h2>左：供應側（設備、耗材、化學品 → 製程）</h2><p>材料設備、曝光設備、乾膜・防焊油墨、壓合設備、鑽針、鑽孔機・雷射、電鍍藥水・濕製程、檢測設備、銅球・陽極</p><h2>右：需求側（板上與機櫃裡的鄰居 → 推進力）</h2><p>GPU / ASIC、<a href="abf_substrate.html">ABF 載板</a>、玻璃基板、電容・電阻、時脈石英、<a href="optical.html">交換器・光模組</a>、<a href="optical.html">CPO 共同封裝光學</a>、連接器・銅纜、競爭者、<a href="power_dc.html">電源・HVDC</a>、散熱・液冷、BMC・交換晶片、機殼・滑軌</p><details><summary>查看 46 條節點連線</summary><ul><li>電解銅 → 銅箔（流向）</li><li>玻纖紗・石英紗 → 玻纖布（流向）</li><li>樹脂原料・填料 → 樹脂（流向）</li><li>銅箔 → CCL 銅箔基板（流向）</li><li>玻纖布 → CCL 銅箔基板（流向）</li><li>樹脂 → CCL 銅箔基板（流向）</li><li>CCL 銅箔基板 → 內層線路（流向）</li><li>內層線路 → 壓合（製程順序）</li><li>壓合 → 鑽孔（製程順序）</li><li>鑽孔 → 電鍍（製程順序）</li><li>電鍍 → 外層・防焊（製程順序）</li><li>檢測 → PCB 成品（板廠）（流向）</li><li>PCB 成品（板廠） → 其他終端（流向）</li><li>PCB 成品（板廠） → 伺服器機櫃・ODM（流向）</li><li>伺服器機櫃・ODM → 資料中心・電力（流向）</li><li>資料中心・電力 → 雲端資本支出（流向）</li><li>曝光設備 → PCB製程（供應）</li><li>乾膜・防焊油墨 → PCB製程（供應）</li><li>壓合設備 → PCB製程（供應）</li><li>鑽針 → PCB製程（供應）</li><li>鑽孔機・雷射 → PCB製程（供應）</li><li>電鍍藥水・濕製程 → PCB製程（供應）</li><li>檢測設備 → PCB製程（供應）</li><li>GPU / ASIC → PCB 成品（板廠）（需求推動）</li><li>ABF 載板 → PCB 成品（板廠）（需求推動）</li><li>電容・電阻 → PCB 成品（板廠）（需求推動）</li><li>時脈石英 → PCB 成品（板廠）（需求推動）</li><li>交換器・光模組 → PCB 成品（板廠）（需求推動）</li><li>連接器・銅纜 → PCB 成品（板廠）（需求推動）</li><li>競爭者 → PCB 成品（板廠）（需求推動）</li><li>電源・HVDC → 伺服器機櫃・ODM（需求推動）</li><li>散熱・液冷 → 伺服器機櫃・ODM（需求推動）</li><li>ABF 載板 ↔ 玻璃基板（替代關係）</li><li>交換器・光模組 ↔ CPO 共同封裝光學（替代關係）</li><li>外層・防焊 → 表面處理（製程順序）</li><li>表面處理 → 檢測（製程順序）</li><li>壓合 → 雷射微孔・HDI（製程順序）</li><li>雷射微孔・HDI → 電鍍（製程順序）</li><li>銅球・陽極 → 電鍍（供應）</li><li>BMC・交換晶片 → PCB 成品（板廠）（需求推動）</li><li>機殼・滑軌 → 伺服器機櫃・ODM（需求推動）</li><li>伺服器機櫃・ODM → 重電・變壓器（流向）</li><li>重電・變壓器 → AI 推論需求（流向）</li><li>資料中心・電力 → AI 推論需求（流向）</li><li>材料設備 → 銅箔（供應）</li><li>材料設備 → CCL 銅箔基板（供應）</li></ul></details></section>
 <div id="interactive-map" hidden>
 <header class="band">
@@ -181,9 +218,10 @@ font-weight:600;text-decoration:none}
       <p class="note" id="h-note"></p>
     </div>
     <div class="tools">
-      <label for="q">搜尋公司或代號</label>
-      <input id="q" type="search" placeholder="例如：南亞、8358、台達電" autocomplete="off">
+      <label for="q">搜尋節點、公司或股票代號</label>
+      <input id="q" type="search" placeholder="輸入公司名、台股代號或美股代號" autocomplete="off">
       <p id="hits" aria-live="polite"></p>
+      <div id="co-results" class="co-results"></div>
       <div class="legend" aria-label="圖例">
         <span><i class="pad st-tight"></i>吃緊</span><span><i class="pad st-firm"></i>偏緊</span><span><i class="pad st-driver"></i>需求驅動</span><span><i class="pad st-var"></i>變數</span><span><i class="pad st-unk"></i>資料不足</span>
         <span><i class="box"></i>有來源</span><span><i class="box dash"></i>AI 草稿</span><span><i class="ln"></i>因果、推進</span><span><i class="ln alt"></i>替代技術</span>
@@ -197,6 +235,7 @@ font-weight:600;text-decoration:none}
     <div class="flow-controls" id="flow-controls" role="group" aria-label="地圖顯示方式" hidden>
       <button type="button" data-view="map" aria-controls="board" aria-pressed="true">流程圖</button>
       <button type="button" data-view="list" aria-controls="board" aria-pressed="false">清單</button>
+      <button type="button" id="co-toggle" aria-controls="board" aria-pressed="false">展開公司標籤</button>
       <span class="note" id="pan-hint" hidden>可左右滑動圖面</span>
     </div>
     <div class="map-viewport" id="map-viewport" role="region" aria-label="流程圖與節點" tabindex="0">
@@ -208,6 +247,7 @@ font-weight:600;text-decoration:none}
         <div id="right" class="side"></div>
       </div>
     </div>
+    <p class="note">公司標籤顯示台股名稱與美股代號。點節點看角色和來源，出現在同一格不代表已有供貨關係。</p>
   </div>
   <aside class="panel" id="panel" aria-live="polite"></aside>
 </section>
@@ -270,7 +310,35 @@ $("#h-tl").textContent=D.meta.timelineTitle||"產能開出時間軸";
 $("#h-ins").textContent=D.meta.insightsTitle||"跨鏈觀察";
 $("#cards").innerHTML=(D.insights||[]).map(c=>`<div class="card"><h3>${esc(c.h)}</h3><p>${esc(c.p)}</p></div>`).join("");
 
-const nodeBtn=n=>`<button type="button" class="node${n.cred==="ai"?" draft":""}${n.id===D.meta.focus?" focus":""}" id="n-${n.id}" data-id="${n.id}" aria-label="${esc(n.name)}，${ST[n.status]}"><span class="nm"><i class="pad st-${n.status}"></i>${esc(n.name)}</span><span class="sb">${esc(n.sub)}</span></button>`;
+// The trading symbols identify companies already named in these maps. SEC issuer lookup, 2026-12-13.
+const usLabels=[
+  ["NVDA","輝達 NVIDIA"],["MSFT","微軟 Microsoft"],["GOOGL","Google 母公司 Alphabet A 股"],["AMZN","亞馬遜 Amazon"],
+  ["META","Meta Platforms"],["ORCL","甲骨文 Oracle"],["BABA","阿里巴巴 Alibaba"],["BIDU","百度 Baidu"],
+  ["KLAC","KLA"],["INTC","英特爾 Intel"],["GLW","康寧 Corning"],["AVGO","博通 Broadcom"],["CRDO","Credo Technology"],
+  ["LITE","Lumentum"],["COHR","Coherent"],["MRVL","Marvell"]
+];
+const companyData=new Map(D.nodes.map(n=>{
+  const context=[n.glob,n.sub,n.what].join(" ");
+  const us=usLabels.filter(([,name])=>context.includes(name.split(" ")[0])).map(([ticker,name])=>({label:ticker,title:name+" · "+ticker,us:true}));
+  const local=n.co.map(c=>({label:c.n,title:[c.n,c.c].filter(Boolean).join(" · ")}));
+  return [n.id,{local,us}];
+}));
+const hasCompany=(co,q)=>co.title.toLowerCase().includes(q);
+const badge=(co,match=false)=>`<span class="co-tag${co.us?" us":""}${match?" match":""}" title="${esc(co.title)}">${esc(co.label)}</span>`;
+function boardTags(n,q=""){
+  const {local,us}=companyData.get(n.id);
+  const options=local.slice(0,2).concat(us,local.slice(2));
+  if(q)options.sort((a,b)=>Number(hasCompany(b,q))-Number(hasCompany(a,q)));
+  const show=$("#co-toggle").getAttribute("aria-pressed")==="true"?options:options.slice(0,3);
+  const extra=options.length-show.length;
+  return show.map(c=>badge(c,q&&hasCompany(c,q))).join("")+(extra?`<span class="co-count" title="另有 ${extra} 家，點節點看全部">+${extra}</span>`:"");
+}
+const nodeBtn=n=>{
+  const tags=boardTags(n);
+  const {local,us}=companyData.get(n.id);
+  const label=[n.name,ST[n.status],...local.concat(us).map(c=>c.label)].join("，");
+  return `<button type="button" class="node${n.cred==="ai"?" draft":""}${n.id===D.meta.focus?" focus":""}" id="n-${n.id}" data-id="${n.id}" aria-label="${esc(label)}"><span class="nm"><i class="pad st-${n.status}"></i>${esc(n.name)}</span><span class="sb">${esc(n.sub)}</span>${tags?`<span class="co-list">${tags}</span>`:""}</button>`;
+};
 trunk.innerHTML=D.tiers.map((t,i)=>{const ns=byTier(t.id);return (i?'<div class="down" aria-hidden="true">↓</div>':"")+`<div class="tier${t.zone?" zone":""}" id="t-${t.id}"><div class="tl">${esc(t.label)}</div><div class="row" style="--n:${ns.length}">${ns.map(nodeBtn).join("")}</div></div>`}).join("");
 left.innerHTML=`<p class="bh">${esc(D.meta.leftLabel)}</p>`+byTier("left").map(nodeBtn).join("");
 right.innerHTML=`<p class="bh">${esc(D.meta.rightLabel)}</p>`+byTier("right").map(nodeBtn).join("");
@@ -331,7 +399,9 @@ function renderPanel(n){
   const ids=[...new Set([...(n.src||[]),...n.co.flatMap(c=>c.s||[])])];
   const num=Object.fromEntries(ids.map((id,i)=>[id,i+1]));
   const refs=a=>a&&a.length?a.map(i=>num[i]).join("、"):'<span class="tag">未查證</span>';
-  const rows=n.co.map(c=>`<tr><td class="c" data-l="代號">${esc(c.c||"—")}</td><td class="c" data-l="公司">${esc(c.n)}</td><td data-l="角色">${esc(c.r)}</td><td class="r" data-l="來源">${refs(c.s)}</td></tr>`).join("");
+  const {local,us}=companyData.get(n.id);
+  const rows=n.co.map((c,i)=>`<tr><td class="c" data-l="代號">${esc(c.c||"—")}</td><td class="c" data-l="公司">${badge(local[i])}</td><td data-l="角色">${esc(c.r)}</td><td class="r" data-l="來源">${refs(c.s)}</td></tr>`).join("");
+  const symbols=us.length?`<div class="co-list">${us.map(c=>`<button type="button" class="co-tag us" title="${esc(c.title)}" data-co="${esc(c.label)}">${esc(c.label)} <small>${esc(c.title.split(" ")[0])}</small></button>`).join("")}</div><small class="weak">點代號搜尋本圖。<a href="https://www.sec.gov/files/company_tickers_exchange.json" target="_blank" rel="noopener">美股代號來源</a></small>`:"";
   const chips=a=>`<div class="chips">${a.filter(r=>N[r]).map(r=>`<button type="button" class="chip" data-go="${r}">${esc(N[r].name)}</button>`).join("")}</div>`;
   const coBlock=n.co.length?`<table class="stack"><thead><tr><th>代號</th><th>公司</th><th>角色與觀察點</th><th>來源</th></tr></thead><tbody>${rows}</tbody></table>`:`<p class="note">${n.tier==="proc"?"這一步在板廠內完成，相關台股請看 PCB 成品與下方的設備、材料供應商。":"本節點沒有直接對應的台股公司。"}</p>`;
   panel.innerHTML=`<div class="pk"><span>${esc(D.tierName[n.tier])}</span><span class="tag"><i class="pad st-${n.status}"></i>${ST[n.status]}</span><span class="tag">${CR[n.cred]}</span></div>
@@ -340,11 +410,11 @@ ${(n.judgments||[]).map(j=>`<p class="what"><a href="judgments/${encodeURICompon
 <dl class="kv">${n.push?`<dt>推進力</dt><dd class="b">${esc(n.push)}</dd>`:""}<dt>規格</dt><dd>${esc(n.spec)}</dd></dl>
 <h3>慣性、痛點、限制</h3><dl class="kv"><dt>慣性</dt><dd>${esc(n.inertia)}</dd><dt>痛點</dt><dd>${esc(n.pain)}</dd><dt>限制</dt><dd>${esc(n.limit)}</dd></dl>
 <h3>接下來要盯</h3><ul class="watch">${n.watch.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>
-<h3>台股公司</h3>${coBlock}
+<h3>台股公司${n.co.length?" · "+n.co.length+" 家":""}</h3><div class="co-table">${coBlock}</div>
 ${n.sup?`<h3>設備與材料供應商</h3>${chips(n.sup)}`:""}
-${(n.ev||[]).length?`<h3>法說會原話</h3><ul class="watch">${n.ev.map(v=>`<li><b>${esc(v.c)} ${esc(v.n||"")} ${esc(v.d)}</b>：「${esc(v.q)}」${v.note?` <span class="weak">${esc(v.note)}</span>`:""} ${transcriptFile(v.f)}</li>`).join("")}</ul><p class="note">法說引文來自語音辨識，數字請對照該場法說的錄音或簡報。</p>`:""}
+${(n.ev||[]).length?`<h3>法說會原話</h3><ul class="watch">${n.ev.map(v=>`<li><span class="co-tag">${esc(v.n||"")} <small>${esc(v.c)}</small></span> ${esc(v.d)} 「${esc(v.q)}」${v.note?` <span class="weak">${esc(v.note)}</span>`:""} ${transcriptFile(v.f)}</li>`).join("")}</ul><p class="note">法說引文來自語音辨識，數字請對照該場法說的錄音或簡報。</p>`:""}
 ${n.subtree?`<h3>子樹</h3><p class="what"><a href="${esc(n.subtree)}.html">開啟「${esc(n.name)}」子樹</a></p>`:""}
-${n.glob?`<h3>海外與其他</h3><p class="what">${esc(n.glob)}</p>`:""}
+${n.glob||symbols?`<h3>海外與其他</h3>${symbols}<p class="what">${esc(n.glob)}</p>`:""}
 <h3>關聯節點</h3>${chips(n.rel)}
 <h3>來源</h3>${ids.length?`<ol class="src">${ids.map(i=>{const s=S[i];return`<li><a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.d?` <span class="weak">${esc(s.d)}</span>`:""}${s.w?' <span class="tag">社群整理，待查</span>':""}</li>`}).join("")}</ol>`:'<p class="note">本節點尚無來源。</p>'}
 <button class="btn back" type="button" data-back>回到地圖</button>`;
@@ -353,7 +423,7 @@ ${n.glob?`<h3>海外與其他</h3><p class="what">${esc(n.glob)}</p>`:""}
 function select(id,scroll){
   if(!N[id])return;sel=id;
   document.querySelectorAll(".node").forEach(el=>{el.classList.toggle("sel",el.dataset.id===id);el.classList.toggle("rel",N[id].rel.includes(el.dataset.id))});
-  renderPanel(N[id]);draw();
+  renderPanel(N[id]);panel.scrollTop=0;draw();
   try{history.replaceState(null,"","#"+id)}catch(e){}
   if(scroll&&innerWidth<1240)panel.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});
 }
@@ -364,7 +434,7 @@ controls.addEventListener("click",e=>{
   const map=choice.dataset.view==="map";
   board.classList.toggle("map",map);
   board.classList.toggle("list",!map);
-  for(const button of controls.querySelectorAll("button"))button.setAttribute("aria-pressed",String(button===choice));
+  for(const button of controls.querySelectorAll("[data-view]"))button.setAttribute("aria-pressed",String(button===choice));
   panHint.hidden=true;
   lastMapWidth=0;
   draw();
@@ -372,13 +442,41 @@ controls.addEventListener("click",e=>{
 board.addEventListener("click",e=>{const b=e.target.closest(".node");if(b)select(b.dataset.id,true)});
 panel.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){select(g.dataset.go,true);return}if(e.target.closest("[data-back]"))viewport.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})});
 
-$("#q").addEventListener("input",e=>{
-  const q=e.target.value.trim().toLowerCase(),hits=$("#hits");
+function refreshCompanies(){
+  const q=$("#q").value.trim().toLowerCase(),hits=$("#hits"),results=$("#co-results");
+  for(const el of board.querySelectorAll(".node .co-list"))el.innerHTML=boardTags(N[el.closest(".node").dataset.id],q);
+  draw();
   document.querySelectorAll(".node.hit").forEach(el=>el.classList.remove("hit"));
+  results.replaceChildren();
   if(!q){hits.textContent="";return}
-  const m=D.nodes.filter(n=>n.name.toLowerCase().includes(q)||(n.aka||[]).some(a=>a.toLowerCase().includes(q))||n.co.some(c=>c.c.includes(q)||c.n.toLowerCase().includes(q)));
+  const m=D.nodes.filter(n=>{
+    const {local,us}=companyData.get(n.id);
+    return n.name.toLowerCase().includes(q)||(n.aka||[]).some(a=>a.toLowerCase().includes(q))||
+      local.concat(us).some(c=>hasCompany(c,q))||(n.glob||"").toLowerCase().includes(q);
+  });
   m.forEach(n=>document.getElementById("n-"+n.id).classList.add("hit"));
-  hits.textContent=m.length?`出現在 ${m.length} 個節點：${m.map(n=>n.name).join("、")}`:"沒有符合的節點";
+  hits.textContent=m.length?`符合 ${m.length} 個節點，點選查看`:"沒有符合的節點";
+  results.innerHTML=m.map(n=>`<button type="button" data-go="${esc(n.id)}">${esc(n.name)}</button>`).join("");
+}
+$("#q").addEventListener("input",refreshCompanies);
+$("#co-toggle").addEventListener("click",e=>{
+  const b=e.currentTarget,full=b.getAttribute("aria-pressed")!=="true";
+  b.setAttribute("aria-pressed",String(full));
+  b.textContent=full?"精簡公司標籤":"展開公司標籤";
+  refreshCompanies();
+});
+$("#co-results").addEventListener("click",e=>{
+  const hit=e.target.closest("[data-go]");
+  if(!hit)return;
+  select(hit.dataset.go,true);
+  if(innerWidth>=1240)document.getElementById("n-"+sel).scrollIntoView({block:"center",inline:"nearest"});
+});
+panel.addEventListener("click",e=>{
+  const chip=e.target.closest("[data-co]");
+  if(!chip)return;
+  $("#q").value=chip.dataset.co;
+  refreshCompanies();
+  $("#q").scrollIntoView({block:"center"});
 });
 
 const T=D.timeline,pct=w=>((w-T.from)/(T.to-T.from)*100).toFixed(2)+"%";
